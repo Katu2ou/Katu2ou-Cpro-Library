@@ -1,0 +1,185 @@
+{
+  "can_rejudge": false,
+  "case_results": [
+    {
+      "case": "example_00",
+      "checker_out": "b2sgT0s6IDMgbWF0Y2hpbmdzIChjb3N0ID0gMTUpCg==",
+      "memory": 569344,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "example_01",
+      "checker_out": "b2sgT0s6IDEgbWF0Y2hpbmdzIChjb3N0ID0gMykK",
+      "memory": 532480,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "minimal_00",
+      "checker_out": "b2sgT0s6IDAgbWF0Y2hpbmdzIChjb3N0ID0gMCkK",
+      "memory": 802816,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "issue610_00",
+      "checker_out": "b2sgT0s6IDcgbWF0Y2hpbmdzIChjb3N0ID0gNykK",
+      "memory": 794624,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "anti53256_00",
+      "checker_out": "b2sgT0s6IDkgbWF0Y2hpbmdzIChjb3N0ID0gODEpCg==",
+      "memory": 536576,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "small_random_00",
+      "checker_out": "b2sgT0s6IDYgbWF0Y2hpbmdzIChjb3N0ID0gNTApCg==",
+      "memory": 802816,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "small_random_01",
+      "checker_out": "b2sgT0s6IDMgbWF0Y2hpbmdzIChjb3N0ID0gMTkpCg==",
+      "memory": 565248,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "max_random_00",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAyNDQxOTQ1MzApCg==",
+      "memory": 20221952,
+      "status": "AC",
+      "time": 0.107
+    },
+    {
+      "case": "max_random_01",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAyNDg1ODAyNTApCg==",
+      "memory": 20979712,
+      "status": "AC",
+      "time": 0.252
+    },
+    {
+      "case": "sparse_00",
+      "checker_out": "b2sgT0s6IDIwOCBtYXRjaGluZ3MgKGNvc3QgPSAxNDA2MDcyMTIpCg==",
+      "memory": 19931136,
+      "status": "AC",
+      "time": 0.039
+    },
+    {
+      "case": "sparse_01",
+      "checker_out": "b2sgT0s6IDExNSBtYXRjaGluZ3MgKGNvc3QgPSA2OTcyMzM1MSkK",
+      "memory": 19972096,
+      "status": "AC",
+      "time": 0.027
+    },
+    {
+      "case": "sparse_02",
+      "checker_out": "b2sgT0s6IDcwIG1hdGNoaW5ncyAoY29zdCA9IDM1OTM1OTk3KQo=",
+      "memory": 19931136,
+      "status": "AC",
+      "time": 0.021
+    },
+    {
+      "case": "sparse_03",
+      "checker_out": "b2sgT0s6IDIzNiBtYXRjaGluZ3MgKGNvc3QgPSAxNzYwNjUwMjYpCg==",
+      "memory": 19935232,
+      "status": "AC",
+      "time": 0.044
+    },
+    {
+      "case": "sparse_04",
+      "checker_out": "b2sgT0s6IDE5MiBtYXRjaGluZ3MgKGNvc3QgPSAxMjU2NjcwOTApCg==",
+      "memory": 19963904,
+      "status": "AC",
+      "time": 0.036
+    },
+    {
+      "case": "binary_tree_00",
+      "checker_out": "b2sgT0s6IDE2OCBtYXRjaGluZ3MgKGNvc3QgPSAxMTk1ODE4ODgpCg==",
+      "memory": 19963904,
+      "status": "AC",
+      "time": 0.032
+    },
+    {
+      "case": "cycles_00",
+      "checker_out": "b2sgT0s6IDIyOSBtYXRjaGluZ3MgKGNvc3QgPSAxNDMxNjMxNzUpCg==",
+      "memory": 19918848,
+      "status": "AC",
+      "time": 0.035
+    },
+    {
+      "case": "grid_00",
+      "checker_out": "b2sgT0s6IDI0NiBtYXRjaGluZ3MgKGNvc3QgPSAyMzY4MDU5OTcpCg==",
+      "memory": 20152320,
+      "status": "AC",
+      "time": 0.067
+    },
+    {
+      "case": "complete_00",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAyNDkyMDk3OTYpCg==",
+      "memory": 22007808,
+      "status": "AC",
+      "time": 0.228
+    },
+    {
+      "case": "complete_01",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAyNDkxOTAyNDcpCg==",
+      "memory": 22061056,
+      "status": "AC",
+      "time": 0.212
+    },
+    {
+      "case": "lila_arena_00",
+      "checker_out": "b2sgT0s6IDUwIG1hdGNoaW5ncyAoY29zdCA9IDQ4ODE0NTU5KQo=",
+      "memory": 1589248,
+      "status": "AC",
+      "time": 0.003
+    },
+    {
+      "case": "complete_plane_00",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAxMzUxMzE0MTUpCg==",
+      "memory": 22007808,
+      "status": "AC",
+      "time": 0.31
+    },
+    {
+      "case": "complete_plane_01",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAxMzc3Njg1NDcpCg==",
+      "memory": 22052864,
+      "status": "AC",
+      "time": 0.311
+    },
+    {
+      "case": "complete_mandist_00",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAxMjQzMjg5MDEpCg==",
+      "memory": 22036480,
+      "status": "AC",
+      "time": 0.245
+    },
+    {
+      "case": "complete_mandist_01",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MgKGNvc3QgPSAxMjY3MzY4NTEpCg==",
+      "memory": 22044672,
+      "status": "AC",
+      "time": 0.239
+    }
+  ],
+  "overview": {
+    "id": 416702,
+    "is_latest": true,
+    "lang": "cpp17",
+    "memory": 22061056,
+    "problem_name": "general_weighted_matching",
+    "problem_title": "General Weighted Matching",
+    "status": "AC",
+    "submission_time": "2026-11-13T02:27:47.189248Z",
+    "time": 0.311
+  },
+  "source": "/*\n  <一般グラフの最大重みマッチング (Edmonds の重み付き花アルゴリズム, O(N^3))>\n    - 二部グラフとは限らない無向グラフで，重みの和が最大のマッチングを 1 つ求め，その辺集合を返す\n    - 主双対法: 頂点と花に双対変数を持ち，等号が成り立つ辺 (tight な辺) だけで交互森を育てる．\n      増加路が見つかれば増加，奇閉路なら花として縮約，見つからなければ双対変数を動かす．\n      奇頂点側の花の双対変数が 0 になったら花を展開する．\n    - 各頂点への最小の余裕 (slack) を持つことで，1 回の増加あたり O(N^2)，全体で O(N^3)\n\n    [実装/関数]\n        辺は (u, v, w) の列 edges で与える (頂点は 0..n-1，w は整数)．\n        - pair<T, vector<tuple<int,int,T>>> weighted_general_matching(int n, edges, bool max_cardinality = false)\n            : (重みの和, マッチングの辺の列) を返す．辺は edges の要素をそのまま，edges の添字の昇順に並べる．\n        - vector<int> weighted_general_matching_indices(int n, edges, bool max_cardinality = false)\n            : 同じマッチングを edges での添字の昇順で返す．\n        - max_cardinality = false : 重みの和が最大のマッチング (辺の本数は問わない)．\n            重みが 0 以下の辺は使わない (使っても和は増えない)．\n        - max_cardinality = true  : 辺の本数が最大のマッチングのうち，重みの和が最大のもの．\n            負の重みも可．完全マッチングがあればその中で重み最大になる．\n            最小重み完全マッチングは，重みの符号を反転して呼び，和の符号を戻す．\n\n    [計算時間]\n        - O(N^3)，メモリ O(N^2)  (辺の本数によらない．隣接行列を使う)\n        - 手元 (GCC -O2) で N = 500 の完全グラフ・重み 1..10^6 が約 0.3 秒\n\n    [備考]\n        - 自己ループは無視する．多重辺は重みが最大の 1 本だけを考える (同じ重みなら添字が小さい方)．\n        - 重みは整数に限る (内部で 2 倍して双対変数を整数に保つ)．\n          通常は |w| <= 10^17，max_cardinality = true では (N/2+2)(wmax-wmin+1) <= 10^17 であること．\n        - 全辺の重みが等しければ，重みなしの最大マッチング (general-matching.cpp) と同じ本数になる．\n        - 二部グラフならハンガリアン法・最小費用流でもよい．N <= 20 程度なら bitmask DP が簡単．\n\n    [参照]\n        - J. Edmonds, \"Maximum matching and a polyhedron with 0,1-vertices\" (1965)\n        - H. N. Gabow, \"Implementation of algorithms for maximum matching on nonbipartite graphs\" (1974)\n        - https://uoj.ac/problem/81 で広く使われている O(N^3) 実装の構成に沿って書いた\n\n    [verified at]\n        - https://judge.yosupo.jp/problem/general_weighted_matching\n          (提出と判定の記録: tests/weighted-general-matching-verification/RESULTS.txt)\n        - ローカル: tests/weighted-general-matching-test.cpp (bitmask DP・ハンガリアン法・networkx と比較)\n\n    [使用例]\n        vector<tuple<int,int,long long>> edges = {{0,1,5},{1,2,4},{2,3,5},{0,3,1}};\n        auto [weight, M] = weighted_general_matching(4, edges);       // weight = 10, M = {(0,1,5),(2,3,5)}\n        auto [w2, P] = weighted_general_matching(4, edges, true);     // 本数最大 (2 本) の中で重み最大\n*/\n\n#include <algorithm>\n#include <cassert>\n#include <deque>\n#include <limits>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nstruct WeightedGeneralMatchingSolver {\n    // 頂点は内部で 1..n．n+1..nx は花．辺 (u, v) は常に元の頂点の組を持つ．\n    struct Edge {\n        int u = 0, v = 0;\n        long long w = 0;  // 0 なら辺なし\n    };\n    static constexpr long long INF = std::numeric_limits<long long>::max() / 4;\n\n    int n, nx;\n    std::vector<std::vector<Edge>> g;\n    std::vector<long long> lab;  // 双対変数の 2 倍 (頂点) / 花の双対変数の 2 倍\n    std::vector<int> match, slack, st, pa, S, vis;  // S: 0 = 偶 (外), 1 = 奇 (内), -1 = ラベルなし\n    std::vector<std::vector<int>> flower_from, flower;\n    std::deque<int> q;\n    int vis_t = 0;\n\n    explicit WeightedGeneralMatchingSolver(int n_) : n(n_), nx(n_) {\n        int size = 2 * n + 1;\n        g.assign(size, std::vector<Edge>(size));\n        for (int u = 1; u <= n; ++u)\n            for (int v = 1; v <= n; ++v) g[u][v] = Edge{u, v, 0};\n        lab.assign(size, 0);\n        match.assign(size, 0), slack.assign(size, 0), st.assign(size, 0);\n        pa.assign(size, 0), S.assign(size, -1), vis.assign(size, 0);\n        flower_from.assign(size, std::vector<int>(n + 1, 0));\n        flower.assign(size, {});\n    }\n\n    // 1-indexed．w > 0 の辺だけを持つ．多重辺は重い方を残す．\n    void set_weight(int u, int v, long long w) {\n        if (u != v && w > g[u][v].w) g[u][v].w = g[v][u].w = w;\n    }\n\n    // 辺の余裕 (双対の制約の左辺 - 右辺) の 2 倍．w > 0 の辺だけに使う．\n    // 花の行には元の辺の写ししか入れないので，e.w は元の頂点対の重みに等しい．\n    long long dist(const Edge& e) const { return lab[e.u] + lab[e.v] - e.w * 2; }\n\n    void update_slack(int u, int x) {\n        if (!slack[x] || dist(g[u][x]) < dist(g[slack[x]][x])) slack[x] = u;\n    }\n    void set_slack(int x) {\n        // g[x][u] は g[u][x] と同じ辺の逆向き (行を順に読む方が速い)\n        slack[x] = 0;\n        long long best = 0;\n        for (int u = 1; u <= n; ++u) {\n            if (g[x][u].w <= 0 || st[u] == x || S[st[u]] != 0) continue;\n            long long d = dist(g[x][u]);\n            if (!slack[x] || d < best) slack[x] = u, best = d;\n        }\n    }\n    void q_push(int x) {\n        if (x <= n) q.push_back(x);\n        else for (int c : flower[x]) q_push(c);\n    }\n    void set_st(int x, int b) {\n        st[x] = b;\n        if (x > n) for (int c : flower[x]) set_st(c, b);\n    }\n    // 花 b の中で xr が偶数番目に来るよう向きを揃え，その位置を返す\n    int get_pr(int b, int xr) {\n        int pr = int(std::find(flower[b].begin(), flower[b].end(), xr) - flower[b].begin());\n        if (pr % 2 == 1) {\n            std::reverse(flower[b].begin() + 1, flower[b].end());\n            return int(flower[b].size()) - pr;\n        }\n        return pr;\n    }\n    void set_match(int u, int v) {\n        match[u] = g[u][v].v;\n        if (u <= n) return;\n        Edge e = g[u][v];\n        int xr = flower_from[u][e.u], pr = get_pr(u, xr);\n        for (int i = 0; i < pr; ++i) set_match(flower[u][i], flower[u][i ^ 1]);\n        set_match(xr, v);\n        std::rotate(flower[u].begin(), flower[u].begin() + pr, flower[u].end());\n    }\n    void augment(int u, int v) {\n        while (true) {\n            int xnv = st[match[u]];\n            set_match(u, v);\n            if (!xnv) return;\n            set_match(xnv, st[pa[xnv]]);\n            u = st[pa[xnv]], v = xnv;\n        }\n    }\n    int get_lca(int u, int v) {\n        for (++vis_t; u || v; std::swap(u, v)) {\n            if (u == 0) continue;\n            if (vis[u] == vis_t) return u;\n            vis[u] = vis_t;\n            u = st[match[u]];\n            if (u) u = st[pa[u]];\n        }\n        return 0;\n    }\n    void add_blossom(int u, int lca, int v) {\n        int b = n + 1;\n        while (b <= nx && st[b]) ++b;\n        if (b > nx) ++nx;\n        lab[b] = 0, S[b] = 0;\n        match[b] = match[lca];\n        flower[b].assign(1, lca);\n        for (int x = u, y; x != lca; x = st[pa[y]])\n            flower[b].push_back(x), flower[b].push_back(y = st[match[x]]), q_push(y);\n        std::reverse(flower[b].begin() + 1, flower[b].end());\n        for (int x = v, y; x != lca; x = st[pa[y]])\n            flower[b].push_back(x), flower[b].push_back(y = st[match[x]]), q_push(y);\n        set_st(b, b);\n        for (int x = 1; x <= nx; ++x) g[b][x].w = g[x][b].w = 0;\n        for (int x = 1; x <= n; ++x) flower_from[b][x] = 0;\n        for (int xs : flower[b]) {\n            for (int x = 1; x <= nx; ++x)\n                if (g[xs][x].w > 0 && (g[b][x].w == 0 || dist(g[xs][x]) < dist(g[b][x])))\n                    g[b][x] = g[xs][x], g[x][b] = g[x][xs];\n            for (int x = 1; x <= n; ++x)\n                if (flower_from[xs][x]) flower_from[b][x] = xs;\n        }\n        set_slack(b);\n    }\n    void expand_blossom(int b) {  // S[b] == 1 で双対変数が 0 になった花\n        for (int c : flower[b]) set_st(c, c);\n        int xr = flower_from[b][g[b][pa[b]].u], pr = get_pr(b, xr);\n        for (int i = 0; i < pr; i += 2) {\n            int xs = flower[b][i], xns = flower[b][i + 1];\n            pa[xs] = g[xns][xs].u;\n            S[xs] = 1, S[xns] = 0;\n            slack[xs] = 0, set_slack(xns);\n            q_push(xns);\n        }\n        S[xr] = 1, pa[xr] = pa[b];\n        for (int i = pr + 1; i < int(flower[b].size()); ++i) {\n            int xs = flower[b][i];\n            S[xs] = -1, set_slack(xs);\n        }\n        st[b] = 0;\n    }\n    bool on_found_edge(const Edge& e) {\n        int u = st[e.u], v = st[e.v];\n        if (S[v] == -1) {\n            pa[v] = e.u, S[v] = 1;\n            int nu = st[match[v]];\n            slack[v] = slack[nu] = 0;\n            S[nu] = 0, q_push(nu);\n        } else if (S[v] == 0) {\n            int lca = get_lca(u, v);\n            if (!lca) return augment(u, v), augment(v, u), true;\n            add_blossom(u, lca, v);\n        }\n        return false;\n    }\n    // 1 回増加できれば true．最大重みに達したら false．\n    bool matching() {\n        for (int x = 1; x <= nx; ++x) S[x] = -1, slack[x] = 0;\n        q.clear();\n        for (int x = 1; x <= nx; ++x)\n            if (st[x] == x && !match[x]) pa[x] = 0, S[x] = 0, q_push(x);\n        if (q.empty()) return false;\n        while (true) {\n            while (!q.empty()) {\n                int u = q.front();\n                q.pop_front();\n                if (S[st[u]] == 1) continue;\n                for (int v = 1; v <= n; ++v) {\n                    if (g[u][v].w > 0 && st[u] != st[v]) {\n                        if (dist(g[u][v]) == 0) {\n                            if (on_found_edge(g[u][v])) return true;\n                        } else update_slack(u, st[v]);\n                    }\n                }\n            }\n            long long d = INF;\n            for (int b = n + 1; b <= nx; ++b)\n                if (st[b] == b && S[b] == 1) d = std::min(d, lab[b] / 2);\n            for (int x = 1; x <= nx; ++x) {\n                if (st[x] != x || !slack[x]) continue;\n                if (S[x] == -1) d = std::min(d, dist(g[slack[x]][x]));\n                else if (S[x] == 0) d = std::min(d, dist(g[slack[x]][x]) / 2);\n            }\n            for (int u = 1; u <= n; ++u) {\n                if (S[st[u]] == 0) {\n                    if (lab[u] <= d) return false;  // 自由頂点の双対変数が 0 に達する\n                    lab[u] -= d;\n                } else if (S[st[u]] == 1) lab[u] += d;\n            }\n            for (int b = n + 1; b <= nx; ++b) {\n                if (st[b] != b) continue;\n                if (S[b] == 0) lab[b] += d * 2;\n                else if (S[b] == 1) lab[b] -= d * 2;\n            }\n            q.clear();\n            for (int x = 1; x <= nx; ++x)\n                if (st[x] == x && slack[x] && st[slack[x]] != x && dist(g[slack[x]][x]) == 0)\n                    if (on_found_edge(g[slack[x]][x])) return true;\n            for (int b = n + 1; b <= nx; ++b)\n                if (st[b] == b && S[b] == 1 && lab[b] == 0) expand_blossom(b);\n        }\n    }\n    // 戻り値: mate (0-indexed, いなければ -1)\n    std::vector<int> solve() {\n        long long w_max = 0;\n        for (int u = 0; u <= n; ++u) st[u] = u;\n        for (int u = 1; u <= n; ++u) {\n            flower_from[u][u] = u;\n            for (int v = 1; v <= n; ++v) w_max = std::max(w_max, g[u][v].w);\n        }\n        for (int u = 1; u <= n; ++u) lab[u] = w_max;\n        while (matching()) {}\n        std::vector<int> mate(n, -1);\n        for (int u = 1; u <= n; ++u)\n            if (match[u]) mate[u - 1] = match[u] - 1;\n        return mate;\n    }\n};\n\ntemplate <class T>\nstd::vector<int> weighted_general_matching_indices(int n, const std::vector<std::tuple<int, int, T>>& edges,\n                                                   bool max_cardinality = false) {\n    int m = int(edges.size());\n    // 各頂点対で使う辺 (重み最大，同じなら添字最小)\n    std::vector<std::vector<int>> best(n, std::vector<int>(n, -1));\n    long long wmin = 0, wmax = 0;\n    bool any = false;\n    for (int i = 0; i < m; ++i) {\n        auto [u, v, w] = edges[i];\n        assert(0 <= u && u < n && 0 <= v && v < n);\n        if (u == v) continue;\n        int& b = best[u][v];\n        if (b == -1 || std::get<2>(edges[b]) < w) b = best[v][u] = i;\n        long long x = (long long)w;\n        if (!any) wmin = wmax = x, any = true;\n        wmin = std::min(wmin, x), wmax = std::max(wmax, x);\n    }\n    // 本数を優先する場合: 重みを 1..R にずらし，さらに 1 本あたり C (> どの本数での重みの和) を足す\n    long long range = wmax - wmin + 1, bonus = 0;\n    if (max_cardinality && any) {\n        assert((long double)(n / 2 + 2) * (long double)range <= 1e17L);\n        bonus = (long long)(n / 2) * range + 1;\n    }\n    WeightedGeneralMatchingSolver solver(n);\n    for (int u = 0; u < n; ++u)\n        for (int v = u + 1; v < n; ++v) {\n            int i = best[u][v];\n            if (i < 0) continue;\n            long long w = (long long)std::get<2>(edges[i]);\n            solver.set_weight(u + 1, v + 1, max_cardinality ? w - wmin + 1 + bonus : w);\n        }\n    std::vector<int> mate = solver.solve(), result;\n    for (int u = 0; u < n; ++u)\n        if (mate[u] > u) result.push_back(best[u][mate[u]]);\n    std::sort(result.begin(), result.end());\n    return result;\n}\n\ntemplate <class T>\nstd::pair<T, std::vector<std::tuple<int, int, T>>> weighted_general_matching(\n    int n, const std::vector<std::tuple<int, int, T>>& edges, bool max_cardinality = false) {\n    std::pair<T, std::vector<std::tuple<int, int, T>>> result{T(0), {}};\n    for (int i : weighted_general_matching_indices(n, edges, max_cardinality)) {\n        result.first += std::get<2>(edges[i]);\n        result.second.push_back(edges[i]);\n    }\n    return result;\n}\n\n#include <cstdio>\nint main() {\n    int n, m;\n    if (std::scanf(\"%d %d\", &n, &m) != 2) return 0;\n    std::vector<std::tuple<int, int, long long>> edges(m);\n    for (auto& [u, v, w] : edges) std::scanf(\"%d %d %lld\", &u, &v, &w);\n    auto [weight, matching] = weighted_general_matching(n, edges);\n    std::printf(\"%d %lld\\n\", (int)matching.size(), weight);\n    for (auto [u, v, w] : matching) std::printf(\"%d %d\\n\", u, v);\n}\n"
+}

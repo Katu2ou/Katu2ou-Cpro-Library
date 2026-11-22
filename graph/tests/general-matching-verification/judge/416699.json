@@ -1,0 +1,101 @@
+{
+  "can_rejudge": false,
+  "case_results": [
+    {
+      "case": "example_00",
+      "checker_out": "b2sgT0s6IDMgbWF0Y2hpbmdzCg==",
+      "memory": 557056,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "example_01",
+      "checker_out": "b2sgT0s6IDEgbWF0Y2hpbmdzCg==",
+      "memory": 532480,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "issue610_00",
+      "checker_out": "b2sgT0s6IDcgbWF0Y2hpbmdzCg==",
+      "memory": 757760,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "random_00",
+      "checker_out": "b2sgT0s6IDkwIG1hdGNoaW5ncwo=",
+      "memory": 557056,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "random_01",
+      "checker_out": "b2sgT0s6IDk5IG1hdGNoaW5ncwo=",
+      "memory": 827392,
+      "status": "AC",
+      "time": 0.002
+    },
+    {
+      "case": "max_random_00",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MK",
+      "memory": 831488,
+      "status": "AC",
+      "time": 0.002
+    },
+    {
+      "case": "max_random_01",
+      "checker_out": "b2sgT0s6IDI1MCBtYXRjaGluZ3MK",
+      "memory": 2396160,
+      "status": "AC",
+      "time": 0.007
+    },
+    {
+      "case": "sparse_00",
+      "checker_out": "b2sgT0s6IDIyOCBtYXRjaGluZ3MK",
+      "memory": 798720,
+      "status": "AC",
+      "time": 0
+    },
+    {
+      "case": "sparse_01",
+      "checker_out": "b2sgT0s6IDExMyBtYXRjaGluZ3MK",
+      "memory": 806912,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "sparse_02",
+      "checker_out": "b2sgT0s6IDYxIG1hdGNoaW5ncwo=",
+      "memory": 823296,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "sparse_03",
+      "checker_out": "b2sgT0s6IDI0NSBtYXRjaGluZ3MK",
+      "memory": 802816,
+      "status": "AC",
+      "time": 0.001
+    },
+    {
+      "case": "sparse_04",
+      "checker_out": "b2sgT0s6IDIwNCBtYXRjaGluZ3MK",
+      "memory": 831488,
+      "status": "AC",
+      "time": 0.01
+    }
+  ],
+  "overview": {
+    "id": 416699,
+    "is_latest": true,
+    "lang": "cpp17",
+    "memory": 2396160,
+    "problem_name": "general_matching",
+    "problem_title": "Matching on General Graph",
+    "status": "AC",
+    "submission_time": "2026-11-13T01:55:39.019079Z",
+    "time": 0.01
+  },
+  "source": "/*\n  <一般グラフの最大マッチング (Edmonds の花アルゴリズム)>\n    - 二部グラフとは限らない無向グラフについて，最大マッチング (端点を共有しない辺の集合のうち，\n      辺の本数が最大のもの) を 1 つ求め，その辺集合を返す\n    - 奇数長の閉路 (花, blossom) を 1 点に縮約しながら，BFS で増加路を探す\n\n    [実装/関数]\n        - vector<pair<int,int>> general_matching(int n, const vector<pair<int,int>>& edges)\n            : 頂点 0..n-1，辺集合 edges の無向グラフの最大マッチングを返す．\n              返す各辺は edges に与えた (u, v) をそのままの向きで並べたもの (edges の添字の昇順)．\n              返り値の size() が最大マッチングの大きさ．\n        - vector<int> general_matching_indices(int n, const vector<pair<int,int>>& edges)\n            : 同じ最大マッチングを，edges での添字の昇順の列として返す．\n              重みや元の辺番号を使いたいときはこちら．\n        - vector<int> general_matching_mate(int n, const vector<pair<int,int>>& edges)\n            : mate[v] = v とマッチした頂点 (マッチしていなければ -1) を返す．\n\n    [計算時間]\n        - O(N^3 + NM)  (N = 頂点数, M = 辺数)\n        - 手元 (GCC -O2) では N = 500 の完全グラフ (M = 124750) で 0.02 秒以下\n          (貪欲な初期マッチングを外しても 0.02 秒程度)\n\n    [備考]\n        - 自己ループ (u == v) は無視する．多重辺があってもよい (返すのはそのうち 1 本)．\n        - 二部グラフなら Hopcroft-Karp (O(M√N)) の方が速い．\n        - 最大「重み」マッチングではない (辺の本数を最大化する)．\n        - 自由頂点から増加路が見つからなければ，以後の増加でも見つからない (Edmonds) ので，\n          各頂点から 1 回ずつ探せば十分である．\n\n    [参照]\n        - J. Edmonds, \"Paths, trees, and flowers\" (1965)\n        - https://cp-algorithms.com/graph/Edmonds_matching.html\n\n    [verified at]\n        - https://judge.yosupo.jp/problem/general_matching\n          (提出と判定の記録: tests/general-matching-verification/RESULTS.txt)\n        - ローカル: tests/general-matching-test.cpp (厳密解・Tutte 行列の階数と比較)\n\n    [使用例]\n        vector<pair<int,int>> edges = {{0,1},{1,2},{2,0},{2,3},{3,4}};\n        auto M = general_matching(5, edges);  // 例: {(0,1), (2,3)} などの 2 本\n        for (auto [u, v] : M) cout << u << \" \" << v << \"\\n\";\n*/\n\n#include <numeric>\n#include <utility>\n#include <vector>\n\nstruct GeneralMatchingSolver {\n    int n;\n    std::vector<std::vector<int>> adj;\n    std::vector<int> mate, par, base, que, seen;\n    std::vector<char> used, blossom;\n    int stamp = 0;\n\n    GeneralMatchingSolver(int n_) : n(n_), adj(n_), mate(n_, -1), seen(n_, 0) {}\n\n    void add_edge(int u, int v) {\n        if (u == v) return;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    // 交互木の中で a と b の花の共通の祖先 (の底) を求める\n    int lca(int a, int b) {\n        ++stamp;\n        while (true) {\n            a = base[a];\n            seen[a] = stamp;\n            if (mate[a] == -1) break;  // 根に着いた\n            a = par[mate[a]];\n        }\n        while (true) {\n            b = base[b];\n            if (seen[b] == stamp) return b;\n            b = par[mate[b]];\n        }\n    }\n\n    // v から花の底 b までの道の頂点に印を付け，par を花の向きに付け替える\n    void mark_path(int v, int b, int child) {\n        while (base[v] != b) {\n            blossom[base[v]] = blossom[base[mate[v]]] = 1;\n            par[v] = child;\n            child = mate[v];\n            v = par[mate[v]];\n        }\n    }\n\n    // root を根とする交互木を BFS で育て，増加路の終点 (自由頂点) を返す．無ければ -1\n    int find_path(int root) {\n        used.assign(n, 0);\n        par.assign(n, -1);\n        base.resize(n);\n        std::iota(base.begin(), base.end(), 0);\n        que.assign(1, root);\n        used[root] = 1;\n        for (size_t head = 0; head < que.size(); ++head) {\n            int v = que[head];\n            for (int to : adj[v]) {\n                if (base[v] == base[to] || mate[v] == to) continue;\n                if (to == root || (mate[to] != -1 && par[mate[to]] != -1)) {\n                    // to も偶頂点: 奇閉路ができたので縮約する\n                    int cur = lca(v, to);\n                    blossom.assign(n, 0);\n                    mark_path(v, cur, to);\n                    mark_path(to, cur, v);\n                    for (int i = 0; i < n; ++i) {\n                        if (!blossom[base[i]]) continue;\n                        base[i] = cur;\n                        if (!used[i]) used[i] = 1, que.push_back(i);\n                    }\n                } else if (par[to] == -1) {\n                    par[to] = v;\n                    if (mate[to] == -1) return to;\n                    used[mate[to]] = 1;\n                    que.push_back(mate[to]);\n                }\n            }\n        }\n        return -1;\n    }\n\n    void solve() {\n        // 貪欲に初期マッチングを作っておく (結果は変わらず，探索回数が減る)\n        for (int v = 0; v < n; ++v) {\n            if (mate[v] != -1) continue;\n            for (int to : adj[v]) {\n                if (mate[to] == -1) { mate[v] = to, mate[to] = v; break; }\n            }\n        }\n        for (int root = 0; root < n; ++root) {\n            if (mate[root] != -1) continue;\n            int v = find_path(root);\n            while (v != -1) {  // 増加路に沿ってマッチングを反転する\n                int pv = par[v], next = mate[pv];\n                mate[v] = pv, mate[pv] = v;\n                v = next;\n            }\n        }\n    }\n};\n\nstd::vector<int> general_matching_mate(int n, const std::vector<std::pair<int, int>>& edges) {\n    GeneralMatchingSolver solver(n);\n    for (auto [u, v] : edges) solver.add_edge(u, v);\n    solver.solve();\n    return solver.mate;\n}\n\nstd::vector<int> general_matching_indices(int n, const std::vector<std::pair<int, int>>& edges) {\n    std::vector<int> mate = general_matching_mate(n, edges), taken(n, 0), result;\n    for (int i = 0; i < (int)edges.size(); ++i) {\n        auto [u, v] = edges[i];\n        if (u != v && mate[u] == v && !taken[u]) {  // 多重辺は最初の 1 本だけ採用\n            taken[u] = taken[v] = 1;\n            result.push_back(i);\n        }\n    }\n    return result;\n}\n\nstd::vector<std::pair<int, int>> general_matching(int n, const std::vector<std::pair<int, int>>& edges) {\n    std::vector<std::pair<int, int>> result;\n    for (int i : general_matching_indices(n, edges)) result.push_back(edges[i]);\n    return result;\n}\n\n#include <cstdio>\nint main() {\n    int n, m;\n    if (std::scanf(\"%d %d\", &n, &m) != 2) return 0;\n    std::vector<std::pair<int, int>> edges(m);\n    for (auto& [u, v] : edges) std::scanf(\"%d %d\", &u, &v);\n    auto matching = general_matching(n, edges);\n    std::printf(\"%d\\n\", (int)matching.size());\n    for (auto [u, v] : matching) std::printf(\"%d %d\\n\", u, v);\n}\n"
+}

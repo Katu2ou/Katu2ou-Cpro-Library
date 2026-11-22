@@ -20,9 +20,10 @@ def digest(data):
 TASKS = []
 
 
-def task(key, problem, header, functions, main, mod=998244353):
+def task(key, problem, header, functions, main, mod=998244353, prelude=''):
+    # prelude: main の前に置く宣言（独自の係数型など）。省略時は何も出力しない。
     TASKS.append(dict(key=key, problem=problem, header=header,
-                      functions=functions, main=main, mod=mod))
+                      functions=functions, main=main, mod=mod, prelude=prelude))
 
 
 for name in ['inv', 'log', 'exp', 'pow', 'sqrt']:
@@ -112,8 +113,9 @@ def main():
 template<class V> void print(const V& v) {
   for(size_t i=0;i<v.size();++i) { if(i) cout<<' '; cout<<v[i]; } cout<<'\\n';
 }
-int main() { ios::sync_with_stdio(false); cin.tie(nullptr);
 '''
+        common += t.get('prelude', '')
+        common += 'int main() { ios::sync_with_stdio(false); cin.tie(nullptr);\n'
         common += t['main'] + '\n}\n'
         # Python fragments above use escaped newlines for C++ string literals.
         common = common.replace('\\\\n', '\\n')

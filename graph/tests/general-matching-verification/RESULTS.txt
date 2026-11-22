@@ -1,0 +1,54 @@
+一般グラフの最大マッチング (general-matching.cpp) 検証結果
+確認日時: 2026-11-13T10:56:07+09:00
+環境: macOS 15.6.1 arm64
+コンパイラ: g++-14 (Homebrew GCC 14.2.0) / Apple clang 17.0.0
+
+実装: ../../general-matching.cpp (Edmonds の花アルゴリズム, O(N^3 + NM))
+  general_matching(n, edges)          最大マッチングの辺 (u, v) の列
+  general_matching_indices(n, edges)  同じマッチングの edges での添字の列
+  general_matching_mate(n, edges)     各頂点の相手 (いなければ -1)
+
+Library Checker (公式ジャッジ、匿名提出):
+- general_matching: AC, 12 ケース, 最大 0.01 秒, 2.4 MB
+    https://judge.yosupo.jp/submission/416699
+    提出コードは submission.cpp (ライブラリ本体 + 入出力の main)。
+    サーバーから取得した提出ソースと手元の submission.cpp の SHA-256 が一致することを確認。
+    提出時点のライブラリのハッシュは manifest.json に記録。
+
+ローカル検証 (../general-matching-test.cpp):
+- GCC -O2 (C++17, C++20, -Wall -Wextra -Wshadow で警告なし) と
+  Clang AddressSanitizer + UndefinedBehaviorSanitizer で 33603 検査がすべて成功。
+- 毎回、返り値が「edges の辺からなり、端点を共有しない」こと、3 つの関数の結果が
+  互いに一致すること (添字の昇順、edges[添字] と一致、mate と整合) を確認。
+- 最大性は独立な方法と比較:
+  - n <= 20: bitmask DP による厳密解 (ランダム 33000 個、自己ループ・多重辺を含む)。
+  - n <= 500: 乱数 Tutte 行列の mod 998244353 での階数 / 2 (乱数を変えた 2 回が一致)。
+  - 既知の値: 空グラフ、自己ループのみ、多重辺、奇閉路 C_3..C_61、尾付き奇閉路、
+    奇閉路 2 つを辺で結んだもの、K_0..K_40、星、道、Petersen グラフ。
+  - 入れ子の花 (奇閉路の頂点をさらに奇閉路に置き換えたもの)。
+  - 頂点番号・辺の順番・辺の向きを入れ替えた版でも確認。
+- 貪欲な初期マッチングを取り除いた版でも全検査が成功 (花の縮約だけで正しいことの確認)。
+- 実装に誤りを 4 種類入れて、テストが失敗することを確認
+  (花を縮約しない、縮約時の par の付け替え漏れ、花の片側だけ縮約、多重辺の重複採用)。
+- verify.py local: 提出コードそのものを 2006 個の自作入力で検査
+  (n <= 14 の 2000 個は厳密解と一致、n = 500 の大きい入力は出力の妥当性と完全グラフの大きさ)。
+
+参考の実行時間 (GCC -O2、手元、ライブラリ関数のみ):
+  K500 (M = 124750): 0.001 秒 (貪欲なしで 0.016 秒)
+  K100 + K100,400 (自由頂点 300 個が残る): 0.010 秒
+  n = 500 の疎なランダムグラフ・三角形の鎖: 0.001 秒以下
+
+再現手順 (graph ディレクトリから):
+  g++-14 -std=c++17 -O2 tests/general-matching-test.cpp -o /tmp/gm && /tmp/gm
+  clang++ -std=c++17 -O1 -g -fsanitize=address,undefined tests/general-matching-test.cpp -o /tmp/gm-asan && /tmp/gm-asan
+  python3 tests/general-matching-verification/verify.py build
+  python3 tests/general-matching-verification/verify.py local
+  /opt/homebrew/bin/python3.12 tests/general-matching-verification/verify.py submit
+submit は匿名提出する。同一ソースで提出済みなら再提出せず、判定の取得だけを行う。
+ライブラリを編集したら build からやり直す。
+
+適用範囲:
+- 辺の本数を最大にするマッチング (重み付きではない)。
+- Library Checker の制約は N <= 500, 自己ループ・多重辺なし。自己ループ・多重辺の扱いは
+  ローカルのテストでのみ確認。
+- テストは記載した入力の範囲での検証であり、全入力に対する証明ではない。

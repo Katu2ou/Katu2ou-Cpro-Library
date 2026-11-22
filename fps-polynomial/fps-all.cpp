@@ -46,6 +46,9 @@
     p_recursive_nth(p,initial,N), fps_pow_coefficient_bsgs(f,k,N)
       polynomial-matrix-product.cpp / 行列サイズ・係数次数が固定なら O(sqrt(N) log(N+2))
       遠くの 1 項のみを計算。定数行列は O(log(N+1))、N>=p は周期を利用。
+    p_recursive_term(N,Q,a), p_recursive_table(N,Q,a)
+      p-recursive.cpp / 階数・係数次数が固定なら第 N 項 O(sqrt(N) log N)、列挙 O(N)
+      漸化式は sum(j=0..k) Q[j](n)*a[n-j]=0 の形で与える。
 
   [各関数の入力と返り値の早見表]
     fps は通常の係数列、SparseFPS<mint> は (次数,非零係数) の列。
@@ -147,6 +150,15 @@
       入力: 次数の小さい多項式 f、非負 int64_t の指数 k と次数 N（N<p）。
       返り値: [x^N] f(x)^k を mint で返す。先頭から N 項を作る関数ではない。
 
+    p_recursive_term(N,Q,a)
+      入力: 求める添字 N（非負 long long）、sum(j=0..k) Q[j](n)*a[n-j]=0 (n>=a.size()) の
+        係数多項式 Q（vector<fps>）、初期値 {a[0],...,a[m-1]}（vector<mint>、m>=k）。
+      返り値: a[N] を mint で返す。必要な Q[0](n) が 0 なら assert で停止。
+    p_recursive_table(N,Q,a)
+      入力: p_recursive_term と同じ。
+      返り値: a[0],...,a[N] を並べた長さ N+1 の vector<mint>。
+      p_recursive_nth とは漸化式の添字の向き・初期値の個数・返り値の型が異なる。
+
   [共通の約束]
     FPS を次数で打ち切る関数の N は「項数」で、計算は mod x^N。
     既定値 -1 は通常入力の長さ。総和を求める関数の N は総和の上端を表す。
@@ -177,4 +189,5 @@
 #include "prefix-sum-polynomial.cpp"
 #include "relaxed-multiplication.cpp"
 #include "polynomial-matrix-product.cpp"
+#include "p-recursive.cpp"
 #endif

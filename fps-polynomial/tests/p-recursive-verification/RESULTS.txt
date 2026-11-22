@@ -1,0 +1,78 @@
+P-recursive 数列 (p-recursive.cpp) 検証結果
+確認日時: 2026-11-11T23:23:52+09:00
+環境: macOS 15.6.1 arm64
+コンパイラ: g++-14 (Homebrew GCC 14.2.0) / Apple clang 17.0.0
+
+実装: ../../p-recursive.cpp
+  p_recursive_term(N, Q, a)   第 N 項。O(√N log N)
+  p_recursive_table(N, Q, a)  a_0, ..., a_N の列挙。O(N)
+入力の形・使用例・条件・計算量は実装先頭に記載。
+
+Library Checker (公式ジャッジ、匿名提出、5 提出すべて AC・計 79 ケース):
+- term_factorial: AC, 7 ケース, 最大 0.115 秒
+    問題 factorial / https://judge.yosupo.jp/submission/416389
+    p_recursive_term。a_n - n a_(n-1) = 0 (1 階、Q_0 は定数)。
+- term_factorial_order2: AC, 7 ケース, 最大 0.972 秒
+    問題 factorial / https://judge.yosupo.jp/submission/416390
+    p_recursive_term。n a_n + (-n^2+3n+2) a_(n-1) + (-3n^2+n+2) a_(n-2) = 0
+    (2 階・2 次。定数でない分母の積と 2x2 の多項式行列積の両方を通る)。
+- table_binomial: AC, 20 ケース, 最大 0.451 秒
+    問題 binomial_coefficient_prime_mod / https://judge.yosupo.jp/submission/416391
+    p_recursive_table。n! と 1/n! を N<=10^7 まで列挙。1/n! は Q_0(n) = n で一括逆元の経路。
+    法は実行時に決まる素数 (動的 mod)。m = 2 だけはライブラリの modint の対象外なので直接出力。
+- table_montmort: AC, 10 ケース, 最大 0.051 秒
+    問題 montmort_number_mod / https://judge.yosupo.jp/submission/416393
+    p_recursive_table。D_n - (n-1) D_(n-1) - (n-1) D_(n-2) = 0 (2 階)。
+    Q_0 = 1 なので逆元を使わず、合成数を含む任意の法で列挙。係数型はアダプタ内の剰余環。
+    M = 1 (零環) だけは直接出力。
+- table_pow_sparse: AC, 35 ケース, 最大 0.114 秒
+    問題 pow_of_formal_power_series_sparse / https://judge.yosupo.jp/submission/416395
+    p_recursive_table。g = h^e が満たす h g' = e h' g から得られる漸化式を列挙。
+    階数は最大 10^6 近く、零多項式でない Q_j は高々 10 個、係数は 1 次式。
+- 提出ソースをサーバーから取得し、手元の提出コードと SHA-256 が一致することを確認。
+  提出コードが展開している依存ライブラリも、現在のファイルと manifest.json のハッシュが一致。
+
+ローカル検証:
+- tests/run-tests.sh: GCC -O2、Clang AddressSanitizer + UndefinedBehaviorSanitizer の両方で
+  既存スイートと p-recursive-test.cpp がすべて成功 (gcc.log, sanitizer.log)。C++20 でも成功。
+- p-recursive-test.cpp の内容:
+  - 固定乱数の漸化式 (階数 0-4、次数 0-4、余分な初期項、途中・末尾の零多項式、末尾の 0) を、
+    Horner 法と逐次除算による独立した参照実装と比較。列挙は全項、第 N 項は複数の添字。
+  - mod 998244353 / 1000000007 / 97 / 17 / 3 と動的 mod。小さい法では添字が法を何周もする。
+  - 階乗・Catalan 数・Motzkin 数・撹乱順列・中央二項係数の既知の値。
+  - 列挙のブロック境界 (1023, 1024, 1025, 2048) と、列挙と第 N 項の一致 (N = 300001)。
+  - 小さい n で Q_0(n) = 0 となる漸化式を、初期項を余分に与えて使う場合。
+  - 階数 5000・非零の Q_j が 3 個の漸化式。
+  - 合成数の法 (2, 12, 10^9, 2^30) での列挙 (Q_0 = 1 と Q_0 = -1)。
+  - 巨大な添字: (p-1)! = -1、N >= p の階乗、2N < p の Catalan 数と閉じた式、C_(p-2)、
+    分母が零点を持たない漸化式の N = p-1, p, p+1, 3p+12345, 4*10^18 と閉じた式、
+    Fibonacci (定数係数) の N = 9*10^18 と倍加公式。
+- 実装に誤りを 4 種類入れて、テストが失敗することも確認した
+  (分母の掛け忘れ、差分表の更新範囲、行列の列の順序、ステップ数の 1 ずれ)。
+- 提出前に、5 本の提出コードを自作の愚直解・自作の入力と照合した
+  (Factorial 6 入力、二項係数 12 入力、Montmort 12 入力、疎な累乗 418 入力)。
+  疎な累乗の大きい入力は、別アルゴリズムの fps_pow_sparse の出力と比較。
+
+今回実行していないもの:
+- 公式の生成器・正解プログラム・チェッカーによるローカル全ケース実行 (verify.py local)。
+  公式リポジトリのコードを手元で実行する操作が許可されなかったため。
+  公式ケースでの判定は、上記のオンライン提出の結果のみ。
+
+参考の実行時間 (GCC -O2、mod 998244353、手元の環境):
+  列挙 N = 10^7: 階乗 約 0.11 秒、Catalan 数 約 0.25 秒、Motzkin 数 約 0.27 秒
+  第 N 項: Catalan 数 N = 4*10^8 約 0.05 秒、Motzkin 数 N = 9*10^8 約 0.15 秒
+
+再現手順 (fps-polynomial ディレクトリから):
+  tests/run-tests.sh
+  CXX=clang++ CXXFLAGS='-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer' tests/run-tests.sh
+  python3 tests/p-recursive-verification/verify.py build
+  python3 tests/p-recursive-verification/verify.py local /path/to/library-checker-problems
+  python3 tests/p-recursive-verification/verify.py submit
+submit は匿名提出する。同一ソースで判定取得済みなら再提出しない。
+submit には HTTPS が使える Python が必要 (今回は /opt/homebrew/bin/python3.12。
+pyenv の 3.9.13 は ssl モジュールがなく、通信前にエラーになる)。
+
+適用範囲:
+- 階数と係数多項式の次数が小さい漸化式が対象。第 N 項は k x k の多項式行列積を使う。
+- m <= n <= N のどこかで Q_0(n) = 0 (mod p) となる入力は assert で停止する。
+- テストは記載した入力条件・問題制約の範囲での検証であり、全入力に対する証明ではない。

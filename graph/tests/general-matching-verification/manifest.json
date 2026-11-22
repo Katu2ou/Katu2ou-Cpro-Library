@@ -1,0 +1,9 @@
+{
+  "problem": "general_matching",
+  "lang": "cpp17",
+  "source": "submission.cpp",
+  "source_sha256": "864a39290fac3370fcb402e853483950912647c39977218adee02a26ccb4ae97",
+  "libraries": {
+    "general-matching.cpp": "c9bb395c9cc6e4c1b31a2382b37d3f5a1da934e9dbd64bb3a9e8fc7f14e90c29"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "problem": "general_matching",
+    "lang": "cpp17",
+    "source": "submission.cpp",
+    "source_sha256": "864a39290fac3370fcb402e853483950912647c39977218adee02a26ccb4ae97",
+    "libraries": {
+      "general-matching.cpp": "c9bb395c9cc6e4c1b31a2382b37d3f5a1da934e9dbd64bb3a9e8fc7f14e90c29"
+    },
+    "started_at": "2026-11-13T01:55:38.569424+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416699,
+    "url": "https://judge.yosupo.jp/submission/416699",
+    "source_verified": true,
+    "overview": {
+      "id": 416699,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 2396160,
+      "problem_name": "general_matching",
+      "problem_title": "Matching on General Graph",
+      "status": "AC",
+      "submission_time": "2026-11-13T01:55:39.019079Z",
+      "time": 0.01
+    },
+    "checked_at": "2026-11-13T01:55:54.698704+00:00"
+  }
+]

@@ -1,0 +1,58 @@
+一般グラフの最大重みマッチング (weighted-general-matching.cpp) 検証結果
+確認日時: 2026-11-13T11:28:18+09:00
+環境: macOS 15.6.1 arm64
+コンパイラ: g++-14 (Homebrew GCC 14.2.0) / Apple clang 17.0.0
+
+実装: ../../weighted-general-matching.cpp (Edmonds の重み付き花アルゴリズム, 主双対法, O(N^3))
+  weighted_general_matching(n, edges, max_cardinality = false)          (重みの和, 辺の列)
+  weighted_general_matching_indices(n, edges, max_cardinality = false)  edges での添字の列
+  max_cardinality = true で「本数最大の中で重み最大」(最小重み完全マッチングは符号反転で)
+
+Library Checker (公式ジャッジ、匿名提出):
+- general_weighted_matching: AC, 24 ケース, 最大 0.311 秒, 最大 22 MB
+    https://judge.yosupo.jp/submission/416702
+    提出コードは submission.cpp (ライブラリ本体 + 入出力の main)。max_cardinality = false の経路。
+    サーバーから取得した提出ソースと手元の submission.cpp の SHA-256 が一致することを確認。
+    提出時点のライブラリのハッシュは manifest.json に記録。
+
+ローカル検証 (../weighted-general-matching-test.cpp):
+- GCC -O2 (C++17, C++20, -Wall -Wextra -Wshadow で警告なし) で 42190 検査がすべて成功。
+  Clang AddressSanitizer + UndefinedBehaviorSanitizer でも成功 (反復回数を減らした版、11190 検査)。
+- 毎回、返り値が edges の辺からなるマッチングであること、添字の昇順・edges[添字] との一致、
+  報告する重みの和と辺の重みの和の一致、通常モードで重み 0 以下の辺を使わないことを確認。
+- 最適性は独立な方法と比較:
+  - n <= 16: bitmask DP の厳密解。通常モード (重み最大) と max_cardinality (本数, 重み の辞書順最大) の両方。
+    重みの範囲 {1}, [1,2], [1,3], [1,10], [1,10^6], [-5,5], [-10^6,10^6], [0,2], [1,10^12]。
+    自己ループ・多重辺 (重みの異なる平行辺) を含むもの、疎で奇閉路の多いもの、奇閉路の鎖。
+  - 二部グラフ (片側 250 頂点まで): 別に書いたハンガリアン法の最大重み割当てと一致。
+  - 全辺が同じ重み: 重みなしの general-matching.cpp と本数が一致 (n <= 300)。
+  - 既知の値: 空グラフ、自己ループのみ、負の重みのみ、本数優先で重みが下がる例、
+    三角形 + 尾、最小重み完全マッチング (符号反転)、多重辺で重い方・添字の小さい方を選ぶこと。
+- 実装に誤りを 7 種類入れて確認。6 種類はテストが失敗または停止した
+  (花を展開しない、偶-偶辺の余裕を半分にしない、花の向きを揃えない、花の双対変数の更新量、
+   本数優先の加算量が小さい、多重辺で軽い方を残す)。
+  残る 1 種類 (終了条件 lab <= d を lab < d に変える) は、自由頂点の双対変数がちょうど 0 に
+  なるまで続けるだけで最適性条件を満たしたままなので、答えが変わらない (誤りではない)。
+- verify.py local: 提出コードそのものを自作の入力で検査。
+  n <= 13 の 1500 個は bitmask DP と一致。n = 20..120 の 40 個と n = 499, 500 の大きい入力
+  (完全グラフ・重み 1..10^6 を含む) は networkx 3.1 の max_weight_matching と重みの和が一致。
+
+参考の実行時間 (GCC -O2、手元、ライブラリ関数のみ、N = 500):
+  完全グラフ, 重み 1..10^6: 約 0.27 秒 (max_cardinality = true で約 0.22 秒)
+  完全グラフ, 重み (i+1)(j+1): 約 0.27 秒
+  完全グラフ, 重み 1..3 / 全部 1: 約 0.01 秒
+  p = 0.01, 重み 1..10^6: 約 0.06 秒
+
+再現手順 (graph ディレクトリから):
+  g++-14 -std=c++17 -O2 tests/weighted-general-matching-test.cpp -o /tmp/wgm && /tmp/wgm   (約 1 分)
+  python3 tests/weighted-general-matching-verification/verify.py build
+  python3 tests/weighted-general-matching-verification/verify.py local   (networkx があれば比較、約 3 分)
+  /opt/homebrew/bin/python3.12 tests/weighted-general-matching-verification/verify.py submit
+submit は匿名提出する。同一ソースで提出済みなら再提出せず、判定の取得だけを行う。
+ライブラリを編集したら build からやり直す。
+
+適用範囲:
+- 重みは整数。通常は |w| <= 10^17、max_cardinality = true では (N/2+2)(wmax-wmin+1) <= 10^17。
+- メモリは O(N^2) (N = 500 で約 20 MB)。辺が疎でも N が数千を超える用途には向かない。
+- Library Checker で通したのは通常モード。max_cardinality = true はローカルのテストのみで確認。
+- テストは記載した入力の範囲での検証であり、全入力に対する証明ではない。

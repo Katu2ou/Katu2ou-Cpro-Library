@@ -1,0 +1,29 @@
+[
+  {
+    "problem": "general_weighted_matching",
+    "lang": "cpp17",
+    "source": "submission.cpp",
+    "source_sha256": "2bd244cd42691ad9ede5c159b0ee1140ba0f51d270d98512a801ab373f26c3ee",
+    "libraries": {
+      "weighted-general-matching.cpp": "aac977c27b31a3cf93bbef6fefdaa56d97ec319fe2f502e1287597122d38221e"
+    },
+    "started_at": "2026-11-13T02:27:46.944635+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416702,
+    "url": "https://judge.yosupo.jp/submission/416702",
+    "source_verified": true,
+    "overview": {
+      "id": 416702,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 22061056,
+      "problem_name": "general_weighted_matching",
+      "problem_title": "General Weighted Matching",
+      "status": "AC",
+      "submission_time": "2026-11-13T02:27:47.189248Z",
+      "time": 0.311
+    },
+    "checked_at": "2026-11-13T02:28:18.679366+00:00"
+  }
+]

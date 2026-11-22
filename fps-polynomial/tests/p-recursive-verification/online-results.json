@@ -1,0 +1,191 @@
+[
+  {
+    "key": "term_factorial",
+    "problem": "factorial",
+    "lang": "cpp17",
+    "functions": [
+      "p_recursive_term",
+      "polynomial_matrix_product_bsgs",
+      "polynomial_product_bsgs"
+    ],
+    "source": "submissions/term_factorial.cpp",
+    "source_sha256": "7baa0e743f1c0601db56489fa2ecb8f790b6ff25dfbc59f8b5f5d420e8af0c54",
+    "libraries": {
+      "p-recursive.cpp": "25985ed0ce2439ac4c9f5322afbf8981bc23970f04181b903fa7ab2965b79a83",
+      "polynomial-matrix-product.cpp": "84735f1ae480d469c54e14f345862bdc94341047649e2f7c65c720e427578400",
+      "sampling-point-shift.cpp": "72e37d383d2185aa890324ba38e65bd99d2b63a7b5c0a85d8678eb45e9266237",
+      "formal-power-series.cpp": "0013c0da29c027df8393bc53eeab179ccf9c67726f9a88b3e6212c477282bcfa",
+      "multipoint-evaluation.cpp": "84b4f649ba80f261aa49229bd4bcb7e6e45b30f6b17e29cf9069957f6557f301",
+      "fps-sparse.cpp": "49aaef7a350656708a2d7f6c1d9982bb019fa161543d3df2d6f284348d95eb9b",
+      "fps-sqrt.cpp": "9144126a1a97e193f381d644d39e375afe9ebbe14e615e6eb6a3b402405a1c78"
+    },
+    "started_at": "2026-11-11T14:21:04.285762+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416389,
+    "url": "https://judge.yosupo.jp/submission/416389",
+    "source_verified": true,
+    "overview": {
+      "id": 416389,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 3293184,
+      "problem_name": "factorial",
+      "problem_title": "Factorial",
+      "status": "AC",
+      "submission_time": "2026-11-11T14:21:06.703537Z",
+      "time": 0.115
+    },
+    "checked_at": "2026-11-11T14:21:23.814033+00:00"
+  },
+  {
+    "key": "term_factorial_order2",
+    "problem": "factorial",
+    "lang": "cpp17",
+    "functions": [
+      "p_recursive_term",
+      "polynomial_matrix_product_bsgs",
+      "polynomial_product_bsgs"
+    ],
+    "source": "submissions/term_factorial_order2.cpp",
+    "source_sha256": "b0b2d122309c4824a7d8bf840b9a5905baae1827f213840772d8953f7605db88",
+    "libraries": {
+      "p-recursive.cpp": "25985ed0ce2439ac4c9f5322afbf8981bc23970f04181b903fa7ab2965b79a83",
+      "polynomial-matrix-product.cpp": "84735f1ae480d469c54e14f345862bdc94341047649e2f7c65c720e427578400",
+      "sampling-point-shift.cpp": "72e37d383d2185aa890324ba38e65bd99d2b63a7b5c0a85d8678eb45e9266237",
+      "formal-power-series.cpp": "0013c0da29c027df8393bc53eeab179ccf9c67726f9a88b3e6212c477282bcfa",
+      "multipoint-evaluation.cpp": "84b4f649ba80f261aa49229bd4bcb7e6e45b30f6b17e29cf9069957f6557f301",
+      "fps-sparse.cpp": "49aaef7a350656708a2d7f6c1d9982bb019fa161543d3df2d6f284348d95eb9b",
+      "fps-sqrt.cpp": "9144126a1a97e193f381d644d39e375afe9ebbe14e615e6eb6a3b402405a1c78"
+    },
+    "started_at": "2026-11-11T14:21:05.684242+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416390,
+    "url": "https://judge.yosupo.jp/submission/416390",
+    "source_verified": true,
+    "overview": {
+      "id": 416390,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 8929280,
+      "problem_name": "factorial",
+      "problem_title": "Factorial",
+      "status": "AC",
+      "submission_time": "2026-11-11T14:21:08.029225Z",
+      "time": 0.972
+    },
+    "checked_at": "2026-11-11T14:21:41.620691+00:00"
+  },
+  {
+    "key": "table_binomial",
+    "problem": "binomial_coefficient_prime_mod",
+    "lang": "cpp17",
+    "functions": [
+      "p_recursive_table"
+    ],
+    "source": "submissions/table_binomial.cpp",
+    "source_sha256": "da64ae0182d81539dbd3f31ef8a195c8c7516f30152ff739809c8e4d22153e67",
+    "libraries": {
+      "p-recursive.cpp": "25985ed0ce2439ac4c9f5322afbf8981bc23970f04181b903fa7ab2965b79a83",
+      "polynomial-matrix-product.cpp": "84735f1ae480d469c54e14f345862bdc94341047649e2f7c65c720e427578400",
+      "sampling-point-shift.cpp": "72e37d383d2185aa890324ba38e65bd99d2b63a7b5c0a85d8678eb45e9266237",
+      "formal-power-series.cpp": "0013c0da29c027df8393bc53eeab179ccf9c67726f9a88b3e6212c477282bcfa",
+      "multipoint-evaluation.cpp": "84b4f649ba80f261aa49229bd4bcb7e6e45b30f6b17e29cf9069957f6557f301",
+      "fps-sparse.cpp": "49aaef7a350656708a2d7f6c1d9982bb019fa161543d3df2d6f284348d95eb9b",
+      "fps-sqrt.cpp": "9144126a1a97e193f381d644d39e375afe9ebbe14e615e6eb6a3b402405a1c78"
+    },
+    "started_at": "2026-11-11T14:21:29.076682+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416391,
+    "url": "https://judge.yosupo.jp/submission/416391",
+    "source_verified": true,
+    "overview": {
+      "id": 416391,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 98959360,
+      "problem_name": "binomial_coefficient_prime_mod",
+      "problem_title": "Binomial Coefficient (Prime Mod)",
+      "status": "AC",
+      "submission_time": "2026-11-11T14:21:31.413803Z",
+      "time": 0.451
+    },
+    "checked_at": "2026-11-11T14:22:10.550253+00:00"
+  },
+  {
+    "key": "table_montmort",
+    "problem": "montmort_number_mod",
+    "lang": "cpp17",
+    "functions": [
+      "p_recursive_table"
+    ],
+    "source": "submissions/table_montmort.cpp",
+    "source_sha256": "7fa0513cad8150adc303ce4514fe4c43ba28a324fd8c87fd4feaf5c7e7c16f43",
+    "libraries": {
+      "p-recursive.cpp": "25985ed0ce2439ac4c9f5322afbf8981bc23970f04181b903fa7ab2965b79a83",
+      "polynomial-matrix-product.cpp": "84735f1ae480d469c54e14f345862bdc94341047649e2f7c65c720e427578400",
+      "sampling-point-shift.cpp": "72e37d383d2185aa890324ba38e65bd99d2b63a7b5c0a85d8678eb45e9266237",
+      "formal-power-series.cpp": "0013c0da29c027df8393bc53eeab179ccf9c67726f9a88b3e6212c477282bcfa",
+      "multipoint-evaluation.cpp": "84b4f649ba80f261aa49229bd4bcb7e6e45b30f6b17e29cf9069957f6557f301",
+      "fps-sparse.cpp": "49aaef7a350656708a2d7f6c1d9982bb019fa161543d3df2d6f284348d95eb9b",
+      "fps-sqrt.cpp": "9144126a1a97e193f381d644d39e375afe9ebbe14e615e6eb6a3b402405a1c78"
+    },
+    "started_at": "2026-11-11T14:21:46.894192+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416393,
+    "url": "https://judge.yosupo.jp/submission/416393",
+    "source_verified": true,
+    "overview": {
+      "id": 416393,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 14692352,
+      "problem_name": "montmort_number_mod",
+      "problem_title": "Montmort Number",
+      "status": "AC",
+      "submission_time": "2026-11-11T14:21:49.344556Z",
+      "time": 0.051
+    },
+    "checked_at": "2026-11-11T14:22:50.573421+00:00"
+  },
+  {
+    "key": "table_pow_sparse",
+    "problem": "pow_of_formal_power_series_sparse",
+    "lang": "cpp17",
+    "functions": [
+      "p_recursive_table"
+    ],
+    "source": "submissions/table_pow_sparse.cpp",
+    "source_sha256": "5b5c9af75d275ab5c0cdb001addf55d43b7d0942e2968ef438207359892e712a",
+    "libraries": {
+      "p-recursive.cpp": "25985ed0ce2439ac4c9f5322afbf8981bc23970f04181b903fa7ab2965b79a83",
+      "polynomial-matrix-product.cpp": "84735f1ae480d469c54e14f345862bdc94341047649e2f7c65c720e427578400",
+      "sampling-point-shift.cpp": "72e37d383d2185aa890324ba38e65bd99d2b63a7b5c0a85d8678eb45e9266237",
+      "formal-power-series.cpp": "0013c0da29c027df8393bc53eeab179ccf9c67726f9a88b3e6212c477282bcfa",
+      "multipoint-evaluation.cpp": "84b4f649ba80f261aa49229bd4bcb7e6e45b30f6b17e29cf9069957f6557f301",
+      "fps-sparse.cpp": "49aaef7a350656708a2d7f6c1d9982bb019fa161543d3df2d6f284348d95eb9b",
+      "fps-sqrt.cpp": "9144126a1a97e193f381d644d39e375afe9ebbe14e615e6eb6a3b402405a1c78"
+    },
+    "started_at": "2026-11-11T14:22:15.792704+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 416395,
+    "url": "https://judge.yosupo.jp/submission/416395",
+    "source_verified": true,
+    "overview": {
+      "id": 416395,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 67117056,
+      "problem_name": "pow_of_formal_power_series_sparse",
+      "problem_title": "Pow of Formal Power Series (Sparse)",
+      "status": "AC",
+      "submission_time": "2026-11-11T14:22:18.204251Z",
+      "time": 0.114
+    },
+    "checked_at": "2026-11-11T14:23:43.408285+00:00"
+  }
+]

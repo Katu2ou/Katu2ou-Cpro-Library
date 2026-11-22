@@ -1,0 +1,9 @@
+{
+  "problem": "general_weighted_matching",
+  "lang": "cpp17",
+  "source": "submission.cpp",
+  "source_sha256": "2bd244cd42691ad9ede5c159b0ee1140ba0f51d270d98512a801ab373f26c3ee",
+  "libraries": {
+    "weighted-general-matching.cpp": "aac977c27b31a3cf93bbef6fefdaa56d97ec319fe2f502e1287597122d38221e"
+  }
+}
