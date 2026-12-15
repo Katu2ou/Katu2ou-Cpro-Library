@@ -1,0 +1,2050 @@
+{
+  "addition_of_big_integers": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "addition_of_big_integers",
+    "sha256": "e0f94effedf6e9fbc2cd7a9fab66207dfc45876c7aebad7be75a53b527764c1a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "addition_of_hex_big_integers": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "addition_of_hex_big_integers",
+    "sha256": "faa17ce28d372084414e8ba63030a2db3206528f77f78c584a68356dcc6ff9dd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "adjugate_matrix": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "adjugate_matrix",
+    "sha256": "74fdc21e134533d951baefe9d48b548dc76a4a5fd4e6509d74ad0848dc9dfb42",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "aho_corasick": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "aho_corasick",
+    "sha256": "1a563e13823caef6ecf2dd154097dda5a3f7c848fb909c49b53451ca72d31430",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "all_furthest_neighbors": {
+    "cases": 15,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "all_furthest_neighbors",
+    "sha256": "bdfd15558216f99029884258ec24b1cf1611bce3be44e369f971bc223fe3d955",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "aplusb": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "aplusb",
+    "sha256": "039e0e2b6725e7172a82c2f2a526e5c76bc66806032a830872c48122d908f667",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "area_of_union_of_rectangles": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "area_of_union_of_rectangles",
+    "sha256": "a5901a5c3f85d826401c67e8bb568006ef6af9548b46047d828bfeb8d14a9ed4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "assignment": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "assignment",
+    "sha256": "c1750d233be4e7d64808bee9b85e3842921e4d66a84100e4f5cc7ac07cb5aed5",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "associative_array": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "associative_array",
+    "sha256": "2657ea4e3d5a20674be73b8df3b4ed08d5766601361c20ffe946bcfd770cf169",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bell_number": {
+    "cases": 11,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bell_number",
+    "sha256": "2d9063dbe004f8501923c9c280ea4f1505a780c427a05747592e9455ccfc2d7d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bernoulli_number": {
+    "cases": 11,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bernoulli_number",
+    "sha256": "95fceb8327b605c8eb29a37ca97bdd31dff6743bb95a0f7a81815aba9cb4f30f",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "biconnected_components": {
+    "cases": 6,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "biconnected_components",
+    "sha256": "ddded87b8d68d86f45723fea5186a948318d780023c919dc45eed684b2dd5fc8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "binomial_coefficient": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "binomial_coefficient",
+    "sha256": "dbe3d88c25ab1baa8e67506a7bf8ab4ad34c85fe85d7bbe2acffc648bf0cb061",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "binomial_coefficient_prime_mod": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "binomial_coefficient_prime_mod",
+    "sha256": "413ae60c984664ed01c6d26a0f9685e0ac7297657ccaf6f8b6691e29f8fd0fe4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bipartite_edge_coloring": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "bipartite_edge_coloring",
+    "sha256": "e194632b26a43d779bf72fef3358f4b8457badf7fb5eafc88543f1140495ac64",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bipartite_independent_set": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bipartite_independent_set",
+    "sha256": "c7f3458176a1cf3ccc35b434d9744d03ef6a148803226d5f25cc606f8a526344",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bipartitematching": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bipartitematching",
+    "sha256": "e57c51b16d5531d3f09851ceb84452f7f8ebc0cc3495bdadf5f3914bc403ffc7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bitwise_and_convolution": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bitwise_and_convolution",
+    "sha256": "42bd0f16b55fd17ae63ea0eefd0b33644ed2e40da6a0750d240f1abb37a61888",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "bitwise_xor_convolution": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "bitwise_xor_convolution",
+    "sha256": "e80c1c8e1413942e933eaaed235100b8c86e0f25760ed9feb2d1cbb76c703e46",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "cartesian_tree": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "cartesian_tree",
+    "sha256": "718f219fea37ecabe70c8bd058a7d2d99e9376f73b832a2bf23a6072f7495a36",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "characteristic_polynomial": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "characteristic_polynomial",
+    "sha256": "79bcfb7b0f430ee87c26a7569f3432539ae0a0cd518e1a5511aa55e4defbdf20",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "chordal_graph_recognition": {
+    "cases": 22,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "chordal_graph_recognition",
+    "sha256": "0a4a63d20d645564ac5b36b6bbcd3006ae3196a716f5a72ee541ebc17959e408",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "chromatic_number": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "chromatic_number",
+    "sha256": "3397b188c686d9b593a5deb04292478f531444d87d6ddce230f70d9a9f129f6a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "chromatic_polynomial": {
+    "cases": 34,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "chromatic_polynomial",
+    "sha256": "76168fea334d31d85e4c4a9f2e111091338ac2d26a5923781f0774191375bad0",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "closest_pair": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "closest_pair",
+    "sha256": "691f0d8108e4a155cb21aca93394062f92b678e7e263500a67d467ad20fb64d1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "common_interval_decomposition_tree": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "common_interval_decomposition_tree",
+    "sha256": "45eb7490b18049b9684c7087a72b383bf50abe9cc23a28ff8824a422b1535648",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "composition_of_formal_power_series": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "composition_of_formal_power_series",
+    "sha256": "afe4264dcace1bd4f6511ee1ad741c0cd797e88b340146175ae3e52386b46af2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "composition_of_formal_power_series_large": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "composition_of_formal_power_series_large",
+    "sha256": "375d0e780b48a43aa1af66fe8b6c28b3c8d33e3f97cb797ab552bad83cd8544d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "compositional_inverse_of_formal_power_series": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "compositional_inverse_of_formal_power_series",
+    "sha256": "f1b928daf2ed92eb719e60150213d38bc7e2cf09b43f13c4cf42395e70761f61",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "compositional_inverse_of_formal_power_series_large": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "compositional_inverse_of_formal_power_series_large",
+    "sha256": "1a39d267a4b9f3a7af302855d1b2a988bda3811d5fe239633b575776ac881c32",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "connected_components_of_complement_graph": {
+    "cases": 6,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "connected_components_of_complement_graph",
+    "sha256": "c2437d251cefae600fdceef8bec781aea0d80d66eede21998bcf47fe6ac1010c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "consecutive_terms_of_linear_recurrent_sequence": {
+    "cases": 43,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "consecutive_terms_of_linear_recurrent_sequence",
+    "sha256": "1b0a3f045233c46815e1a7352a315f73da2515920b0a976fc99c1d38fd9e9953",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "conversion_from_monomial_basis_to_newton_basis": {
+    "cases": 15,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "conversion_from_monomial_basis_to_newton_basis",
+    "sha256": "7c0e7276674acff8c0b8a90fef05ac863fbd5c5c1a632a2f8214a77c5b6e9383",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convex_layers": {
+    "cases": 21,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "convex_layers",
+    "sha256": "4f5ac51ed4818ab9ad8872fa6fc84335a796274fd3595cbf92b1194886eec5e4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convolution_F_2_64": {
+    "cases": 51,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "convolution_F_2_64",
+    "sha256": "59bea7b1c85d6a86e0e9f70050aa0f578ed6a89fc9e2db74c2f9eec16d184850",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convolution_mod": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "convolution_mod",
+    "sha256": "a7b03c4cb9902741a42cc25fb75cba30e02cd6d6c75e8ed635e1d05e8006253e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convolution_mod_1000000007": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "convolution_mod_1000000007",
+    "sha256": "380822968093fd0f9f50e61854072f3d4cbdfff27ab14611dad9487b5e5254d8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convolution_mod_2_64": {
+    "cases": 44,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "convolution_mod_2_64",
+    "sha256": "71237fa9ade41c31382a3f82ae525256518b7d6f511f28d1b7544c662ba0de6c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "convolution_mod_large": {
+    "cases": 54,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "convolution_mod_large",
+    "sha256": "ac6b9ebc8e7107e0a6e763921ffe546b69615182b921af035a11eebc5c212f35",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "count_points_in_triangle": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "count_points_in_triangle",
+    "sha256": "c0e671a242e470a5c8c68094f6d5e9c719067414adab3dad14fda412480a49be",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_c4": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "counting_c4",
+    "sha256": "07731eb12c7606b9acd6461341801666e63b8b2decfcafb365bde6bc0b4b3c62",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_eulerian_circuits": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "counting_eulerian_circuits",
+    "sha256": "f8b0f0cb0a7214a09e34c6601e457542e07718e95759d4f1cef393edf87f2866",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_primes": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "counting_primes",
+    "sha256": "0c1c4453c0742eeaee6e7504687c268197f05dbf6a82a644ce8fa0812df636e7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_spanning_tree_directed": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "counting_spanning_tree_directed",
+    "sha256": "9338f4e842309a082b76c41a90043eedcdb0c7eb8be22007dbd477de0c0e4bcb",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_spanning_tree_undirected": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "counting_spanning_tree_undirected",
+    "sha256": "0aa624c7880db63fbed2cef308701f31e6c8501884af0867d53befe4cacb23d6",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "counting_squarefrees": {
+    "cases": 25,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "counting_squarefrees",
+    "sha256": "c57aa2fd8c2adcfb75253d17852279e8e45d3b9baf677b79f50c6f49c3419151",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "cycle_detection": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "cycle_detection",
+    "sha256": "78d9b09e6380553dcdd05e87aa641c28c83ad11d0727ae1be031da60705a5bd6",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "cycle_detection_undirected": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "cycle_detection_undirected",
+    "sha256": "da489f39386c34008ab5fcf274496cc4fc42aea62a9fdeeef158ce03ea5fd010",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "deque": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "deque",
+    "sha256": "6d249ac67041e5de5339a790ed1fc7cc5fdb9f00f59061bc0f9bc69a978dd1ad",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "deque_operate_all_composite": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "deque_operate_all_composite",
+    "sha256": "d679ae4ff4b4dcca72f3d3d033360938919a6500808aedd4f5ce4f9f88af9865",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "directedmst": {
+    "cases": 12,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "directedmst",
+    "sha256": "cf3065bb631be2ec9c2b7dd820745a114dd5f6c2a8c5de552f20add7c00aaba1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dirichlet_convolution_and_prefix_sums": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dirichlet_convolution_and_prefix_sums",
+    "sha256": "fcf51333793d7b709c3dac4e2364d25fe9065252a078cd1fae0ef6b9a68cbacb",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dirichlet_inverse_and_prefix_sums": {
+    "cases": 25,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dirichlet_inverse_and_prefix_sums",
+    "sha256": "3b15d791257c4d97bcba34e679983ca129012210056eb71ad9d33a0b93e9e4e7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "discrete_logarithm_fixed_mod": {
+    "cases": 34,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "discrete_logarithm_fixed_mod",
+    "sha256": "4dde64b336714b247d1d505d478a0f548c4fc1ec119e3667f71a60b837d688f7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "discrete_logarithm_mod": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "discrete_logarithm_mod",
+    "sha256": "66cdac72a5ecd8cf00c139212667acfecc3621e5ed561b972da91d8602c40de4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "division_of_big_integers": {
+    "cases": 27,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "division_of_big_integers",
+    "sha256": "170b2e6fabac41e571e57c6a2cad90185d50a5e47d9bc160ea4a262d36777024",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "division_of_hex_big_integers": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "division_of_hex_big_integers",
+    "sha256": "3b30a76797cdeded09efbbb08aa02a63ec9d97052c37e2f985d27169ec9c789e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "division_of_polynomials": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "division_of_polynomials",
+    "sha256": "34c0e0fe82668d5de72dde355c771a6d0760d10eef234430203e62ae7b0814df",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dominatortree": {
+    "cases": 13,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dominatortree",
+    "sha256": "854a63c1ac5611b48240c644cd36a0d572016904aec571ee40644b2af0239cee",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "double_ended_priority_queue": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "double_ended_priority_queue",
+    "sha256": "151f23848bbc548e2fd1e1df458165f1237203dcb34822c205661b2946e32d6c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_graph_vertex_add_component_sum": {
+    "cases": 19,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_graph_vertex_add_component_sum",
+    "sha256": "e3cf6706295b968bf86a21fc2cbe6c69ea6fdfb15cbc999eeb8d1c9f47454b31",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_point_set_rectangle_affine_rectangle_sum": {
+    "cases": 25,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_point_set_rectangle_affine_rectangle_sum",
+    "sha256": "d3585e8ad98748411188421d07d3bc88ba262fd9493c449a8fd8d40589ad1346",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_sequence_range_affine_range_sum": {
+    "cases": 33,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_sequence_range_affine_range_sum",
+    "sha256": "caacad7ee302726cda30cee8b4ed83d00f6181bbcc0017fb4bd0293f6e560d1e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_tree_subtree_add_subtree_sum": {
+    "cases": 18,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_tree_subtree_add_subtree_sum",
+    "sha256": "c5bc494be83a8959418b4763182dea9a58d780f608265bcb93d22617ed6ba3c6",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_tree_vertex_add_path_sum": {
+    "cases": 15,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_tree_vertex_add_path_sum",
+    "sha256": "2f2aa0c06f24d7869bed29d05d49e377199c48656cd8921029ad80a4c666b64c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_tree_vertex_add_subtree_sum": {
+    "cases": 18,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_tree_vertex_add_subtree_sum",
+    "sha256": "ed0e5285bdb60b2ae1c81a3d2345bda995452017761c576f53134f3755454db1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "dynamic_tree_vertex_set_path_composite": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "dynamic_tree_vertex_set_path_composite",
+    "sha256": "91c8828fe4e1e0ce076f8b7d3c6c4559b8830982187fd493ad5295d116348a96",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "eertree": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "eertree",
+    "sha256": "fe7869541ec9278c1335b79fe83f317e2caf7c4d63f727ca1293bdf188062987",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "enumerate_cliques": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "enumerate_cliques",
+    "sha256": "b2d7ba1141177e7ff2b3290f4762adfe92fa266095ebc3e14302d66986d50451",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "enumerate_palindromes": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "enumerate_palindromes",
+    "sha256": "d52a5fd6fd210baa4be1ea9345ea6d4d255b83bea1e8a7e07dc998b480d9973d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "enumerate_primes": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "enumerate_primes",
+    "sha256": "2aa807a6d45dbcacf14c441d386759a0097706c887e0b3bf03b147a7d511075a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "enumerate_quotients": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "enumerate_quotients",
+    "sha256": "a753096ee6d9f2839455a0c9304d24fd8a62fac9753231ea5b1b3738308a0e2e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "enumerate_triangles": {
+    "cases": 17,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "enumerate_triangles",
+    "sha256": "0511d79eaa59d74f146a697dba5321df64da7f0f8fdec436363806b461a991bc",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "euclidean_mst": {
+    "cases": 29,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "euclidean_mst",
+    "sha256": "5955ed1f361b802437dd441049026ce5bfa101e13af0738a8bbe614f73e96b5d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "eulerian_trail_directed": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "eulerian_trail_directed",
+    "sha256": "af6cf315519d9e282f73424f5eee748310f60709b30632c61bbf8213b917b987",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "eulerian_trail_undirected": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "eulerian_trail_undirected",
+    "sha256": "746422c5a256c712370a1e3039f6cdca7f7a6ec2d0829564392bfabf59593daf",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "exp_of_formal_power_series": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "exp_of_formal_power_series",
+    "sha256": "67b5943d4d438095b2473420c2344282f894aa76d377d4cfb32c9978b6803dd2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "exp_of_formal_power_series_sparse": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "exp_of_formal_power_series_sparse",
+    "sha256": "a422ea926bf534dc25a2bebed17b400ae2fa8d275732074eeb4a5d97a90b94ef",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "exp_of_set_power_series": {
+    "cases": 13,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "exp_of_set_power_series",
+    "sha256": "1c6e717b12a112957f7943ce441442e6bff0415eac59895bb4a342dbd96675a1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "factorial": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "factorial",
+    "sha256": "a203e62495d47d9d20b5f4c584609969cb5b5e820e7ac028c64f2c9ae7db52f4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "factorization_of_polynomials": {
+    "cases": 67,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "factorization_of_polynomials",
+    "sha256": "b6436bc68256a3821264226f9e93ddc806f85addd0d61cb2bf67601537aacc21",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "factorize": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "factorize",
+    "sha256": "21ab586d02cdf8342a006a883d11081054a9a97fd54bb3f42c32c8e5087b6e1e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "find_linear_recurrence": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "find_linear_recurrence",
+    "sha256": "2d75604c7a9b7640538fa811b1afbc9fea7c41c62987390adaa4e2d87ea146fc",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "frequency_table_of_tree_distance": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "frequency_table_of_tree_distance",
+    "sha256": "c5b7792f6251aaf048a54d62b6eb54c21a51b396d18edc6eb5ca4adb901b5aa2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "furthest_pair": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "furthest_pair",
+    "sha256": "0a28d086e74a397c0cb4eb125ceeb7ecda62fc4f1d7b0fa096a892f5d834ccf7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "gcd_convolution": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "gcd_convolution",
+    "sha256": "51c83502037fe78e48082a647e05b113af79c29eec2e137355cb07caba7266ca",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "gcd_of_gaussian_integers": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "gcd_of_gaussian_integers",
+    "sha256": "b06f28ce3ce0a4ff7e529300c2e0002f4812dedd06ebba12fc67cc66ffa40d2a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "general_matching": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "general_matching",
+    "sha256": "c7c37c2978e7ebc8ce7e6941535ab2923fbdbdb7d98bc071c33a3c85956900c1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "general_weighted_matching": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "general_weighted_matching",
+    "sha256": "95e3898bc1304ff020abba7bc1c5089c5ee878ef01f3e53a4251cac00fd0a621",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "global_minimum_cut_of_dynamic_star_augmented_graph": {
+    "cases": 21,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "global_minimum_cut_of_dynamic_star_augmented_graph",
+    "sha256": "ed2fae1c63829a08610799fc18eeb953637f7a353f4b168bf53b77551091637e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "hafnian_of_matrix": {
+    "cases": 11,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "hafnian_of_matrix",
+    "sha256": "3a7baccaa3f9867e5ce9ba218b0b2735fc0bab76e9db4c3b468a91dfb4501ab6",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "incremental_minimum_spanning_forest": {
+    "cases": 17,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "incremental_minimum_spanning_forest",
+    "sha256": "9a2ecd57028db67311806e3752668144cf7ee5474dbdc5e6b20a277279e37d20",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "incremental_scc": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "incremental_scc",
+    "sha256": "ab41e025d0da6539d333a3fd85f0b841d15a38d501f32bb3c8a625bac4495808",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "intersection_of_f2_vector_spaces": {
+    "cases": 17,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "intersection_of_f2_vector_spaces",
+    "sha256": "ab2ea2592bc0844af03d80f7a2cfb5c576b4193ecffc218fb047ac14c6bc3cb3",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inv_of_formal_power_series": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "inv_of_formal_power_series",
+    "sha256": "c3eee8ffa32c00cfa0ddeeabc400d0198c9c4aec8acdc9e2d25d3f0f20267288",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inv_of_formal_power_series_2d": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "inv_of_formal_power_series_2d",
+    "sha256": "f56b9f1958a11faf9703ce391153c3e9809166473edbd67067728299bab6ab72",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inv_of_formal_power_series_sparse": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "inv_of_formal_power_series_sparse",
+    "sha256": "5b2d48516347f94fd856ecaf3e4d2c0d5100ee69a461d7cb8f3068bc155d8bb0",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inv_of_polynomials": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "inv_of_polynomials",
+    "sha256": "d8f8ee6824065adb99d4e4acd850ead2c469d2b06b985871135788c600b5df5c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inverse_matrix": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "inverse_matrix",
+    "sha256": "3609931d444321910b12d3dc1cc598c83569e6a956e9df867b27d3d939020859",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "inverse_matrix_mod_2": {
+    "cases": 37,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "inverse_matrix_mod_2",
+    "sha256": "231a7517ea8671a2d9f8cde0e8805acd127391aae2ad694194078cb24bb84124",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "jump_on_tree": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "jump_on_tree",
+    "sha256": "e4c602959eb787bcd2b928916455b6fe6227f19b0a741e881157be9736212e37",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "k_shortest_walk": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "k_shortest_walk",
+    "sha256": "36a656910323a557ecdc71eb75b9877bba424b80b683b5df80e38e884d6daff4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "kth_root_integer": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "kth_root_integer",
+    "sha256": "1d49e63cce964580ef06a48bbe9ebf90fe1309e933db3ae01c25b8abc26a2b17",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "kth_root_mod": {
+    "cases": 22,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "kth_root_mod",
+    "sha256": "b3a9a32289d909bce5eb0b23757fe13a6411251d1f57542e278f5bed94c8b764",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "kth_term_of_linearly_recurrent_sequence": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "kth_term_of_linearly_recurrent_sequence",
+    "sha256": "47398436f3a6c3fa23abeac80758468fa65e0e8bb62331f1a54a3582166c01d7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "lca": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "lca",
+    "sha256": "81072e39608cab27671c22afa437fb15539763d2455289fea327fdaf8a5e2f6a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "lcm_convolution": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "lcm_convolution",
+    "sha256": "bb71b8059c730f4ad64ced5e4dda5fa45e0bcbda7065c91952269beb6d289cfe",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "line_add_get_min": {
+    "cases": 15,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "line_add_get_min",
+    "sha256": "059f9766f4f47b046a8710e17d668094f988defc2946f85c920334510beaf1d9",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "log_of_formal_power_series": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "log_of_formal_power_series",
+    "sha256": "7f307cb8502ee6892e4880d9f585dd04a92fa20dcf41271bee89355380118cd0",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "log_of_formal_power_series_sparse": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "log_of_formal_power_series_sparse",
+    "sha256": "a8e523615c12e916c96ffb3dda21d044f263fedfd9d773f739a80dc36062c9dd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "log_of_set_power_series": {
+    "cases": 12,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "log_of_set_power_series",
+    "sha256": "924905cf2f206d2ed6dbf9e0b81ddb03155d1249eae8f2b4489f439423b91301",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "longest_common_substring": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "longest_common_substring",
+    "sha256": "135d8bf341acd4cf0e006a26f1dde7ea6b0b2d8c09773a8e5899388b9ab2c605",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "longest_increasing_subsequence": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "longest_increasing_subsequence",
+    "sha256": "e3a1c9fa27738dbde49c9554bbbefe806b8ab43813bc6f6a66c5c428c001210c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "lyndon_factorization": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "lyndon_factorization",
+    "sha256": "69ab9fd41a8b3eb62c7bcf8df9fa17457dfbf70386f674588dedb49c8d5e337c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "majority_voting": {
+    "cases": 12,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "majority_voting",
+    "sha256": "1542e91b9cf6b436490bb75dab1f0e13199a811d81a5e4ebdab98a244eaf505c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "manhattanmst": {
+    "cases": 16,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "manhattanmst",
+    "sha256": "aa13d198b8bd646da97ed8ea93992579ec7f9bf4424d1e712bc2dd220d7fa2db",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "many_aplusb": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "many_aplusb",
+    "sha256": "2fe517378fcd618b2edfda81c8ee6b4304a8b97176f49fddcc65bbd2d6924e96",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "many_aplusb_128bit": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "many_aplusb_128bit",
+    "sha256": "0884db50d2b730d2a254da2856c72f98c804aa42c7290811dbe09bbd59b4b69d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "many_factorials": {
+    "cases": 12,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "many_factorials",
+    "sha256": "632434a5bfaec727d6f77fbd4466d115c3c1a78c3bf35f9bdcf9272dcb9443fd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_det": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_det",
+    "sha256": "729bd3e38a3e67b1afc3fb3d87f5e4099264e99efd35e4f3306db0fd44f1cbb1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_det_arbitrary_mod": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_det_arbitrary_mod",
+    "sha256": "95f7e8226c4a8869bfd2348fe812cc9e759420f065cb71f3795ae877528ae1a8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_det_mod_2": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_det_mod_2",
+    "sha256": "a734979375956f85acd0a6156896bfacb6f67dc027aa7d23c380f7718ad15e1c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_product": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_product",
+    "sha256": "e8279e7f74739113e178f3892bd7cd8d5be070bf58d71e2dcd3d97211a9e4b8a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_product_mod_2": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_product_mod_2",
+    "sha256": "95076dfb392f7547ab5ccac90d85387bd4e0fcd88a69419e0da9221421ad5f24",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_rank": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_rank",
+    "sha256": "4511aa8a125dfd03c1630e758005eb1b1b98b2897b917a200ee3708c11dfe2ff",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "matrix_rank_mod_2": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "matrix_rank_mod_2",
+    "sha256": "62f083698ab9916ae3ced6221f2b22a858e33d2be882eeb792dbfd0951320487",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "maximum_independent_set": {
+    "cases": 16,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "maximum_independent_set",
+    "sha256": "914755489eef15230205cfad73cf0ef52c2e4c9e235ed24d734d9a298e087963",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "min_cost_b_flow": {
+    "cases": 57,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "min_cost_b_flow",
+    "sha256": "e6f8a662fc9683b162838c1595b3c891524540eb8de74092d4b0d7a0085318ee",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "min_of_mod_of_linear": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "min_of_mod_of_linear",
+    "sha256": "423b67425b521f233fc0670aaa31816ff09027fa0d0a76221f196066ce099d01",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "min_plus_convolution_concave_arbitrary": {
+    "cases": 41,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "min_plus_convolution_concave_arbitrary",
+    "sha256": "b06a9a3d196d68bd0f230253f37de893160082b91419608c0bfbec51e6cdd236",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "min_plus_convolution_convex_arbitrary": {
+    "cases": 41,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "min_plus_convolution_convex_arbitrary",
+    "sha256": "04bc11841c86fb401f15afec33a69229cfe576345a35e1e42717a2e42b3efc72",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "min_plus_convolution_convex_convex": {
+    "cases": 34,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "min_plus_convolution_convex_convex",
+    "sha256": "816017bc270e54f0622f29b608308805a2923d4c31daa079382ab5dfef4e2500",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "minimum_diameter_spanning_tree": {
+    "cases": 25,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "minimum_diameter_spanning_tree",
+    "sha256": "c8388a48558a823a356130703dc9daa014eaf72c241b6047ddfe7aa2ce779d61",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "minimum_enclosing_circle": {
+    "cases": 25,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "minimum_enclosing_circle",
+    "sha256": "bca771206b3524e22263054ef087ac6853fe124b630b860026ee0ada45446d7f",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "minimum_spanning_tree": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "minimum_spanning_tree",
+    "sha256": "0ae86de2205761fe1965dd209bb301f309d7fe00d3fffd3e40d29323c3164fe1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "minimum_steiner_tree": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "minimum_steiner_tree",
+    "sha256": "bf98bd366933218ac170dbb85015a7234eccde7535c810f79ad4e9fea030c3c3",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "montmort_number_mod": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "montmort_number_mod",
+    "sha256": "63aebbd32b523e0fb451ddaeaac26470e841cb83f41eb7df946b3a81c26d4d4c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "mul_mod2n_convolution": {
+    "cases": 47,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "mul_mod2n_convolution",
+    "sha256": "ae9253d10713dc0156525ad852f0d8b5376c774e063f9087acdf023dfcb88011",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "mul_modp_convolution": {
+    "cases": 40,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "mul_modp_convolution",
+    "sha256": "15d07e789c46f43ba9732420fa90d0b5f9349fdedca407dbbd675957498e371b",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multiplication_of_big_integers": {
+    "cases": 21,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "multiplication_of_big_integers",
+    "sha256": "d6306b584a4047ea97adb888592a5fedebf1f7786aa7336b24ccd7e5042733ad",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multiplication_of_hex_big_integers": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "multiplication_of_hex_big_integers",
+    "sha256": "a1486db9405a34ae55f27851de0bfad42c0ab56022560fb079dc89eed7747df8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multipoint_evaluation": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "multipoint_evaluation",
+    "sha256": "95c28008a1e0bb0332c3df27cf62dc05288d5f9b3aa13482672ef9fa3bc21f4d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multipoint_evaluation_on_geometric_sequence": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "multipoint_evaluation_on_geometric_sequence",
+    "sha256": "b63b71f3f988c26d96e50df7b6439b063d8ad5d7d5c02592446f67c56d48105a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multivariate_convolution": {
+    "cases": 17,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "multivariate_convolution",
+    "sha256": "83a06f41d57db12fc640d2916861b78739dd0b8cd06fbb3e917e6c3ec9d1c4d7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "multivariate_convolution_cyclic": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "multivariate_convolution_cyclic",
+    "sha256": "86e56d3066e66f85542840d28aeacd6f771ff00b68b2fa081ed8056f373f269d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "nim_product_64": {
+    "cases": 10,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "nim_product_64",
+    "sha256": "adba38f75509e8e65e637757b63fd0d93134c50a3e40c224700f18d23aec60ea",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "number_of_increasing_sequences_between_two_sequences": {
+    "cases": 17,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "number_of_increasing_sequences_between_two_sequences",
+    "sha256": "f70950a3a9aaa2868593a3d06ae771350a6a7f71fb1b45e9c49c551f85f06c58",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "number_of_subsequences": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "number_of_subsequences",
+    "sha256": "c034363c4c9de5dd0fa6e9d2e154cb5e2ee8facc9695700e3f006aa76be29d06",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "number_of_substrings": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "number_of_substrings",
+    "sha256": "bfab4bd36417529e5edf42e6ef56fbc3b3d7ab430839fd3ef04a0be0a84c5273",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "ordered_set": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "ordered_set",
+    "sha256": "18b74526b6c66b7cd891597ed940953773b6bd8ba408fb9c3ec19efcd7a68236",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "palindromes_in_deque": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "palindromes_in_deque",
+    "sha256": "038f9ebd4850cfda78abdbb5658e184b799ad5e5e39bcaddf6dca915adc00b08",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "partition_function": {
+    "cases": 11,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "partition_function",
+    "sha256": "e7ed5d05386e4594d1a208c50d8b2e399923ce15ec66aff6b6e4a1f65476803f",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "permutation_group_order": {
+    "cases": 50,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "permutation_group_order",
+    "sha256": "cfd280cdeba8552873fb54c469a26cd767e51f430820684dd7c328728486c3fd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "persistent_queue": {
+    "cases": 14,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "persistent_queue",
+    "sha256": "2a467e6e85bfece69730db42c27e7d33de74b199d07b8aaca972396c28ed1928",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "persistent_range_affine_range_sum": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "persistent_range_affine_range_sum",
+    "sha256": "1009c7db45c0cc0523535b3cf6309fbeb8e3693d7ff5d3dd53ed5515e014aa06",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "persistent_unionfind": {
+    "cases": 14,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "persistent_unionfind",
+    "sha256": "80ef1c19558b30e70b43c2a71370662b019dbfe89c8da9390ac78900e9b1e6bd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "pfaffian_of_matrix": {
+    "cases": 27,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "pfaffian_of_matrix",
+    "sha256": "019f1e016b0c7a63ca7265b2009759b7112d02dcbb86b2291141d1d709701d9c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_add_range_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "point_add_range_sum",
+    "sha256": "216102628b2f63e0dfcaff01ac90721b23275776a77f4f01eb1a57b41b93416c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_add_rectangle_sum": {
+    "cases": 18,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "point_add_rectangle_sum",
+    "sha256": "f16ede571a3a9c685ef49df159a7330197cac050fddcc6ee4b061c22fbf8f2a2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_range_composite": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "point_set_range_composite",
+    "sha256": "ec26670319da291094a83a5d0ec054c07e3c5b5042ccfee3de365b10c09bd582",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_range_composite_large_array": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "point_set_range_composite_large_array",
+    "sha256": "a51320742924b419e3b64606d4bf61b68674bdb8a3acb29ab17ed1b527613b89",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_range_frequency": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "point_set_range_frequency",
+    "sha256": "1942e57103a22f030782c13865f5d128a5254b10b68bc37868ea2059f1ae3dd5",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_range_sort_range_composite": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "point_set_range_sort_range_composite",
+    "sha256": "03e45fba4f9c1602254ebd3995505139f5db38dc8fe728c1eb67360b22812ed3",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_tree_path_composite_sum": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "point_set_tree_path_composite_sum",
+    "sha256": "8813c4c297bac3451e520a7961b7b6608e07b9d4dbb4ecb39a8d2ed7488896fe",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "point_set_tree_path_composite_sum_fixed_root": {
+    "cases": 26,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "point_set_tree_path_composite_sum_fixed_root",
+    "sha256": "5d3c9ecae984e25f1fad69ffa36441c422d2d2f40bd9fdf3f67589d2b3b504b8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "polynomial_composite_set_power_series": {
+    "cases": 18,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "polynomial_composite_set_power_series",
+    "sha256": "8e66c1e805be8fd3424fcb937ccabc517bde9a6cc3a2f2418d157939fc09c9be",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "polynomial_interpolation": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "polynomial_interpolation",
+    "sha256": "e6bc5c9ae23e9bc9185e90db66967ac2390c6143967fcc179899dbb9d2e9b9ef",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "polynomial_interpolation_on_geometric_sequence": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "polynomial_interpolation_on_geometric_sequence",
+    "sha256": "9b60e439e34239ecb45e2d72798beecf1d2eb51ee21526f773d4c269b3583713",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "polynomial_root_finding": {
+    "cases": 36,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "polynomial_root_finding",
+    "sha256": "b60b5d4c584f344df94ef5ddcac5d5355c12edc4d873b59c6c66431f1e8da4f5",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "polynomial_taylor_shift": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "polynomial_taylor_shift",
+    "sha256": "1e0f2a95065cb862f79c717d72ee02f6e04e9ce95c7a65ac8ba646a0f7d4a306",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "pow_of_formal_power_series": {
+    "cases": 6,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "pow_of_formal_power_series",
+    "sha256": "dcc5807e4bfafedf265a4db10e3bc932f985a6d68d97af99d8d9d071f9c31881",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "pow_of_formal_power_series_sparse": {
+    "cases": 6,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "pow_of_formal_power_series_sparse",
+    "sha256": "f019fca2fa9c99be49022375d14ffa1bc0fa0558b7f77b77cb0f2e3397208cad",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "pow_of_matrix": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "pow_of_matrix",
+    "sha256": "42bf88a5a498b19e68c098d1caea1f6148b8c396bae2b2eb058c842d2a000c2e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "power_projection_of_set_power_series": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "power_projection_of_set_power_series",
+    "sha256": "51a2acfb1497df1cd02fcacc4cf4f88c6812f60d079fa7ec98e2b188312b6c9b",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "predecessor_problem": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "predecessor_problem",
+    "sha256": "3de77def640207c27da9f578957628df1cf7781977d120f42aeadb8fff3213d6",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "prefix_substring_lcs": {
+    "cases": 11,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "prefix_substring_lcs",
+    "sha256": "b302c205d7b607af7cdf8e879702699ec4c9f7cd3d1a10e936c1152fa0417d1a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "prefix_sum_of_binomial_coefficient": {
+    "cases": 19,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "prefix_sum_of_binomial_coefficient",
+    "sha256": "ef6a8186ad019a31d72e86ddb88b7315149f20084ae59c10b74e4efa73c0f653",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "prefix_sum_of_polynomial": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "prefix_sum_of_polynomial",
+    "sha256": "a43ec880ecb14ee1aea5f724878e4943cf8b02142b3827a462b81ef62997b1e3",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "primality_test": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "primality_test",
+    "sha256": "7fb6aa1404e9e971b9c4f1a1ac1a6d83018b99315efe0da1afa1ea11a30a2bf3",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "primitive_root": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "primitive_root",
+    "sha256": "a16fc3c2f73b04aab3dccda255a10754676bc884ac025815286346bb6680965e",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "product_of_polynomial_sequence": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "product_of_polynomial_sequence",
+    "sha256": "4558221c6b0d37a00a0936b4dffb34ca1177b87d198267722988953e43f7bc4d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "q_binomial_coefficient_prime_mod": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "q_binomial_coefficient_prime_mod",
+    "sha256": "881c7cd45813ea5b246cfa2f6270627af16446339a571293102c707f7fc33ccd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "queue_operate_all_composite": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "queue_operate_all_composite",
+    "sha256": "aa690b6f218338f4d77c00ad7396fae1eb25d8e4383bc3b0d79da5eef425e178",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_add_range_min": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_add_range_min",
+    "sha256": "67de6bfe89ec7392fef1bb11bf31c8b45c08a1909a18e66295e521a7196a6b88",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_affine_point_get": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_affine_point_get",
+    "sha256": "c71d6b33ee68dec9e3cf902eabb3d84f9e2170c06048197daa8f4fe445a1c5bd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_affine_range_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_affine_range_sum",
+    "sha256": "843ec806179012f4ba2afb3d225f871c0a2ce2d1c78b290c885360c91c563232",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_affine_range_sum_large_array": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_affine_range_sum_large_array",
+    "sha256": "2cd7ab68a1e530a9e6222c0c889bfe75fc87b7b6449fe39970a0eb896fb51181",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_chmin_chmax_add_range_sum": {
+    "cases": 33,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "range_chmin_chmax_add_range_sum",
+    "sha256": "0c28c2c38e33584214131126b397e555c471ed284eb2d31e1b526fab2348919c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_kth_smallest": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_kth_smallest",
+    "sha256": "2210b8445488da15fc0c525ce6c3297f7f7ecc4982ef5395a1d909c5975db4ce",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_linear_add_range_min": {
+    "cases": 29,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "range_linear_add_range_min",
+    "sha256": "198787cbde0d533d42c3bc7cbdf454f171d9a80e62a6d6bb1f2a30b127ce1ee9",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_parallel_unionfind": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "range_parallel_unionfind",
+    "sha256": "c917d2c570f2ccb3dea1bd143db487c5933378bcffdef753c335c0becca7d07a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_reverse_range_sum": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "range_reverse_range_sum",
+    "sha256": "c00b83407369658d4feef9e01e24d15c9471fca8db3d3b096542e67736cd79ed",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "range_set_range_composite": {
+    "cases": 23,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "range_set_range_composite",
+    "sha256": "58fa3c423d16510e642ebd5a88637ed8ce71a21087ddbce3b1f69e9b2f1f1e96",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "rational_approximation": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "rational_approximation",
+    "sha256": "671d729856b7e27742d72ccc8676348739692886415fa9d8818c50c1d8b015f0",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "rectangle_add_point_get": {
+    "cases": 19,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "rectangle_add_point_get",
+    "sha256": "3a5324fd6ec2b0617bcae3a3479e79860e0d0e2a84da32b98a1a2af631ea7b37",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "rectangle_sum": {
+    "cases": 14,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "rectangle_sum",
+    "sha256": "066d2aa9b938d3dc2284bfa3102fe46f5216bd0fe938f0d4a20aed40fd86288d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "rooted_tree_isomorphism_classification": {
+    "cases": 4,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "rooted_tree_isomorphism_classification",
+    "sha256": "14f78afccbc6d9f8ed298fb7fc135fe6e7fe29611e858f70cbd2166f4d0c371d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "rooted_tree_topological_order_with_minimum_inversions": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "rooted_tree_topological_order_with_minimum_inversions",
+    "sha256": "e97397ec585a1a367f46fd4afade2268b6f54993709e94d9f9ca4af76c1e2e49",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "runenumerate": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "runenumerate",
+    "sha256": "d1c655f322830f05d92be3f38ef65b3b8d70cd0cbb4db4f0c4d8a117d1e86541",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "scc": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "scc",
+    "sha256": "41d38fe11dcc0ebc544243f6e9dd60eabebf335efb216e099dbd839b7390edbd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "segment_add_get_min": {
+    "cases": 13,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "segment_add_get_min",
+    "sha256": "34dbd067cae5bc2f6847e7d31f9f2095033cda55ade0b00fe78c2ab796196f32",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "set_xor_min": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "set_xor_min",
+    "sha256": "19120d5c7f5ea67e33e8f9181b50d55457752e8335a8dfe572c84d4d50e708e0",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sharp_p_subset_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sharp_p_subset_sum",
+    "sha256": "3009b299884d18c154bb24ac5cf737c9b5c63ca6f95a3eff2ef0141b28273618",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "shift_of_sampling_points_of_polynomial": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "shift_of_sampling_points_of_polynomial",
+    "sha256": "48a730e606c67f75ca9e3908f2165e0d46d1f7eb87104d43255dc9783e076d58",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "shortest_path": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "shortest_path",
+    "sha256": "6f0e94c68f4d00ba38b63dbb7af218f401b9f5f57f84dbf27df990f9eea7c0c4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sort_points_by_argument": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sort_points_by_argument",
+    "sha256": "fa7a6756136f3ac8095fbdb463b0385e2f0cc4a845d00b0de4b3f57dc759621d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sparse_matrix_det": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sparse_matrix_det",
+    "sha256": "32737d49f1cf4a7546b4de5c54739320a0edc68e5baef17b04c5b44dab136041",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sqrt_mod": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sqrt_mod",
+    "sha256": "662f9bda6202f16eec18ef3866981c893d7f45f24b1e9fd47402c69bc583b2ad",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sqrt_of_formal_power_series": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sqrt_of_formal_power_series",
+    "sha256": "d3717f078b6465ff960ea960569ba89ce76be6ec7482e65d0a5e854943cd90f9",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sqrt_of_formal_power_series_sparse": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sqrt_of_formal_power_series_sparse",
+    "sha256": "d86b5e84ad9a25e63273e4312306aee2c89dccb7f48ad6a27f3b729e175b7922",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "st_numbering": {
+    "cases": 28,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "st_numbering",
+    "sha256": "b811314056e243e9a4eeaac0d3f9c292609fb18fa94a46f38531ecc31d8a905b",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_convex_hull": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "static_convex_hull",
+    "sha256": "cdb438ab4371fe86d272ea144e7b20f74cea11784022f5103f0b72be695429a7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_count_distinct": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "static_range_count_distinct",
+    "sha256": "c2964e81653ecf93289d0d1f3fdca3b371d6a7b585745360c4157ec1ebba62ca",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_frequency": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "static_range_frequency",
+    "sha256": "78c56ad64462399a6b270844d2ec598b76ba73f408fcbfc9bf49f30e6376a761",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_inversions_query": {
+    "cases": 13,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "static_range_inversions_query",
+    "sha256": "7a5d8f44930b2306ecb3031e8b62706468164dc7b022661a0c6ad7baccec4e30",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_lis_query": {
+    "cases": 15,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "static_range_lis_query",
+    "sha256": "8019b9165f1d818445e4166513e86fa2697aa880f5391138a6bba20a5c5bc1f8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_mode_query": {
+    "cases": 11,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "static_range_mode_query",
+    "sha256": "d503964d244f563dc7ed94d3170beed23faf214ea126fa9e96e63b0730cbe39f",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "static_range_sum",
+    "sha256": "9edcb74d4f2fcc7fcfc97b3bfbc81fe93c22d197b2ba22cd66c6c2e94e5bd4e5",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_range_sum_with_upper_bound": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "static_range_sum_with_upper_bound",
+    "sha256": "71c01e48350852979d0255fff14236f737a90dc2698051ef3784308086d6a2e1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "static_rectangle_add_rectangle_sum": {
+    "cases": 13,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "static_rectangle_add_rectangle_sum",
+    "sha256": "bd74db2933f1abca161826b8b52ca9eebac89bc0844293cfb606dd4f414f5ed2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "staticrmq": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "staticrmq",
+    "sha256": "3a9fb684e16c477a958e8ed30e9e226382eea94b346251c4a2da414eb091ffd4",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stern_brocot_tree": {
+    "cases": 18,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "stern_brocot_tree",
+    "sha256": "97f79be12b74f7181b016e12bde199fd98c7d7470f95eb5a921579a8f28fd4b2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_first_kind": {
+    "cases": 10,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_first_kind",
+    "sha256": "854aadf9f832529029c1b9fd99b1474d575c11faa841dae3a2707447f01e7705",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_first_kind_fixed_k": {
+    "cases": 14,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_first_kind_fixed_k",
+    "sha256": "5f369093e07c6152d04b452240c9683ce32bfb4a3f50076111474d84098c7c02",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_first_kind_small_p_large_n": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_first_kind_small_p_large_n",
+    "sha256": "4bd23b0476ead652ba8c532a5b0bf0c87fdb77636d78e37ac73252bef99d724c",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_second_kind": {
+    "cases": 10,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_second_kind",
+    "sha256": "31f6abff4de8f307037c15e2d3328f26e7719ac389fcfe73137fc8087020bfa1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_second_kind_fixed_k": {
+    "cases": 14,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_second_kind_fixed_k",
+    "sha256": "7cfdce4fb4493f55aa6b8f1a739e1b99e0ddbce3a7b31792d1e36a4c87153d01",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "stirling_number_of_the_second_kind_small_p_large_n": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "stirling_number_of_the_second_kind_small_p_large_n",
+    "sha256": "2a053042a090731041b85299678fe19e6cff0ca1705913b997c5e885541b377d",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "subset_convolution": {
+    "cases": 11,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "subset_convolution",
+    "sha256": "d1804db83433bd820d7c62857bf1c37ee307ed7e8beee3097536ca9b0c3529a8",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "suffixarray": {
+    "cases": 8,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "suffixarray",
+    "sha256": "72b5baa79681097fbe1a18cb88fcebbba6594d51a914e8a979a9892f33d70d86",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_exponential_times_polynomial": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sum_of_exponential_times_polynomial",
+    "sha256": "4c8ae252284995200cf29520544d1e496841cc4e417d88187186f50cfdc0fc29",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_exponential_times_polynomial_limit": {
+    "cases": 10,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sum_of_exponential_times_polynomial_limit",
+    "sha256": "c672bd9f956f0b8088d8ed9a01903564865776a961ce8a273e46924a316b7740",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_floor_of_linear": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "sum_of_floor_of_linear",
+    "sha256": "772151d985fbef7027246ef8a04e730b649d7cf7462c90e4ca6583cbcbeee964",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_multiplicative_function": {
+    "cases": 30,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sum_of_multiplicative_function",
+    "sha256": "17aca3733ec5b9a767db8e5d6b3f72ce942be3fe0b4cbc407f65005dab5629f1",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_multiplicative_function_large": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sum_of_multiplicative_function_large",
+    "sha256": "a07d94d93fb3f34d28feab771e0bf92a32ba728d29c4d6899df5316af190b842",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "sum_of_totient_function": {
+    "cases": 48,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "sum_of_totient_function",
+    "sha256": "9da4b6eb1aaa3955f46b7dd97b4978c963a6cd75c11154e9f531bf80ada3cf07",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "system_of_linear_equations": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "system_of_linear_equations",
+    "sha256": "8b9f9f42eb6adb699e927c529042acb89e8b605198ebf3afada97484677858e2",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "system_of_linear_equations_mod_2": {
+    "cases": 7,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "system_of_linear_equations_mod_2",
+    "sha256": "5f34d2a3f2926791c7185d73260a0ae714a7cdaa5321189cd917d9facc8716fe",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "tetration_mod": {
+    "cases": 19,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "tetration_mod",
+    "sha256": "ed28f823496e1b238cbc82b60d4b15bdaaf82b23bdeb27854b842968b4ea1761",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "three_edge_connected_components": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "three_edge_connected_components",
+    "sha256": "6771bdbde33715b1fda465e645a9f040427631c0afa4c434e727567fe2ede1e7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "tree_decomposition_width_2": {
+    "cases": 24,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "tree_decomposition_width_2",
+    "sha256": "658c4addc11d8623f91048b8b1ead9d4dd97254b5a2c1dd4871168a2643dca72",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "tree_diameter": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "tree_diameter",
+    "sha256": "1666b7e0248ce51736fe49f88f36202d2d279e3351e1e6c113351ad7bd3138bd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "tree_path_composite_sum": {
+    "cases": 16,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "tree_path_composite_sum",
+    "sha256": "405636545e7e49d36b86e156c6ebda65cd402b51ea39f4b2e43849808988bcfd",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "two_edge_connected_components": {
+    "cases": 3,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "two_edge_connected_components",
+    "sha256": "e90bace37fa9e8633ecef63e807abf97bd03987d5fe37668b2f1960caf2d025b",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "two_sat": {
+    "cases": 2,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "two_sat",
+    "sha256": "9a461d03c1b55c915eb5568b60352c4beb510bfac209d039202bb605e84c0538",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "two_square_sum": {
+    "cases": 38,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "two_square_sum",
+    "sha256": "52930df60c6b6820a5f672dfe2dae7b924a2e5e43d5b609df8ce9acdcdcfe735",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "unionfind": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "unionfind",
+    "sha256": "4b86b3df20f6d4427c439f175e6cb41c8f24280f65dff9eecc2987de354f43b7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "unionfind_with_potential": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "unionfind_with_potential",
+    "sha256": "fa2489ba4ed2710db205101c60801bc5fa91fd02af0975241a8826b65fd0642b",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "unionfind_with_potential_non_commutative_group": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "unionfind_with_potential_non_commutative_group",
+    "sha256": "f1f42f568f305ec5df1ccb49ea55ea06c5244e9a2903fe98a0d60411d8d8dea5",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "vertex_add_path_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "vertex_add_path_sum",
+    "sha256": "ad3d423c25a3ea8bc6f68e3ec588b82e431aa42c80f178d7b8c4fc173f1364ac",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "vertex_add_range_contour_sum_on_tree": {
+    "cases": 36,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "vertex_add_range_contour_sum_on_tree",
+    "sha256": "a581788f41bf06c9fe2a1abd6381a56fbf6b9911a6163dbb27ec3abcdfc78f8a",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "vertex_add_subtree_sum": {
+    "cases": 1,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "vertex_add_subtree_sum",
+    "sha256": "233bf8a5ea1662b4f242f51f02f864c338082642ea6b3f94cda2e75f65ed6f30",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "vertex_get_range_contour_add_on_tree": {
+    "cases": 46,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "vertex_get_range_contour_add_on_tree",
+    "sha256": "57a011eb845644e8fbfb0d17a45b390c1d69b068fa6e8b780def2a7ad4aabdae",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "vertex_set_path_composite": {
+    "cases": 20,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "vertex_set_path_composite",
+    "sha256": "c543307f82dd5064a8fa28128912b85916a588644261ad38c71976bcdc0e9dea",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "wildcard_pattern_matching": {
+    "cases": 19,
+    "full": true,
+    "lang": "cpp17",
+    "problem": "wildcard_pattern_matching",
+    "sha256": "dac89e0cbb6ccb6e7ca863fbe3aec10d10c2488a4867c75141e0a521bb0294a7",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  },
+  "zalgorithm": {
+    "cases": 5,
+    "full": false,
+    "lang": "cpp17",
+    "problem": "zalgorithm",
+    "sha256": "595295bedbd9f57502d5a6adcf80c0df789b7d50e9d3b7d756f81af4ac2b6ced",
+    "upstream": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3"
+  }
+}

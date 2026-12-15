@@ -1,0 +1,26 @@
+{
+  "sum_of_totient_function": {
+    "before": "Σ_{d\n    n}",
+    "after": "Σ_{d∣n}"
+  },
+  "inverse_matrix": {
+    "before": "[A\n     I]",
+    "after": "[A | I]"
+  },
+  "inverse_matrix_mod_2": {
+    "before": "[A\n     I]",
+    "after": "[A | I]"
+  },
+  "longest_common_substring": {
+    "before": "O(\n    s\n    +\n    t\n    )",
+    "after": "O(|s|+|t|)"
+  },
+  "wildcard_pattern_matching": {
+    "before": "O(\n    S\n     log\n    S\n    )",
+    "after": "O(|S| log |S|)"
+  },
+  "prefix_substring_lcs": {
+    "before": "O((\n    S\n    T\n    +Q) log(\n    T\n    +1))",
+    "after": "O((|S| |T|+Q) log(|T|+1))"
+  }
+}

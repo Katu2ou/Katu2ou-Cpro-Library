@@ -1,0 +1,1284 @@
+{
+  "problems": [
+    {
+      "name": "addition_of_big_integers",
+      "title": "Addition of Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "addition_of_hex_big_integers",
+      "title": "Addition of Hex Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "adjugate_matrix",
+      "title": "Adjugate Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "aho_corasick",
+      "title": "Aho Corasick",
+      "category": "string"
+    },
+    {
+      "name": "all_furthest_neighbors",
+      "title": "All Furthest Neighbors of a Convex Polygon",
+      "category": "geo"
+    },
+    {
+      "name": "aplusb",
+      "title": "A + B",
+      "category": "sample"
+    },
+    {
+      "name": "area_of_union_of_rectangles",
+      "title": "Area of Union of Rectangles",
+      "category": "data_structure"
+    },
+    {
+      "name": "assignment",
+      "title": "Assignment Problem",
+      "category": "graph"
+    },
+    {
+      "name": "associative_array",
+      "title": "Associative Array",
+      "category": "data_structure"
+    },
+    {
+      "name": "bell_number",
+      "title": "Bell Number",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "bernoulli_number",
+      "title": "Bernoulli Number",
+      "category": "number_theory"
+    },
+    {
+      "name": "biconnected_components",
+      "title": "Biconnected Components",
+      "category": "graph"
+    },
+    {
+      "name": "binomial_coefficient",
+      "title": "Binomial Coefficient",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "binomial_coefficient_prime_mod",
+      "title": "Binomial Coefficient (Prime Mod)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "bipartite_edge_coloring",
+      "title": "Edge Coloring of Bipartite Graph",
+      "category": "graph"
+    },
+    {
+      "name": "bipartite_independent_set",
+      "title": "Maximum Independent Set in a Bipartite Graph",
+      "category": "graph"
+    },
+    {
+      "name": "bipartitematching",
+      "title": "Matching on Bipartite Graph",
+      "category": "graph"
+    },
+    {
+      "name": "bitwise_and_convolution",
+      "title": "Bitwise And Convolution",
+      "category": "convolution"
+    },
+    {
+      "name": "bitwise_xor_convolution",
+      "title": "Bitwise Xor Convolution",
+      "category": "convolution"
+    },
+    {
+      "name": "cartesian_tree",
+      "title": "Cartesian Tree",
+      "category": "tree"
+    },
+    {
+      "name": "characteristic_polynomial",
+      "title": "Characteristic Polynomial",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "chordal_graph_recognition",
+      "title": "Chordal Graph Recognition",
+      "category": "graph"
+    },
+    {
+      "name": "chromatic_number",
+      "title": "Chromatic Number",
+      "category": "graph"
+    },
+    {
+      "name": "chromatic_polynomial",
+      "title": "Chromatic Polynomial",
+      "category": "graph"
+    },
+    {
+      "name": "closest_pair",
+      "title": "Closest Pair of Points",
+      "category": "geo"
+    },
+    {
+      "name": "common_interval_decomposition_tree",
+      "title": "Common Interval Decomposition Tree",
+      "category": "tree"
+    },
+    {
+      "name": "compositional_inverse_of_formal_power_series",
+      "title": "Compositional Inverse of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "compositional_inverse_of_formal_power_series_large",
+      "title": "Compositional Inverse of Formal Power Series (Large)",
+      "category": "polynomial"
+    },
+    {
+      "name": "composition_of_formal_power_series",
+      "title": "Composition of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "composition_of_formal_power_series_large",
+      "title": "Composition of Formal Power Series (Large)",
+      "category": "polynomial"
+    },
+    {
+      "name": "connected_components_of_complement_graph",
+      "title": "Connected Components of Complement Graph",
+      "category": "graph"
+    },
+    {
+      "name": "consecutive_terms_of_linear_recurrent_sequence",
+      "title": "Consecutive Terms of Linear Recurrent Sequence",
+      "category": "other"
+    },
+    {
+      "name": "conversion_from_monomial_basis_to_newton_basis",
+      "title": "Conversion from Monomial Basis to Newton Basis",
+      "category": "polynomial"
+    },
+    {
+      "name": "convex_layers",
+      "title": "Convex Layers",
+      "category": "geo"
+    },
+    {
+      "name": "convolution_F_2_64",
+      "title": "Convolution ($\\mathbb{F}_{2^{64}}$)",
+      "category": "convolution"
+    },
+    {
+      "name": "convolution_mod",
+      "title": "Convolution",
+      "category": "convolution"
+    },
+    {
+      "name": "convolution_mod_1000000007",
+      "title": "Convolution (Mod 1,000,000,007)",
+      "category": "convolution"
+    },
+    {
+      "name": "convolution_mod_2_64",
+      "title": "Convolution (Mod 2^64)",
+      "category": "convolution"
+    },
+    {
+      "name": "convolution_mod_large",
+      "title": "Convolution (Large)",
+      "category": "convolution"
+    },
+    {
+      "name": "counting_c4",
+      "title": "Counting $C _ 4$'s",
+      "category": "graph"
+    },
+    {
+      "name": "counting_eulerian_circuits",
+      "title": "Counting Eulerian Circuits",
+      "category": "graph"
+    },
+    {
+      "name": "counting_primes",
+      "title": "Counting Primes",
+      "category": "number_theory"
+    },
+    {
+      "name": "counting_spanning_tree_directed",
+      "title": "Counting Spanning Trees (Directed)",
+      "category": "graph"
+    },
+    {
+      "name": "counting_spanning_tree_undirected",
+      "title": "Counting Spanning Trees (Undirected)",
+      "category": "graph"
+    },
+    {
+      "name": "counting_squarefrees",
+      "title": "Counting Square-free Integers",
+      "category": "number_theory"
+    },
+    {
+      "name": "count_points_in_triangle",
+      "title": "Count Points in Triangles",
+      "category": "geo"
+    },
+    {
+      "name": "cycle_detection",
+      "title": "Cycle Detection (Directed)",
+      "category": "graph"
+    },
+    {
+      "name": "cycle_detection_undirected",
+      "title": "Cycle Detection (Undirected)",
+      "category": "graph"
+    },
+    {
+      "name": "deque",
+      "title": "Deque",
+      "category": "data_structure"
+    },
+    {
+      "name": "deque_operate_all_composite",
+      "title": "Deque Operate All Composite",
+      "category": "data_structure"
+    },
+    {
+      "name": "directedmst",
+      "title": "Directed MST",
+      "category": "graph"
+    },
+    {
+      "name": "dirichlet_convolution_and_prefix_sums",
+      "title": "Dirichlet Convolution and Prefix Sums",
+      "category": "number_theory"
+    },
+    {
+      "name": "dirichlet_inverse_and_prefix_sums",
+      "title": "Dirichlet Inverse and Prefix Sums",
+      "category": "number_theory"
+    },
+    {
+      "name": "discrete_logarithm_fixed_mod",
+      "title": "Discrete Logarithm (Fixed Mod)",
+      "category": "number_theory"
+    },
+    {
+      "name": "discrete_logarithm_mod",
+      "title": "Discrete Logarithm",
+      "category": "number_theory"
+    },
+    {
+      "name": "division_of_big_integers",
+      "title": "Division of Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "division_of_hex_big_integers",
+      "title": "Division of Hex Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "division_of_polynomials",
+      "title": "Division of Polynomials",
+      "category": "polynomial"
+    },
+    {
+      "name": "dominatortree",
+      "title": "Dominator Tree",
+      "category": "graph"
+    },
+    {
+      "name": "double_ended_priority_queue",
+      "title": "Double-Ended Priority Queue",
+      "category": "data_structure"
+    },
+    {
+      "name": "dynamic_graph_vertex_add_component_sum",
+      "title": "Dynamic Graph Vertex Add Component Sum",
+      "category": "graph"
+    },
+    {
+      "name": "dynamic_point_set_rectangle_affine_rectangle_sum",
+      "title": "Dynamic Point Rectangle Affine Rectangle Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "dynamic_sequence_range_affine_range_sum",
+      "title": "Dynamic Sequence Range Affine Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "dynamic_tree_subtree_add_subtree_sum",
+      "title": "Dynamic Tree Subtree Add Subtree Sum",
+      "category": "tree"
+    },
+    {
+      "name": "dynamic_tree_vertex_add_path_sum",
+      "title": "Dynamic Tree Vertex Add Path Sum",
+      "category": "tree"
+    },
+    {
+      "name": "dynamic_tree_vertex_add_subtree_sum",
+      "title": "Dynamic Tree Vertex Add Subtree Sum",
+      "category": "tree"
+    },
+    {
+      "name": "dynamic_tree_vertex_set_path_composite",
+      "title": "Dynamic Tree Vertex Set Path Composite",
+      "category": "tree"
+    },
+    {
+      "name": "eertree",
+      "title": "Eertree",
+      "category": "string"
+    },
+    {
+      "name": "enumerate_cliques",
+      "title": "Enumerate Cliques",
+      "category": "graph"
+    },
+    {
+      "name": "enumerate_palindromes",
+      "title": "Enumerate Palindromes",
+      "category": "string"
+    },
+    {
+      "name": "enumerate_primes",
+      "title": "Enumerate Primes",
+      "category": "number_theory"
+    },
+    {
+      "name": "enumerate_quotients",
+      "title": "Enumerate Quotients",
+      "category": "number_theory"
+    },
+    {
+      "name": "enumerate_triangles",
+      "title": "Enumerate Triangles",
+      "category": "graph"
+    },
+    {
+      "name": "euclidean_mst",
+      "title": "Euclidean MST",
+      "category": "geo"
+    },
+    {
+      "name": "eulerian_trail_directed",
+      "title": "Eulerian Trail (Directed)",
+      "category": "graph"
+    },
+    {
+      "name": "eulerian_trail_undirected",
+      "title": "Eulerian Trail (Undirected)",
+      "category": "graph"
+    },
+    {
+      "name": "exp_of_formal_power_series",
+      "title": "Exp of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "exp_of_formal_power_series_sparse",
+      "title": "Exp of Formal Power Series (Sparse)",
+      "category": "polynomial"
+    },
+    {
+      "name": "exp_of_set_power_series",
+      "title": "Exp of Set Power Series",
+      "category": "set_power_series"
+    },
+    {
+      "name": "factorial",
+      "title": "Factorial",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "factorization_of_polynomials",
+      "title": "Factorization of Polynomial (Mod)",
+      "category": "polynomial"
+    },
+    {
+      "name": "factorize",
+      "title": "Factorize",
+      "category": "number_theory"
+    },
+    {
+      "name": "find_linear_recurrence",
+      "title": "Find Linear Recurrence",
+      "category": "other"
+    },
+    {
+      "name": "frequency_table_of_tree_distance",
+      "title": "Frequency Table of Tree Distance",
+      "category": "tree"
+    },
+    {
+      "name": "furthest_pair",
+      "title": "Furthest Pair of Points",
+      "category": "geo"
+    },
+    {
+      "name": "gcd_convolution",
+      "title": "Gcd Convolution",
+      "category": "convolution"
+    },
+    {
+      "name": "gcd_of_gaussian_integers",
+      "title": "Gcd of Gaussian Integers",
+      "category": "number_theory"
+    },
+    {
+      "name": "general_matching",
+      "title": "Matching on General Graph",
+      "category": "graph"
+    },
+    {
+      "name": "general_weighted_matching",
+      "title": "General Weighted Matching",
+      "category": "graph"
+    },
+    {
+      "name": "global_minimum_cut_of_dynamic_star_augmented_graph",
+      "title": "Global Minimum Cut of Dynamic Star Augmented Graph",
+      "category": "graph"
+    },
+    {
+      "name": "hafnian_of_matrix",
+      "title": "Hafnian of Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "incremental_minimum_spanning_forest",
+      "title": "Incremental Minimum Spanning Forest",
+      "category": "graph"
+    },
+    {
+      "name": "incremental_scc",
+      "title": "Strongly Connected Components (Incremental)",
+      "category": "graph"
+    },
+    {
+      "name": "intersection_of_f2_vector_spaces",
+      "title": "Intersection of $\\mathbb{F}_{2}$ vector spaces",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "inverse_matrix",
+      "title": "Inverse Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "inverse_matrix_mod_2",
+      "title": "Inverse Matrix (Mod 2)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "inv_of_formal_power_series",
+      "title": "Inv of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "inv_of_formal_power_series_2d",
+      "title": "Inv of Bivariate Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "inv_of_formal_power_series_sparse",
+      "title": "Inv of Formal Power Series (Sparse)",
+      "category": "polynomial"
+    },
+    {
+      "name": "inv_of_polynomials",
+      "title": "Inv of Polynomials",
+      "category": "polynomial"
+    },
+    {
+      "name": "jump_on_tree",
+      "title": "Jump on Tree",
+      "category": "tree"
+    },
+    {
+      "name": "k_shortest_walk",
+      "title": "K-Shortest Walk",
+      "category": "graph"
+    },
+    {
+      "name": "kth_root_integer",
+      "title": "Kth Root (Integer)",
+      "category": "number_theory"
+    },
+    {
+      "name": "kth_root_mod",
+      "title": "Kth Root (Mod)",
+      "category": "number_theory"
+    },
+    {
+      "name": "kth_term_of_linearly_recurrent_sequence",
+      "title": "Kth term of Linearly Recurrent Sequence",
+      "category": "other"
+    },
+    {
+      "name": "lca",
+      "title": "Lowest Common Ancestor",
+      "category": "tree"
+    },
+    {
+      "name": "lcm_convolution",
+      "title": "Lcm Convolution",
+      "category": "convolution"
+    },
+    {
+      "name": "line_add_get_min",
+      "title": "Line Add Get Min",
+      "category": "data_structure"
+    },
+    {
+      "name": "log_of_formal_power_series",
+      "title": "Log of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "log_of_formal_power_series_sparse",
+      "title": "Log of Formal Power Series (Sparse)",
+      "category": "polynomial"
+    },
+    {
+      "name": "log_of_set_power_series",
+      "title": "Log of Set Power Series",
+      "category": "set_power_series"
+    },
+    {
+      "name": "longest_common_substring",
+      "title": "Longest Common Substring",
+      "category": "string"
+    },
+    {
+      "name": "longest_increasing_subsequence",
+      "title": "Longest Increasing Subsequence",
+      "category": "other"
+    },
+    {
+      "name": "lyndon_factorization",
+      "title": "Lyndon Factorization",
+      "category": "string"
+    },
+    {
+      "name": "majority_voting",
+      "title": "Majority Voting",
+      "category": "data_structure"
+    },
+    {
+      "name": "manhattanmst",
+      "title": "Manhattan MST",
+      "category": "geo"
+    },
+    {
+      "name": "many_aplusb",
+      "title": "Many A + B",
+      "category": "sample"
+    },
+    {
+      "name": "many_aplusb_128bit",
+      "title": "Many A + B (128 bit)",
+      "category": "sample"
+    },
+    {
+      "name": "many_factorials",
+      "title": "Many Factorials",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "matrix_det",
+      "title": "Determinant of Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_det_arbitrary_mod",
+      "title": "Determinant of Matrix (Arbitrary Mod)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_det_mod_2",
+      "title": "Determinant of Matrix (Mod 2)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_product",
+      "title": "Matrix Product",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_product_mod_2",
+      "title": "Matrix Product (Mod 2)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_rank",
+      "title": "Rank of Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "matrix_rank_mod_2",
+      "title": "Rank of Matrix (Mod 2)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "maximum_independent_set",
+      "title": "Maximum Independent Set",
+      "category": "graph"
+    },
+    {
+      "name": "min_cost_b_flow",
+      "title": "Minimum Cost b-flow",
+      "category": "graph"
+    },
+    {
+      "name": "minimum_diameter_spanning_tree",
+      "title": "Minimum Diameter Spanning Tree",
+      "category": "graph"
+    },
+    {
+      "name": "minimum_enclosing_circle",
+      "title": "Minimum Enclosing Circle",
+      "category": "geo"
+    },
+    {
+      "name": "minimum_spanning_tree",
+      "title": "Minimum Spanning Tree",
+      "category": "graph"
+    },
+    {
+      "name": "minimum_steiner_tree",
+      "title": "Minimum Steiner Tree",
+      "category": "graph"
+    },
+    {
+      "name": "min_of_mod_of_linear",
+      "title": "Min of Mod of Linear",
+      "category": "number_theory"
+    },
+    {
+      "name": "min_plus_convolution_concave_arbitrary",
+      "title": "Min Plus Convolution (Concave and Arbitrary)",
+      "category": "convolution"
+    },
+    {
+      "name": "min_plus_convolution_convex_arbitrary",
+      "title": "Min Plus Convolution (Convex and Arbitrary)",
+      "category": "convolution"
+    },
+    {
+      "name": "min_plus_convolution_convex_convex",
+      "title": "Min Plus Convolution (Convex and Convex)",
+      "category": "convolution"
+    },
+    {
+      "name": "montmort_number_mod",
+      "title": "Montmort Number",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "mul_mod2n_convolution",
+      "title": "Convolution on the Multiplicative Monoid of $\\mathbb{Z} / 2^N\\mathbb{Z}$",
+      "category": "convolution"
+    },
+    {
+      "name": "mul_modp_convolution",
+      "title": "Convolution on the Multiplicative Monoid of $\\mathbb{Z} / P\\mathbb{Z}$",
+      "category": "convolution"
+    },
+    {
+      "name": "multiplication_of_big_integers",
+      "title": "Multiplication of Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "multiplication_of_hex_big_integers",
+      "title": "Multiplication of Hex Big Integers",
+      "category": "big_integer"
+    },
+    {
+      "name": "multipoint_evaluation",
+      "title": "Multipoint Evaluation",
+      "category": "polynomial"
+    },
+    {
+      "name": "multipoint_evaluation_on_geometric_sequence",
+      "title": "Multipoint Evaluation (Geometric Sequence)",
+      "category": "polynomial"
+    },
+    {
+      "name": "multivariate_convolution",
+      "title": "Multidimensional Convolution (Truncated)",
+      "category": "convolution"
+    },
+    {
+      "name": "multivariate_convolution_cyclic",
+      "title": "Multidimensional Convolution (Circular)",
+      "category": "convolution"
+    },
+    {
+      "name": "nim_product_64",
+      "title": "Nim Product ($\\mathbb{F}_{2^{64}}$)",
+      "category": "number_theory"
+    },
+    {
+      "name": "number_of_increasing_sequences_between_two_sequences",
+      "title": "Number of Increasing Sequences Between Two Sequences",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "number_of_subsequences",
+      "title": "Number of Subsequences ",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "number_of_substrings",
+      "title": "Number of Substrings",
+      "category": "string"
+    },
+    {
+      "name": "ordered_set",
+      "title": "Ordered Set",
+      "category": "data_structure"
+    },
+    {
+      "name": "palindromes_in_deque",
+      "title": "Palindromes in Deque",
+      "category": "string"
+    },
+    {
+      "name": "partition_function",
+      "title": "Partition Function",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "permutation_group_order",
+      "title": "Permutation Group Order",
+      "category": "other"
+    },
+    {
+      "name": "persistent_queue",
+      "title": "Persistent Queue",
+      "category": "data_structure"
+    },
+    {
+      "name": "persistent_range_affine_range_sum",
+      "title": "Persistent Range Affine Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "persistent_unionfind",
+      "title": "Persistent Unionfind",
+      "category": "data_structure"
+    },
+    {
+      "name": "pfaffian_of_matrix",
+      "title": "Pfaffian of Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "point_add_range_sum",
+      "title": "Point Add Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_add_rectangle_sum",
+      "title": "Point Add Rectangle Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_set_range_composite",
+      "title": "Point Set Range Composite",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_set_range_composite_large_array",
+      "title": "Point Set Range Composite (Large Array)",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_set_range_frequency",
+      "title": "Point Set Range Frequency",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_set_range_sort_range_composite",
+      "title": "Point Set Range Sort Range Composite",
+      "category": "data_structure"
+    },
+    {
+      "name": "point_set_tree_path_composite_sum",
+      "title": "Point Set Tree Path Composite Sum",
+      "category": "tree"
+    },
+    {
+      "name": "point_set_tree_path_composite_sum_fixed_root",
+      "title": "Point Set Tree Path Composite Sum (Fixed Root)",
+      "category": "tree"
+    },
+    {
+      "name": "polynomial_composite_set_power_series",
+      "title": "Polynomial Composite Set Power Series",
+      "category": "set_power_series"
+    },
+    {
+      "name": "polynomial_interpolation",
+      "title": "Polynomial Interpolation",
+      "category": "polynomial"
+    },
+    {
+      "name": "polynomial_interpolation_on_geometric_sequence",
+      "title": "Polynomial Interpolation (Geometric Sequence)",
+      "category": "polynomial"
+    },
+    {
+      "name": "polynomial_root_finding",
+      "title": "Polynomial Root Finding (Mod 998244353)",
+      "category": "polynomial"
+    },
+    {
+      "name": "polynomial_taylor_shift",
+      "title": "Polynomial Taylor Shift",
+      "category": "polynomial"
+    },
+    {
+      "name": "power_projection_of_set_power_series",
+      "title": "Power Projection of Set Power Series",
+      "category": "set_power_series"
+    },
+    {
+      "name": "pow_of_formal_power_series",
+      "title": "Pow of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "pow_of_formal_power_series_sparse",
+      "title": "Pow of Formal Power Series (Sparse)",
+      "category": "polynomial"
+    },
+    {
+      "name": "pow_of_matrix",
+      "title": "Pow of Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "predecessor_problem",
+      "title": "Predecessor Problem",
+      "category": "data_structure"
+    },
+    {
+      "name": "prefix_substring_lcs",
+      "title": "Prefix-Substring LCS",
+      "category": "string"
+    },
+    {
+      "name": "prefix_sum_of_binomial_coefficient",
+      "title": "Prefix Sum of Binomial Coefficient",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "prefix_sum_of_polynomial",
+      "title": "Prefix Sum of Polynomial",
+      "category": "polynomial"
+    },
+    {
+      "name": "primality_test",
+      "title": "Primality Test",
+      "category": "number_theory"
+    },
+    {
+      "name": "primitive_root",
+      "title": "Primitive Root",
+      "category": "number_theory"
+    },
+    {
+      "name": "product_of_polynomial_sequence",
+      "title": "Product of Polynomial Sequence",
+      "category": "polynomial"
+    },
+    {
+      "name": "q_binomial_coefficient_prime_mod",
+      "title": "$q$-Binomial Coefficient (Prime Mod)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "queue_operate_all_composite",
+      "title": "Queue Operate All Composite",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_add_range_min",
+      "title": "Range Add Range Min",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_affine_point_get",
+      "title": "Range Affine Point Get",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_affine_range_sum",
+      "title": "Range Affine Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_affine_range_sum_large_array",
+      "title": "Range Affine Range Sum (Large Array)",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_chmin_chmax_add_range_sum",
+      "title": "Range Chmin Chmax Add Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_kth_smallest",
+      "title": "Range Kth Smallest",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_linear_add_range_min",
+      "title": "Range Linear Add Range Min",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_parallel_unionfind",
+      "title": "Range Parallel Unionfind",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_reverse_range_sum",
+      "title": "Range Reverse Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "range_set_range_composite",
+      "title": "Range Set Range Composite",
+      "category": "data_structure"
+    },
+    {
+      "name": "rational_approximation",
+      "title": "Rational Approximation",
+      "category": "number_theory"
+    },
+    {
+      "name": "rectangle_add_point_get",
+      "title": "Rectangle Add Point Get",
+      "category": "data_structure"
+    },
+    {
+      "name": "rectangle_sum",
+      "title": "Rectangle Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "rooted_tree_isomorphism_classification",
+      "title": "Rooted Tree Isomorphism Classification",
+      "category": "tree"
+    },
+    {
+      "name": "rooted_tree_topological_order_with_minimum_inversions",
+      "title": "Rooted Tree Topological Order with Minimum Inversions",
+      "category": "tree"
+    },
+    {
+      "name": "runenumerate",
+      "title": "Run Enumerate",
+      "category": "string"
+    },
+    {
+      "name": "scc",
+      "title": "Strongly Connected Components",
+      "category": "graph"
+    },
+    {
+      "name": "segment_add_get_min",
+      "title": "Segment Add Get Min",
+      "category": "data_structure"
+    },
+    {
+      "name": "set_xor_min",
+      "title": "Set Xor-Min",
+      "category": "data_structure"
+    },
+    {
+      "name": "sharp_p_subset_sum",
+      "title": "$\\#_p$ Subset Sum",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "shift_of_sampling_points_of_polynomial",
+      "title": "Shift of Sampling Points of Polynomial",
+      "category": "polynomial"
+    },
+    {
+      "name": "shortest_path",
+      "title": "Shortest Path",
+      "category": "graph"
+    },
+    {
+      "name": "sort_points_by_argument",
+      "title": "Sort Points by Argument",
+      "category": "geo"
+    },
+    {
+      "name": "sparse_matrix_det",
+      "title": "Determinant of Sparse Matrix",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "sqrt_mod",
+      "title": "Sqrt Mod",
+      "category": "number_theory"
+    },
+    {
+      "name": "sqrt_of_formal_power_series",
+      "title": "Sqrt of Formal Power Series",
+      "category": "polynomial"
+    },
+    {
+      "name": "sqrt_of_formal_power_series_sparse",
+      "title": "Sqrt of Formal Power Series (Sparse)",
+      "category": "polynomial"
+    },
+    {
+      "name": "static_convex_hull",
+      "title": "Static Convex Hull",
+      "category": "geo"
+    },
+    {
+      "name": "static_range_count_distinct",
+      "title": "Static Range Count Distinct",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_frequency",
+      "title": "Static Range Frequency",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_inversions_query",
+      "title": "Static Range Inversions Query",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_lis_query",
+      "title": "Static Range LIS Query",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_mode_query",
+      "title": "Static Range Mode Query",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_sum",
+      "title": "Static Range Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_range_sum_with_upper_bound",
+      "title": "Static Range Sum with Upper Bound",
+      "category": "data_structure"
+    },
+    {
+      "name": "static_rectangle_add_rectangle_sum",
+      "title": "Static Rectangle Add Rectangle Sum",
+      "category": "data_structure"
+    },
+    {
+      "name": "staticrmq",
+      "title": "Static RMQ",
+      "category": "data_structure"
+    },
+    {
+      "name": "stern_brocot_tree",
+      "title": "Stern–Brocot Tree",
+      "category": "number_theory"
+    },
+    {
+      "name": "stirling_number_of_the_first_kind",
+      "title": "Stirling Number of the First Kind",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "stirling_number_of_the_first_kind_fixed_k",
+      "title": "Stirling Number of the First Kind (Fixed K)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "stirling_number_of_the_first_kind_small_p_large_n",
+      "title": "Stirling Number of the First Kind (Small p, Large n)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "stirling_number_of_the_second_kind",
+      "title": "Stirling Number of the Second Kind",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "stirling_number_of_the_second_kind_fixed_k",
+      "title": "Stirling Number of the Second Kind (Fixed K)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "stirling_number_of_the_second_kind_small_p_large_n",
+      "title": "Stirling Number of the Second Kind (Small p, Large n)",
+      "category": "enumerative_combinatorics"
+    },
+    {
+      "name": "st_numbering",
+      "title": "st-Numbering",
+      "category": "graph"
+    },
+    {
+      "name": "subset_convolution",
+      "title": "Subset Convolution",
+      "category": "set_power_series"
+    },
+    {
+      "name": "suffixarray",
+      "title": "Suffix Array",
+      "category": "string"
+    },
+    {
+      "name": "sum_of_exponential_times_polynomial",
+      "title": "$\\sum_{i=0}^{n-1} r^i i^d$",
+      "category": "other"
+    },
+    {
+      "name": "sum_of_exponential_times_polynomial_limit",
+      "title": "$\\sum_{i=0}^{\\infty} r^i i^d$",
+      "category": "other"
+    },
+    {
+      "name": "sum_of_floor_of_linear",
+      "title": "Sum of Floor of Linear",
+      "category": "number_theory"
+    },
+    {
+      "name": "sum_of_multiplicative_function",
+      "title": "Sum of Multiplicative Function",
+      "category": "number_theory"
+    },
+    {
+      "name": "sum_of_multiplicative_function_large",
+      "title": "Sum of Multiplicative Function(Large)",
+      "category": "number_theory"
+    },
+    {
+      "name": "sum_of_totient_function",
+      "title": "Sum of Totient Function",
+      "category": "number_theory"
+    },
+    {
+      "name": "system_of_linear_equations",
+      "title": "System of Linear Equations",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "system_of_linear_equations_mod_2",
+      "title": "System of Linear Equations (Mod 2)",
+      "category": "linear_algebra"
+    },
+    {
+      "name": "tetration_mod",
+      "title": "Tetration Mod",
+      "category": "number_theory"
+    },
+    {
+      "name": "three_edge_connected_components",
+      "title": "Three-Edge-Connected Components",
+      "category": "graph"
+    },
+    {
+      "name": "tree_decomposition_width_2",
+      "title": "Tree Decomposition (Width 2)",
+      "category": "graph"
+    },
+    {
+      "name": "tree_diameter",
+      "title": "Tree Diameter",
+      "category": "tree"
+    },
+    {
+      "name": "tree_path_composite_sum",
+      "title": "Tree Path Composite Sum",
+      "category": "tree"
+    },
+    {
+      "name": "two_edge_connected_components",
+      "title": "Two-Edge-Connected Components",
+      "category": "graph"
+    },
+    {
+      "name": "two_sat",
+      "title": "2 Sat",
+      "category": "other"
+    },
+    {
+      "name": "two_square_sum",
+      "title": "Represent A Number As Two Square Sum",
+      "category": "number_theory"
+    },
+    {
+      "name": "unionfind",
+      "title": "Unionfind",
+      "category": "data_structure"
+    },
+    {
+      "name": "unionfind_with_potential",
+      "title": "Unionfind with Potential",
+      "category": "data_structure"
+    },
+    {
+      "name": "unionfind_with_potential_non_commutative_group",
+      "title": "Unionfind with Potential (Non-Commutative Group)",
+      "category": "data_structure"
+    },
+    {
+      "name": "vertex_add_path_sum",
+      "title": "Vertex Add Path Sum",
+      "category": "tree"
+    },
+    {
+      "name": "vertex_add_range_contour_sum_on_tree",
+      "title": "Vertex Add Range Contour Sum on Tree",
+      "category": "tree"
+    },
+    {
+      "name": "vertex_add_subtree_sum",
+      "title": "Vertex Add Subtree Sum",
+      "category": "tree"
+    },
+    {
+      "name": "vertex_get_range_contour_add_on_tree",
+      "title": "Vertex Get Range Contour Add on Tree",
+      "category": "tree"
+    },
+    {
+      "name": "vertex_set_path_composite",
+      "title": "Vertex Set Path Composite",
+      "category": "tree"
+    },
+    {
+      "name": "wildcard_pattern_matching",
+      "title": "Wildcard Pattern Matching",
+      "category": "string"
+    },
+    {
+      "name": "zalgorithm",
+      "title": "Z Algorithm",
+      "category": "string"
+    }
+  ]
+}
