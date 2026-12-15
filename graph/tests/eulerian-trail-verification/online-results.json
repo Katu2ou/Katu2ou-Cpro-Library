@@ -1,0 +1,58 @@
+[
+  {
+    "key": "undirected",
+    "problem": "eulerian_trail_undirected",
+    "lang": "cpp17",
+    "source": "undirected.cpp",
+    "source_sha256": "ffc271add8da82a8b3481a0541087621d7021a370f47e27f64c35a017c216c06",
+    "libraries": {
+      "eulerian-trail.cpp": "7381ea684ab786afc76b834e3b65e2151591d6a424c808aaee3e80790ee7d6b5"
+    },
+    "started_at": "2026-12-15T13:59:40.438786+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 424540,
+    "url": "https://judge.yosupo.jp/submission/424540",
+    "source_verified": true,
+    "overview": {
+      "id": 424540,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 17297408,
+      "problem_name": "eulerian_trail_undirected",
+      "problem_title": "Eulerian Trail (Undirected)",
+      "status": "AC",
+      "submission_time": "2026-12-15T13:59:40.649095Z",
+      "time": 0.073
+    },
+    "checked_at": "2026-12-15T14:00:11.580024+00:00"
+  },
+  {
+    "key": "directed",
+    "problem": "eulerian_trail_directed",
+    "lang": "cpp17",
+    "source": "directed.cpp",
+    "source_sha256": "b04846926ebe4eaf1004088b9fb707018bb45445b4884edbb310a6711aa687db",
+    "libraries": {
+      "eulerian-trail.cpp": "7381ea684ab786afc76b834e3b65e2151591d6a424c808aaee3e80790ee7d6b5"
+    },
+    "started_at": "2026-12-15T13:59:41.736421+00:00",
+    "status": "AC",
+    "anonymous": true,
+    "id": 424541,
+    "url": "https://judge.yosupo.jp/submission/424541",
+    "source_verified": true,
+    "overview": {
+      "id": 424541,
+      "is_latest": true,
+      "lang": "cpp17",
+      "memory": 15360000,
+      "problem_name": "eulerian_trail_directed",
+      "problem_title": "Eulerian Trail (Directed)",
+      "status": "AC",
+      "submission_time": "2026-12-15T13:59:41.890667Z",
+      "time": 0.063
+    },
+    "checked_at": "2026-12-15T14:00:37.723338+00:00"
+  }
+]

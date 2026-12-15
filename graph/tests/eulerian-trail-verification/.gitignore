@@ -1,0 +1,7 @@
+# verify.py で生成する提出用ソースと詳細ログ
+/directed.cpp
+/undirected.cpp
+/manifest.json
+/logs/
+/local-full.json
+/judge/

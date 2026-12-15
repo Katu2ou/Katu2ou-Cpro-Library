@@ -1,0 +1,33 @@
+オイラー路の構成 (../../eulerian-trail.cpp) の検証結果
+2026-12-15
+
+Library Checker (C++17，匿名提出)
+  無向   AC  27/27  73 ms  https://judge.yosupo.jp/submission/424540
+  有向   AC  27/27  63 ms  https://judge.yosupo.jp/submission/424541
+
+両提出とも，ジャッジから取得したソースの SHA-256 が手元で検証したものと一致した．
+本体と提出ソースの SHA-256，提出番号，判定は online-results.json に記録した．
+
+ローカル検証
+  - library-checker-problems の以下の版から公式テストとチェッカーを生成し，
+    無向・有向の計 54 ファイルで合格した．入出力のハッシュも公式の hash.json と一致した．
+    https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3
+  - ../eulerian-trail-test.cpp で以下の 179678 件を検査した．
+    GCC 14.2 (C++17 / C++20) と Apple Clang 17 (C++17，ASan + UBSan) で全件成功した．
+    ・0～4 頂点，0～6 辺の端点の順序対の多重集合を全列挙し，無向・有向で計 159672 件．
+    ・1～8 頂点，0～10 辺のランダムグラフを無向・有向で計 20000 件．
+    ・20 万辺の道，同じ頂点の自己ループ，複数の成分に分かれた自己ループの計 6 件．
+    小さいグラフでは辺集合の部分集合 DP で路の存在を独立に判定した．
+    全件で頂点列のみを求めた結果と辺番号列も求めた結果を比較した．
+    成功時は各辺を正しい向きで 1 回ずつ使うこと，失敗時は両方の列が空になることを確認した．
+
+再現手順 (graph ディレクトリから)
+  g++ -std=c++17 -O2 -Wall -Wextra -Wshadow tests/eulerian-trail-test.cpp -o /tmp/euler-test && /tmp/euler-test
+  clang++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all tests/eulerian-trail-test.cpp -o /tmp/euler-san && /tmp/euler-san
+  python3 tests/eulerian-trail-verification/verify.py build
+  CXX=g++ python3 tests/eulerian-trail-verification/verify.py local /path/to/library-checker-problems
+
+build は本体に入出力を追加し，undirected.cpp と directed.cpp，manifest.json を生成する．
+local は上記の公式リポジトリのパスを受け取り，公式テストを生成して両方の提出用ソースを検証する．
+匿名で公開提出する場合のみ，build の後に python3 tests/eulerian-trail-verification/verify.py submit を実行する．
+online-results.json に同じソースの提出記録があれば再提出しない．
