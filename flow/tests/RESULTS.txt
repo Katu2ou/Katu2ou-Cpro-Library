@@ -1,0 +1,66 @@
+フローライブラリのローカル検証
+2026-12-16
+
+使用したソース
+  AtCoder Library
+  https://github.com/atcoder/ac-library/tree/fe9b6fca9ab4e1be946ea23a4e6a2a751cf4aaa2
+
+  library-checker-problems
+  https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3
+
+Library Checker の公式テスト（GCC 14.2，C++17）
+  57/57  Minimum Cost b-flow            https://judge.yosupo.jp/problem/min_cost_b_flow
+  44/44  Matching on Bipartite Graph   https://judge.yosupo.jp/problem/bipartitematching
+  14/14  Assignment Problem            https://judge.yosupo.jp/problem/assignment
+
+  各問題の入力と想定出力を hash.json と照合し，計 115 件で公式チェッカーの判定に合格した．
+  Minimum Cost b-flow では，負の流量上下限・負閉路・実行不可能なケース・64 bit を超える費用も扱い，
+  最適費用，元の辺の流量，双対変数を検証した．
+  Matching on Bipartite Graph では動的最大流でマッチングを求め，使用中の辺があれば
+  1 本削除して再計算し，容量を戻した後にフロー分解でマッチした頂点対を復元した．
+  Assignment Problem では slope の最終点と対応する辺から費用と割当を復元した．
+  オンライン提出やジャッジ環境での時間計測は行っていない．
+
+AtCoder のサンプル（GCC 14.2，GNU C++20）
+  2/2  ABC247 G - Dream Team   https://atcoder.jp/contests/abc247/tasks/abc247_g
+  辺の費用に得点の負値を設定し，slope と cost_at_flow で人数ごとの最適値を求めた．
+  3/3  ABC285 G - Tatami   https://atcoder.jp/contests/abc285/tasks/abc285_g
+  必須のマスに対応する辺の下限を 1 にし，flow_range で実行可能性を判定した．
+
+独立な全探索との比較（tests/flow-test.cpp）
+  GCC 14.2（C++17，GNU C++20）および Apple Clang 17（C++17，ASan + UBSan）で全件成功した．
+  ・3 頂点，0～3 辺，下限 0/1，上限 1，費用 -1/0/1 の辺の多重集合を全列挙した 29,260 件．
+  ・2～6 頂点，0～7 辺のランダムグラフ 10,000 件．
+  ・容量差が 0～16 の辺を含むランダムグラフ 1,000 件．
+  各辺に流す整数を全列挙し，流量の最小値・最大値・実行可能な区間・固定流量の可否，
+  slope の端点・折れ点と各整数流量の補間値を比較した．流量上限は省略時と 0，1，3 を検査．
+  成功時は各辺の流量，流量保存，残余辺の換算費用を調べ，パスと閉路の分解から
+  各辺の符号付き流量が復元できることも確認した．
+  別途，孤立した負閉路，自己ループ，費用 -1 と実行不可能の区別，64 bit を超える総費用，
+  流量幅が 10^12 以上の折れ線，単価 LLONG_MIN と LLONG_MAX も確認した．
+
+動的最大流とフロー分解（tests/dynamic-maxflow-test.cpp）
+  始点・終点を含む 2～7 頂点の有向グラフ 500 個で 100 回ずつ，合計 50,000 回の更新を行った．
+  追加・削除・容量変更のたびに全ての s-t カットを列挙して最小値を求め，動的最大流と比較した．
+  最小カットの復元，辺番号の維持，容量制約，流量保存，フロー分解も毎回検査した．
+  迂回と減流が同時に必要な場合，大容量，ACL の mf_graph / mcf_graph，独立した閉路，
+  自己ループ，流量保存を満たさない入力，20 万辺の道の分解も確認した．
+
+再現手順（flow ディレクトリから実行）
+  for src in flow-test dynamic-maxflow-test; do
+    for std in c++17 gnu++20; do
+      g++ -std="$std" -O2 -Wall -Wextra -Wshadow -I ~/ac-library "tests/$src.cpp" -o "/tmp/$src" && "/tmp/$src"
+    done
+    clang++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -I ~/ac-library "tests/$src.cpp" -o "/tmp/$src-san" && "/tmp/$src-san"
+  done
+
+  LC=/path/to/library-checker-problems
+  CXX=g++ python3 "$LC/generate.py" -p min_cost_b_flow bipartitematching assignment
+  CXX=g++ python3 tests/verify.py "$LC" ~/ac-library
+
+  for problem in 247 285; do
+    g++ -std=gnu++20 -O2 -I ~/ac-library "tests/abc$problem-g.cpp" -o "/tmp/flow-abc$problem-g" || break
+    for input in ../../ABC/*/abc$problem/G/in_*.txt; do
+      "/tmp/flow-abc$problem-g" < "$input" | diff -u "${input/in_/out_}" - || break 2
+    done
+  done
