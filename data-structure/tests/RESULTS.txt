@@ -1,0 +1,31 @@
+Segment Tree Beats 6 種類のローカル検証（2026-12-17）
+
+data-structure/ で次のコマンドを実行する．バイナリは一時フォルダに生成する．
+  python3 tests/verify.py
+
+・tests/segment-tree-beats-test.cpp で，各クラスとも 200 組 × 2,000 回の
+  ランダム更新を配列の愚直解と比較し，全て一致した．乱数の種は 20261217．
+  毎回全区間，4 回に 1 回はランダムな区間，最後に全点を照合した．
+・空配列・空区間・単一要素・非 2 冪長を含めて検査し，各クラスで長さ 200,000 の
+  テストも実行した．検査した主な境界条件は以下の通り．
+  RangeDivSum                除数 1，LLONG_MAX，64 bit を超える和
+  RangeModSum                同じ商になる区間，法 1，LLONG_MAX 付近
+  RangeSqrtSum               0 と 1，完全平方数の前後，二分探索で求めた整数平方根
+  RangeBitwiseMax            最上位ビット，最大値の位置が変わる AND，全ビットの OR
+  RangeChminChmaxSquareSum   第 2 極値と同じ閾値，負数，128 bit の二乗和
+  RangeHistoricalMax         加算の相殺，代入後も保持すべき履歴，各位置の過去最大値
+・AtCoder ABC256 Ex のサンプルは 2/2 件，Library Checker のサンプルは 1/1 件一致した．
+  https://atcoder.jp/contests/abc256/tasks/abc256_h
+  https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum
+・GCC 14.2.0 で各ファイルを単独でコンパイルし，template/template.cpp の定義と
+  6 ファイルの二重 include を併用した動作も確認した．
+・Apple Clang 17 の AddressSanitizer と UndefinedBehaviorSanitizer でも
+  上記のランダム・境界・大規模テストおよび両問題のサンプルを通過した．
+  CXX=clang++ CXXFLAGS='-std=c++17 -Wall -Wextra -Wshadow -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' python3 tests/verify.py
+
+Library Checker 公式データの追加検証（GCC 14.2.0）
+  python3.12 tests/verify.py /path/to/library-checker-problems
+  library-checker-problems のリビジョン 6a94d97d96c5857de0c4b2a96ff85b49062ce9d3
+  range_chmin_chmax_add_range_sum の全 33 件（サンプルを含む）で入力・出力の
+  SHA-256 が公式 hash.json と一致した．この問題は chmin・chmax・加算・和を検査する．
+  二乗和と区間代入は上記の愚直解等で検査した．オンライン提出は行っていない．
