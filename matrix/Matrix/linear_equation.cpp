@@ -1,12 +1,26 @@
-// 線形方程式 Ax = B を解く
-// 解が存在する場合は, 解が v + C_1 w_1 + ... + C_k w_k (C_1,...,C_kは任意定数)と表せるとして
-// (v, w_1, ..., w_k) を返す
-// 解が存在しない場合は空のベクトルを返す
+/*
+  <連立一次方程式の一般解 | LinearEquation>
+    拡大係数行列を掃き出し，Ax = b の特殊解と Ax = 0 の解空間の基底を求める．
 
-// gausselimination を使う
-// double や Rational でも動くはず？(未検証)
+    [使い方]
+      auto res = LinearEquation(A, b); に H×W の vector<vector<T>> と長さ H の vector<T> を渡す．
+      引数は値渡し．元の A，b は変化しない．H >= 1 とし，すべての行を同じ長さにする．
+      res.empty() なら解なし．解があれば res[0] は自由変数をすべて 0 にした長さ W の特殊解．
+      res[1] 以降は自由変数の列番号順に並ぶ W-rank(A) 本の基底ベクトル．
+      すべての解は res[0] + c1*res[1] + ... と表せる．res.size() == 1 なら一意解．
+      このファイル内の GaussElimination は assert でスコープ外の b を参照している．
+      利用時は b の長さを呼び出し側で確認し，gauss_elimination.cpp の GaussElimination を代わりに使う．
 
-// F_2に適用したい場合は，modint.set(2)として使える(遅くはなる) bitsetをうまく使ってできる?
+    [使用例]
+      // 上記の GaussElimination を用いた場合
+      using mint = atcoder::modint998244353;
+      auto res = LinearEquation<mint>({{1, 1}}, {3});
+      // x+y=3 の解は (3,0) + t*(-1,1)．res は {{3,0},{-1,1}}（mod 998244353）
+
+    [計算量・制約]
+      時間 O(HW min(H,W) + H + W²)，出力を含む空間 O(H(W+1) + W²)．
+      T は非零要素で正確に割れる型を使う．2 元体なら atcoder::static_modint<2> でもよい．
+*/
 
 template <typename T>
 std::pair<int, T> GaussElimination(vector<vector<T>> &a, int pivot_end = -1,

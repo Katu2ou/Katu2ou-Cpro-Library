@@ -1,27 +1,25 @@
 /*
-  <double型の畳み込み>
-    - 
+  <実数列の畳み込み | 複素 FFT>
+    実数係数多項式の積を，次数の小さい順に並べた係数列として求める．
 
-    [実装/関数]
-        - 関数として実装
-        - vector<double> convolution_double(vector<double> a, vector<double> b)
-            はaとbの畳み込み結果を返す
-        - 出力されるベクトルのサイズは a.size()+b.size()-1
-    
-    [計算時間]
-        - O(NlogN)
-    
-    [参照]
-        - ChatGPTが作成
+    [使い方]
+      convolution_double(a,b) は空でない 2 本の const vector<double>& を受け取る．
+      長さ n+m-1 の vector<double> を返す．第 k 成分は i+j=k を満たす a[i]*b[j] の総和．
+      入力は変更せず，内部で必要な長さの 2 冪まで 0 を補う．
+      fft(v,invert) は長さが 2 冪の vector<cd> を直接変換する．cd は complex<double>．
+        false で順変換，true で逆変換を行い，逆変換では要素数で割る．返り値は void．
 
-    [verified at]
-        - 
-    
     [使用例]
-        
-        
-*/
+      auto c = convolution_double({1.0, 2.0}, {3.0, 4.0});
+      long long mid = llround(c[1]);  // (1+2x)(3+4x) の x の係数は 10
 
+    [計算量・制約]
+      N を n+m-1 以上の最小の 2 冪として時間 O(N log N)，追加空間 O(N)．
+      浮動小数点の誤差を含む．整数への丸めが正しいのは誤差が 0.5 未満のとき．
+      complex，vector，三角関数と M_PI が使える環境を用意する．
+
+    [作成] ChatGPT
+*/
 
 typedef complex<double> cd;
 

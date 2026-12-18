@@ -1,23 +1,50 @@
 /*
-(https://rsm9.hatenablog.com/entry/2021/02/01/220408)
+  <汎用 Segment Tree Beats | 作用が失敗し得る遅延セグ木>
+    ACL 形式の遅延セグ木に，集計値だけで更新できない場合に子へ降りる処理を加えたもの．
+    具体的な区間 chmin・chmax と総和の実装例は同じフォルダの segment-tree-beats-2.cpp も参照．
 
-    - atcoder::lazy_segtreeに一行加えてボトムアップ処理を行えるようにしたもの 
-        (作用の計算がある程度失敗しうるLazy Segtreeといえる)
+    [使い方]
+      lazy_segtree<S,op,e,F,mapping,composition,id> seg(v);  v は各葉を並べた vector<S>．
+      このファイルの型はグローバル名前空間にある．S は公開メンバ bool fail を持つ．
+      op(S,S) と e() は集約と単位元．どちらも fail が false の S を返す．
+      mapping(F f,S x) は区間への更新を計算する．集計値から定まらない場合だけ fail を true にする．
+        その場合は子へ更新を伝えて op で再構築する．葉での失敗は禁止．
+      composition(F f,F g) は g の後に f を適用する更新，id() は何もしない更新を返す．
+      seg.set(i,x) は 1 点を上書きし，seg.get(i) はその S を返す．
+      seg.apply(i,f) は 1 点，seg.apply(l,r,f) は [l,r) を更新する．添字は 0 始まり．
+      seg.prod(l,r) は [l,r) の集約，seg.all_prod() は全体の集約を S で返す．
+      max_right(l,g) と min_left(r,g) は単調な条件 g を満たす最大右端と最小左端．g(e()) は true．
 
-    <追加制約>
-        - S は atcoder::lazy_segtreeから参照可能なメンバ関数failを持つ
-        - mapping関数によるSの元xへの作用の結果を得る計算が
-        (xの持つ情報の不足が原因で)失敗した場合のみ，mapping関数が返すSの
-        インスタンスのfailの値はtrueとなる
-        - mapping関数による作用以外の部分(例えば，opによるSの元の二項演算)
-        で計算が失敗することはない
-        - 要素数1の区間を管理するSの元(=葉)に対しては，mapping関数は
-        計算を失敗してはならない
-    
-    - Sには，failが立つ回数ができるだけ少なくなるような工夫を施すと良い
+    [使用例]
+      // 区間 chmin と総和の例．型と関数は main の外に置く
+      struct S { int lo, hi, len; long long sum; bool fail = false; };
+      using F = int;
+      S op(S a, S b) {
+          return {min(a.lo,b.lo), max(a.hi,b.hi), a.len+b.len, a.sum+b.sum};
+      }
+      S e() { return {INT_MAX, INT_MIN, 0, 0}; }
+      S mapping(F f, S x) {
+          if (x.hi <= f) return x;  // 全て上限以下
+          if (x.lo >= f) return {f, f, x.len, 1LL*f*x.len};  // 全て f にそろう
+          x.fail = true;  // 上限を超える要素の個数が分からないので子へ降りる
+          return x;
+      }
+      F composition(F f, F g) { return min(f,g); }
+      F id() { return INT_MAX; }
 
-    <できることの例>
-        - 区間chmax,chmin + 
+      // main 内
+      vector<S> v;
+      for (int x : {5, 1, 4}) v.push_back({x, x, 1, x});
+      lazy_segtree<S, op, e, F, mapping, composition, id> seg(v);
+      seg.apply(0, 3, 3);               // {3, 1, 3}
+      long long sum = seg.prod(1, 3).sum;  // 4
+
+    [計算量・制約]
+      各関数が定数時間なら構築・空間 O(n)，全体取得 O(1)．通常の区間操作 O(log n) に，
+      失敗で子へ降りた回数に比例する時間が加わる．償却計算量は S と F の設計ごとに証明する．
+      上の使用例は失敗時の動作を示すための簡易版で，1 回の更新に O(n) かかる場合がある．
+
+    [参照] https://rsm9.hatenablog.com/entry/2021/02/01/220408
 */
 
 

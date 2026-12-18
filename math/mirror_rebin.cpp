@@ -1,6 +1,25 @@
-// 準備 /////////////////////////////////////////////////////////////////
+/*
+  <Miller–Rabin 素数判定 | 固定底版と乱択版>
+    正の long long が素数かを，奇数 n について n-1 を奇数と 2 のべきに分解して調べる．
 
-//乱数生成([0,n]から一様)
+    [使い方]
+      Mirror_Rebin(n) は 2 から 37 までの 12 個の素数を底にする固定底版．素数なら true を返す．
+      Mirror_Rebin_normal(n,roop) は乱択した底を roop 回試す．false なら合成数または 1，
+        true は判定を全て通過したことを意味する．roop は正の整数にする．
+      Modpow(a,k,m) は a^k，Multiple(a,b,m) は a*b の m による剰余を ll で返す．
+      random_uniform(n) は 0 以上 n 以下の整数を一様に選ぶ．
+
+    [使用例]
+      bool ok = Mirror_Rebin(998244353);     // true
+      bool composite = !Mirror_Rebin(221);   // true（13 × 17）
+      ll r = Modpow(2, 10, 1000);           // 24
+
+    [計算量・制約]
+      ll は long long．n >= 1，法 m > 0，指数 k >= 0．積に __int128_t を使う．
+      1 つの底につき O(log n) 回の剰余演算，固定底版の追加空間は O(1)．
+      fast_factorization.cpp にも同名の関数があるため，併用時は定義の重複に注意する．
+*/
+
 long long random_uniform(long long n) {
     random_device rnd; 
     mt19937_64 mt(rnd());

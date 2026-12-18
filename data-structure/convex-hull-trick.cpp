@@ -1,32 +1,27 @@
 /*
-  <Convex-hull-trick>
-    - 直線集合を管理するデータ構造で、次の2種類のクエリをオンラインで処理する。
-        1. 直線の追加クエリ: f(x)=ax+bを追加
-        2. 最大/最小値の取得クエリ: ある与えられたxに対して、最大/最小のf(x)を求める
+  <Convex Hull Trick | 離散座標上の Li Chao Tree>
+    直線を任意の順に追加し，登録済みの座標で全直線の最大値を求める．
 
-    [実装/関数]
-        - convex_hull_trick<T,id> conv(vec); (idは型Tにおけるconst値 -inf) 
-        - insert(T a, T b) : 直線 ax + b を加える
-        - get(T x) : max(ax+b) を返す (minを得たい場合は，追加時に-a,-bを渡し，getで得られた値を-1倍する)
-    
-    [計算時間]
-        - insertとgetともにO(log N) (Nは追加した直線の本数)
-    
-    [備考]
-        - 中国ではLi Chao Segment Tree と呼ばれているらしい
-        - 
-    
-    [参照]
-        - https://kazuma8128.hatenablog.com/entry/2018/02/28/102130
+    [使い方]
+      convex_hull_trick<T,id> cht(xs);  xs は全ての問い合わせ座標を昇順に並べた空でない vector<T>．
+      id は全ての候補値以下の定数．座標は構築時にコピーされる．
+      cht.insert(a,b) は y=ax+b を追加する．返り値は void．
+      cht.get(x) は登録した x での最大値を T で返す．直線がなければ id．未登録座標は指定できない．
+      最小値を求める場合は (-a,-b) を追加し，直線のある状態で get の結果の符号を反転する．
 
-    [verified at]
-        - https://atcoder.jp/contests/dp/submissions/60653609
-    
     [使用例]
-        
-        
-*/
+      convex_hull_trick<long long, LLONG_MIN> cht({-2, 0, 3});
+      cht.insert(2, 1);
+      cht.insert(-1, 4);
+      long long y = cht.get(3);  // max(7,1) = 7
 
+    [計算量・制約]
+      座標数を M として構築 O(M)，追加と取得は各 O(log(M+1))，空間 O(M)．
+      積・和・符号反転まで T の範囲に収める．内部の木をポインタで所有するのでコピーしない．
+
+    [参照] https://kazuma8128.hatenablog.com/entry/2018/02/28/102130
+    [提出例] https://atcoder.jp/contests/dp/submissions/60653609
+*/
 
 template <typename T, const T id>
 class convex_hull_trick {

@@ -1,41 +1,24 @@
 /*
-<分割統治FFT>
-    - [l,r)に対する遷移を，[l,m)に対する処理 -> [l,m)から[m,r)に対する
-    処理(ここでfft) -> [m,r)に対する処理 の順番で行う
+  <分割統治 FFT | 過去の DP 値からの畳み込み遷移>
+    dp[i] = base[i] + Σ_{0 <= j < i} dp[j] * g[i-j] を添字 0 から順に求める．
+    区間 [l,r) の左半分を解き，左半分から右半分への寄与を多項式の積でまとめて加え，右半分を解く．
 
-    [使用方法]
-        - dp[i] = base[i] + \sum dp[j] * g[i-j] // 0<=j<i
-        の形のdpに対して使える
-        - base と g を渡して，dpを返す
+    [使い方]
+      先に formal-power-series.cpp などを読み込み，係数型 mint とその係数列型 fps を用意する．
+      DivideConquerFFT<mint> solver(base,g);  長さ n の vector<mint> を 2 本渡す．両方とも内部にコピーされる．
+      base[i] は他の状態からの遷移を含まない初期値．g[d] は添字の差 d に対する係数で，g[0] は使わない．
+      solver.run() は内部の dp を更新し，長さ n の vector<mint> を返す．同じインスタンスで呼ぶのは 1 回だけ．
+      単一要素を確定するときに追加処理が必要なら，solve(l,r) の r-l==1 で戻る直前に書く．
 
-    [注意]
-        - 計算量はO(N\log^2 N)
-        - (r-l)=1 (単一要素のみをみている)の場合は，デフォルトでは
-        何もしないようにしているので，必要ならばここでdp[l]を
-        計算するようにする
-    
     [使用例]
-    int n;
-    cin >> n;
-    vector<mint> base(n), g(n);
-    for (int i = 0; i < n; i++) {
-        long long x;
-        cin >> x;
-        base[i] = x;
-    }
-    g[0] = 0;
-    for (int i = 1; i < n; i++) {
-        long long x;
-        cin >> x;
-        g[i] = x;
-    }
-    DivideConquerFFT<mint> solver(base, g);
-    auto dp = solver.run();
+      vector<mint> base{1, 0, 0, 0, 0}, g{0, 1, 1, 0, 0};
+      DivideConquerFFT<mint> solver(base, g);
+      auto dp = solver.run();  // {1, 1, 2, 3, 5}
 
-
+    [計算量・制約]
+      n >= 1．長さ k の畳み込みを O(k log k) 時間・O(k) 空間で行うと，全体は O(n log²(n+1)) 時間・O(n) 空間．
+      内部で使う fps はテンプレート引数から自動で切り替わらないため，mint と係数型をそろえる．
 */
-
-
 
 template <typename mint>
 struct DivideConquerFFT {

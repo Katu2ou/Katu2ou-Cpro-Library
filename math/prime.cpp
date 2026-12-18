@@ -1,16 +1,29 @@
-//目次
 /*
-(約数列挙)
-(素因数分解)
-(乱数生成)
-原始根の求値
-Tonelli-Shanks(平方根を高速に求める)
-Tonelli-Shanksの一般化(n乗根を高速に求める)
+  <素数・約数・原始根 | 整数論の関数集>
+    単一の整数を分解する場合と，上限以下の整数を一括で処理する場合の関数を収録する．
+    同名の prime_factor は引数の型で返り値と必要メモリが変わる．
+
+    [使い方]
+      divisor(n) は正の約数を昇順にした vector<ll>．prime_factor(ll n) は n の (素数,指数) の列．
+      prime_factor(int n) は 2,...,n の分解をまとめた vector<vector<pii>>．結果の i 番目が i の分解．
+      Eratosthenes(N) は長さ N+1 の表を返す．0,1 は 0，素数は 1，合成数は最小素因数．
+      LinearSieve(n) は 2 以上の各数の最小素因数を返す．素数 p の欄には p 自身が入る．
+      Primitive_Root(p) は奇素数 p について 2 から順に候補を試し，最初の原始根を返す．
+      random_uniform(n) は [0,n] の一様整数．Modpow(a,k,m)，Multiple(a,b,m) は冪と積の剰余．
+      mod_log(a,b,p) は a^x ≡ b (mod p) の非負指数を探し，見つからなければ -1．
+      Tonelli–Shanks と Cohn の既約判定は解説メモ．
+
+    [使用例]
+      auto one = prime_factor(12LL);  // {{2,2}, {3,1}}
+      auto table = prime_factor(12);  // table[12] が 12 の分解
+      auto spf = LinearSieve(12);     // spf[7] == 7，spf[12] == 2
+
+    [計算量・制約]
+      ll，pii，fi，pb，pow_mod などを先に用意する．引数は正で，積やループ変数が型に収まる範囲とする．
+      単体の試し割り O(√n)，全数の分解 O(n log n)，通常の篩 O(n log log n)，線形篩 O(n)．
+      約数の整列には個数 D に対し別途 O(D log D) がかかる．
 */
 
-// 準備 /////////////////////////////////////////////////////////////////
-
-//約数列挙(昇順に並べたvectorで返す)
 vector<ll> divisor(ll n) {
 	vector<ll> ret;
 	for (ll i = 1; i * i <= n; i++) {

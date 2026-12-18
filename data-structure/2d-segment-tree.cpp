@@ -1,38 +1,30 @@
 /*
-  <2次元セグメント木>
-    - 二次元配列上において非可換なモノイドに関する演算を行う
-        要素の一点更新と矩形型の漱石の取得ができる
+  <2 次元セグメント木 | 一点更新・矩形の集約>
+    H 行 W 列の配列に対し，和・最小値・最大値などの可換モノイドの積を矩形ごとに求める．
+    行と列の両方向に区間を分割するため，結合順序に依存する演算には使えない．
 
-    - ACLのsegtreeと同じように扱えるはず buildが必要な点に注意
+    [使い方]
+      SegmentTree2D<T> seg(H,W,op,e);  op(a,b) は 2 値の積，e() は単位元を返す関数．
+      seg.init(H,W) は値を全て単位元に戻してサイズを変更する．以下は 0 始まりの (行,列)．
+      seg.set(i,j,x) で葉だけを設定し，初期値を入れ終えたら seg.build() で親を構築する．
+      seg.update(i,j,x) は構築後の 1 点を上書きし，関係する親も再計算する．
+      seg.get(i,j) または seg(i,j) はその位置の値を T で返す．
+      seg.query(i1,j1,i2,j2) は [i1,i2) × [j1,j2) の積を T で返す．空矩形なら e()．
 
-    [実装/関数]
-        - SegmentTree2D<T,op,e> seg(int h,int w) 
-            op,eはそれぞれ二つの要素Tの積，単位元を表す関数
-        - void init(int h,int w) : サイズをh*w, 要素を単位元に初期化する
-        - void set(int i, int j, int x) : 配列をAとしてA_{i,j}の値を更新(buildの前)
-        - void build() : データの構築
-        - T get(int i, int j) : A_{i,j}の値を取得
-        - void update(int i, int j, int x) : A_{i,j}の値をxに更新
-        - void query(int i1, int j1, int i2, int j2) : 区間[A_{i1,j1}, A_{i2,j2})
-            の総積を取得
+    [使用例]
+      SegmentTree2D<int> seg(2, 3, plus<int>{}, [] { return 0; });
+      seg.set(0, 1, 4);
+      seg.build();
+      seg.update(1, 2, 7);
+      int sum = seg.query(0, 1, 2, 3);  // 11
 
-    [計算時間]
-        - build : O(hw)
-        - set,get : O(1)
-        - update,query : O(logh * logw)
-    
-    [備考]
-        -
-    
-    [参照]
-        - https://nyaannyaan.github.io/library/data-structure-2d/2d-segment-tree.hpp.html
-        - ChatGPT(atcoder library と同様の使い方ができるように修正)
+    [計算量・制約]
+      初期化・構築と空間は O(HW)．set, get は O(1)，update, query は O(log(H+1) log(W+1))．
+      内部の H, W はそれぞれ 2 冪に切り上げられる．領域 4*H*W が int とメモリに収まること．
 
-    [verified at]
-        - 
-        
+    [参照] https://nyaannyaan.github.io/library/data-structure-2d/2d-segment-tree.hpp.html
+    [変更] ChatGPT による ACL 風のインターフェースへの調整．
 */
-
 
 template <typename T>
 struct SegmentTree2D {

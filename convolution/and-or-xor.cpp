@@ -1,37 +1,27 @@
 /*
-  <and,or,xorの畳み込み>
-    - 数列 a, b に対して，数列 c であって
-        c_k = \sum_{i (and,or,xor) j = k} a_i * b_j 
-    (*は普通の積)
-    を満たすものを求める
-    - 高速アダマール変換(FWT)とも呼んだりする
+  <ビット演算の畳み込み | AND・OR・XOR>
+    長さ N の 2 列から，添字のビット演算結果が k となる全ての組 (i,j) について
+    a[i]*b[j] を足した値を c[k] とする．ビットごとの変換後に各成分を掛け，逆変換する．
 
-    [実装/関数]
-        - class Bitwise_convolution<配列の元の型>
-        (メンバ関数)
-            - and_convolution(const Vec&a, const Vec&b)
-            - or_convolution(const Vec&a, const Vec&b)
-            - xor_convolution(const Vec&a, const Vec&b)
-        は，vector<T>の配列を返す
-        
-        (入力)
-            - 長さ2冪の配列 a, b
-        (出力)
-            - 畳み込み結果の配列 c
-    
-    [計算時間]
-        - O(NlogN)
-    
-    [参照]
-        - https://sapphire15.hatenablog.com/entry/2021/09/13/114900
+    [使い方]
+      using Conv = Bitwise_convolution<T>;  入力は同じ長さ N の vector<T> を 2 本．
+      Conv::and_convolution(a,b)，Conv::or_convolution(a,b)，Conv::xor_convolution(a,b)
+        は順に i&j，i|j，i^j を添字とする長さ N の vector<T> を返す．入力は変更しない．
 
-    [verified at]
-        - 
-        
     [使用例]
-        vector<int> a, b; //長さは2冪の必要がある
-        auto && c = Bitwise_convolution::xor_convolution<int>(a,b); (結果の配列cが得られる)
+      using Conv = Bitwise_convolution<int>;
+      vector<int> a{1, 2}, b{3, 4};
+      auto x = Conv::xor_convolution(a, b);  // {11, 10}
+      auto y = Conv::and_convolution(a, b);  // {13, 8}
+      auto z = Conv::or_convolution(a, b);   // {3, 18}
 
+    [計算量・制約]
+      N は正の 2 冪．不足分は両配列の末尾に 0 を補う．時間 O(N log N)，追加空間 O(N)．
+      T は 0, 1, -1 を構成でき，加減乗算が可能な型．中間値の桁あふれにも注意．
+      XOR には高速 Walsh–Hadamard 変換を使い，逆変換では size_t の N で割る．剰余体なら N が可逆であること．
+      負の結果を含む符号付き整数では除算の際の符号なし変換に注意する．
+
+    [参照] https://sapphire15.hatenablog.com/entry/2021/09/13/114900
 */
 
 template<class T>

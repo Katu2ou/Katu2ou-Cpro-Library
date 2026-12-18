@@ -1,52 +1,35 @@
 /*
-  <倍数変換 / 約数変換>
-    - (約数/倍数)(ゼータ/メビウス)変換をO(NloglogN)で行う
+  <約数・倍数のゼータ変換とメビウス変換 | GCD 畳み込み>
+    各整数について約数の総和または倍数の総和を求め，逆変換で元の値に戻す．
+    例えば「両方が k の倍数」という条件で積の和を求めてから逆変換すると，GCD ごとの積の和になる．
 
-    - 約数変換 : g(n)は，nの全ての約数dに対するf(d)の値の総和
-    - 倍数変換 : g(n)は，nの全ての倍数mに対するf(m)の値の総和
+    [使い方]
+      vector<T> a(N+1); の a[1],...,a[N] に値を入れる．以下の 4 変換は引数を直接更新し，返り値は void．
+      divisor_transform::zeta_transform(a) は a[i] を i の正の約数 d に対する元の a[d] の和にする．
+      multiple_transform::zeta_transform(a) は a[i] を i の倍数 j <= N に対する元の a[j] の和にする．
+      それぞれの mobius_transform(a) が対応する逆変換．4 変換とも a[0] は変更しない．
+      map<I,T> 版は登録済みの正の整数キーだけを対象にする．例えば特定の数の約数だけを登録できる．
+      gcd_convolution(a,b) は同じ長さの 2 列から，gcd(i,j)=k となる正の i,j に対する a[i]*b[j] の和を
+        k 番目に持つ vector<T> を返す．元の 2 列は変化しない．結果の 0 番目は a[0]*b[0]．
+      prime_enumerate(N) は N 以下の素数を昇順の vector<int> で返す．
 
-    [実装/関数]
-        - void divisor_transform::zeta_transform(vector<T> f) : fを約数ゼータ変換する(fをgに)
-            - void divisor_transform::zeta_transform(map<ll, T> f) : i|nに対してf(i)が与えられた時にg(j)を求める
-                (mapには，(i,f(i))が入っている)
-        - void divisor_transform::mobius_transform(vector<T> g) : gを約数メビウス変換する(gをfに)
-        - void multiple_transform::zeta_transform(vector<T> f) : fを倍数ゼータ変換する(fをgに)
-        - void multiple_transform::mobius_transform(vector<T> g) : gを倍数メビウス変換する(gをfに)
-        
-        - 添字は0-indexedとして扱う
+    [使用例]
+      vector<long long> a{0, 1, 2, 3};
+      auto c = gcd_convolution(a, a);        // {0, 23, 4, 9}
+      multiple_transform::zeta_transform(a);  // {0, 6, 2, 3}
+      multiple_transform::mobius_transform(a);  // {0, 1, 2, 3} に戻る
 
-    [計算時間]
-        - vector<T> に対して O(NloglogN)
-        - map<ll, T> に対して O(\sigma(N)^2)
-    
-    [備考]
-        - Burnsideの補題 (集合Xに群Gが作用している時，(軌道の個数) = \sum(gが固定するXの元の個数)/|G|)
-    
-    [参照]
-        - https://nyaannyaan.github.io/library/multiplicative-function/divisor-multiple-transform.hpp.html
-
-    [verified at]
-        - https://atcoder.jp/contests/abc162/tasks/abc162_e
-        - https://yukicoder.me/submissions/1045682 (Burnsideの補題の使用例)
-        
-    
-  <gcd畳み込み>
-    - 1以上N以下の整数に対し値を持つ配列f,gに対して
-        h(n) = \sum_{gcd(i,j)=n} f(i)g(j)
-    により配列hを計算するのがgcd畳み込み 
-
-    [実装/関数]
-        - vector<T> gcd_convolution(const vector<T>& a, const vector<T>& b) : 
-            a,bのgcd畳み込みを求める
-        
-        - 添字は0-indexedで扱う
-    
-    [計算時間]
+    [計算量・制約]
+      vector 版と GCD 畳み込みは O(N log log N) 時間・O(N) 追加空間．map 版はキー数 D に対し O(D²) 時間．
+      T は加減算，畳み込みでは乗算も必要．同名の定義を含む gcd-lcm.cpp と重ねて読み込まない．
+      LCM 畳み込みの定義はこのファイルではコメント内にある．
 
     [参照]
-
-    [verified at]
-
+      https://nyaannyaan.github.io/library/multiplicative-function/divisor-multiple-transform.hpp.html
+    [関連問題・提出例]
+      https://atcoder.jp/contests/abc162/tasks/abc162_e
+      https://yukicoder.me/submissions/1045682 （Burnside の補題を使う例）
+      有限群 G の作用での軌道数は，各群要素が固定する点の個数の平均に等しい．
 */
 
 vector<int> prime_enumerate(int N) {

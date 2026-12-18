@@ -1,28 +1,25 @@
-//標準ライブラリのrandom
-/*rand()で[0,32767]の整数乱数を生成するが、
-    生成の範囲が狭い
-    rand()%Nが一様でない
-    周期があまり長くない
-    乱数生成アルゴリズムが固定
-    正規分布など、一様でない乱数生成が面倒
-といった問題がある。
-(rand()は線形合同法によって乱数を生成している)
+/*
+  <乱数生成 | RNG と randInt>
+    閉区間から一様に整数を選ぶ RNG と，固定の初期状態から整数列を作る Xorshift を収録する．
 
-    <構造体での使い方>
-    RNG rng;
+    [使い方]
+      RNG rng; で mt19937_64 を random_device の値で初期化する．同じインスタンスを繰り返し使う．
+      rng.uniform(n) は 0 以上 n 以下の long long を返す（n >= 0）．添字を選ぶなら uniform(要素数-1)．
+      実験を再現するには，同じ環境で初回の生成前に rng.eng.seed(seed) を呼ぶ．
+      他の分布も使える．例えば bernoulli_distribution(0.3)(rng.eng) は確率 0.3 で true を返す．
+      randInt() は unsigned int を返す．状態は関数内で共有され，rng.eng のシード設定には依存しない．
 
-    long long x = rng.random_uniform(1, 6); // 1以上6以下の乱数
-    cout << x << endl;
+    [使用例]
+      RNG rng;
+      rng.eng.seed(123);
+      long long x = 1 + rng.uniform(5);  // 1 以上 6 以下
+      double y = uniform_real_distribution<double>(0, 1)(rng.eng);  // [0,1)
 
-    <他>
-    uniform_real_distribution<double>(0.0, 1.0); 
-    bernoulli_distribution dist(0.3); p=0.3で1，他0
-    normal_distribution<double> dist(0.0, 1.0); 平均0，分散1
-
-
+    [計算量・制約]
+      <random> を使用．uniform は期待 O(1)，randInt は O(1)．
+      randInt() % n には偏りが生じ得る．一様性が必要なら uniform を使う．
 */
 
-//高速で簡易的なrand
 unsigned int randInt() {
         static unsigned int tx = 123456789, ty = 362436069, tz = 521288629, tw = 88675123;
         unsigned int tt = (tx ^ (tx << 11));

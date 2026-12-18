@@ -2,6 +2,32 @@
 // https://github.com/Katu2ou/Katu2ou-Cpro-Library
 // https://github.com/Katu2ou/katu2ou-icpc-regional
 
+/*
+  <競技プログラミング用テンプレート | 形式的べき級数付き>
+    template.cpp の基本操作に，剰余演算と多項式の積・形式的べき級数の演算を加えた提出用テンプレート．
+    main は SOLVEFIN が 0 の間 solve() を呼び続ける．1 ケースだけなら solve() 内で SOLVEFIN = 1 とする．
+
+    [使い方]
+      mint は法 998244353 の LazyMontgomeryModInt．a.get() は剰余の整数値，a.inverse() は非零元の逆元．
+      fps f{a0,a1,...}; は a0 + a1 x + ... を表す．f[i] は x^i の係数で，型は mint．
+      f + g，f - g，f * g は多項式の和・差・積，f / g と f % g は非零多項式 g で割った商と余り．
+      f.pre(d) は先頭 d 項を返し，不足分を 0 で埋める．f.eval(t) は t での値，f.diff() は微分，
+      f.integral() は定数項を 0 とした積分．以下の d は必要な項数で，省略時は f.size()．
+        f.inv(d) は 1/f（f[0] != 0），f.log(d) は log f（f[0] == 1），f.exp(d) は exp f（f[0] == 0）．
+        f.pow(k,d) は非負整数 k に対する f^k の先頭 d 項．級数の割り算には (f * g.inv(d)).pre(d) を使う．
+
+    [使用例]
+      // solve() 内に記述
+      fps f{1, -1};
+      auto g = f.inv(4);  // 1/(1-x) の先頭 4 項は {1,1,1,1}
+      SOLVEFIN = 1;
+
+    [計算量・制約]
+      最大項数 n に対し，積・商・余り・inv・log・exp は O(n log(n+1))，pow はさらに O(log(k+1))．
+      d >= 1．積は小さい場合を除いて 3 種類の法で NTT を行う．各変換長を 2^24 以下に収める．
+      この版の fps の ntt()，intt()，ntt_doubling()，ntt_pr() は exit(1) を呼ぶため，積には * を使う．
+*/
+
 #include <bits/stdc++.h>
 using namespace std;
 

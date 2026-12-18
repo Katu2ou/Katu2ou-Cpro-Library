@@ -1,7 +1,29 @@
 /*
-https://tjkendev.github.io/procon-library/cpp/range_query/segment_tree_beats_2.html
-を調整したもの
+  <Segment Tree Beats | 区間 chmin・chmax・加算・代入>
+    整数列に対する 4 種類の区間更新と，区間の最大値・最小値・総和を扱う．
+    最大値と第 2 最大値の間に上限がある場合は，最大値の個数を使って総和を直接補正する．
 
+    [使い方]
+      SegmentTree st(n, a);  a は長さ n の ll 配列へのポインタ．全て 0 なら nullptr を渡す．
+      区間は全て 0 始まりの [l,r)．以下の更新は void，取得は ll を返す．
+      st.update_min(l,r,x) で各値を min(現在値,x) に，st.update_max(l,r,x) で max(現在値,x) にする．
+      st.add_val(l,r,x) は x を加算，st.update_val(l,r,x) は x を代入する．
+      st.query_min(l,r)，st.query_max(l,r)，st.query_sum(l,r) は順に最小値・最大値・総和を返す．
+
+    [使用例]
+      ll a[] = {7, 1, 3, 8};
+      static SegmentTree st(4, a);
+      st.update_min(0, 4, 5);      // {5, 1, 3, 5}
+      st.update_max(1, 3, 2);      // {5, 2, 3, 5}
+      ll total = st.query_sum(0, 4);  // 15
+
+    [計算量・制約]
+      構築 O(n)，取得 O(log n)，混在する更新を含む処理は償却 O(log² n)．固定領域 O(N)．
+      ll は long long．1 <= n <= マクロ N とし，値は ±10^18 の内側，途中の積・総和も ll に収める．
+      同名の inf マクロがあれば外す．1 引数版は一時オブジェクトを作るため，必ず 2 引数版で構築する．
+      余分な葉の sum に代入がないため，n が 2 冪でない場合は静的記憶域に置いてゼロ初期化する．
+
+    [参照] https://tjkendev.github.io/procon-library/cpp/range_query/segment_tree_beats_2.html を調整．
 */
 
 #define N 10003 //必要な大きさに調整

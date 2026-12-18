@@ -1,30 +1,26 @@
 /*
-  <重み付きUnion-Find>
-    - 
+  <重み付き Union-Find | ポテンシャル差の管理>
+    各頂点の未知の値を P[v] とし，等式 P[b]-P[a]=w を追加しながら 2 頂点の差を求める．
 
-    [実装/関数]
-        - WeightedUnionFind<T> uf(n) : Tはポテンシャルの値の型
-        - int merge(int a, int b T c) : aとbを連結にして，bの重みはaの重みよりcだけ大きくなるようにする
-        - int find(int a) : aの属する連結成分のrootのindexを返す
-        - T diff(int a, int b) : aとbが同じ連結成分に属する場合に，(bの重み) - (aの重み) を返す
-        - int size(int a) : aの属する連結成分のサイズを返す
-        - bool connected(int a, int b) : aとbが同じ連結成分に属するか判定する
+    [使い方]
+      WeightedUnionFind<T> uf(n);  頂点番号は 0,...,n-1．T は 0，加減算，符号反転を扱える型．
+      uf.merge(a,b,w) は別の成分なら P[b]-P[a]=w となるように併合する．返り値は void．
+        既に同一成分なら矛盾する制約も無視する．追加前に connected と diff で検査する．
+      uf.connected(a,b) は連結かを bool で返す．連結のとき uf.diff(a,b) は P[b]-P[a] を T で返す．
+      uf.find(a) は代表元，uf.size(a) は成分の頂点数を int で返す．
 
-    [計算時間]
-        - 
-    
-    [備考]
-        - 指定した重みの差を満たしているかどうかは，mergeを全て終えた後に各(a,b)に対してdiff(a,b)の値が
-        適切であるかを確認すればよい．(操作によっては，指定した重みの差を満たすような割り当てが存在しないかもしれない)
-    
-    [参照]
-        - 
-
-    [verified at]
-        - https://atcoder.jp/contests/abc328/submissions/47613386
-    
     [使用例]
-        
+      WeightedUnionFind<long long> uf(3);
+      uf.merge(0, 1, 7);
+      uf.merge(1, 2, -2);
+      auto delta = uf.diff(0, 2);  // 5
+      bool ok = !uf.connected(0, 2) || uf.diff(0, 2) == 6;  // 差 6 は矛盾するので false
+
+    [計算量・制約]
+      初期化・空間は O(n)，T の演算が O(1) なら各操作は償却 O(α(n))．
+      異なる成分の基準値は独立なので，非連結な 2 点の diff に意味はない．途中の差も T に収める．
+
+    [提出例] https://atcoder.jp/contests/abc328/submissions/47613386
 */
 
 template <class Type>

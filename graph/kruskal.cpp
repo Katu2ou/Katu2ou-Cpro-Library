@@ -1,12 +1,27 @@
 /*
-クラスカル法  𝑂(|𝐸|log|𝑉|) (辺を加える)
-    1 辺集合Eをコストの小さい順にソートする
-    2 以下を 𝑉−1 個の辺を選ぶまで（最小全域木 𝑇 ができるまで）繰り返す
-        残っている辺の中からコストが最小の辺 e を取り出す。現在構成中の 𝑇 に e を加えても閉路ができないなら 𝑇 に加える。
-        (閉路ができないことは、unionfindでeの端点が同じ集合に属していない(=2点間で連結ではない)ことで判定できる)
-    
-    - vector<Edge> Krustal(int n, int vector<Edge> e)
-        : eを辺集合として持つN頂点のグラフに対して最小全域木を構築し，使った辺のindexを返す
+  <Kruskal 法 | 無向グラフの最小全域木>
+    辺を重みの昇順に調べ，異なる連結成分を結ぶ辺だけを採用する．負辺・多重辺も扱える．
+
+    [使い方]
+      vector<Edge> tree = Kruskal(n, edges);  頂点番号は 0,...,n-1．無向辺は 1 本につき 1 要素でよい．
+      edges は値渡し．Edge は呼び出し側でこのファイルより前に定義する具体的な型で，
+        int の from, to と，辺の費用の昇順で比較する operator< が必要．
+      返り値は採用順の辺オブジェクト列．辺番号が必要なら Edge に番号も保存しておく．
+      非連結なら空配列．n=1 でも空なので，成功判定には tree.size()==n-1 を使う．
+      内部の UnionFind は find で代表元，connected で連結判定，size で成分サイズを返し，merge で併合する．
+
+    [使用例]
+      // この定義を Kruskal より前に置く
+      struct Edge {
+          int from, to, cost;
+          bool operator<(const Edge& e) const { return cost < e.cost; }
+      };
+      // 呼び出し例
+      auto tree = Kruskal(3, {{0,1,4}, {1,2,1}, {0,2,2}});  // 重み 1 と 2 の 2 辺
+
+    [計算量・制約]
+      n >= 1，辺数 m として時間 O(n+m log(m+1))，空間 O(n+m)．
+      UnionFind を同梱する．同名のクラスやテンプレート版 Edge との二重定義に注意する．
 */
 
 class UnionFind

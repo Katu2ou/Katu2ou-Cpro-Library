@@ -1,14 +1,27 @@
 /*
- 素集合の要素の列挙と併合 (https://noshi91.hatenablog.com/entry/2019/07/19/180606 を参照)
-    - get(x) : xと同じ集合の要素を全て列挙
-    - unite(x,y) : x,yがそれぞれ含まれる集合同士を併合する (x,yが同じ集合に含まれているとバグる)
+  <Enumerable DSU | 集合の併合と要素の列挙>
+    Union-Find の各成分を巡回リストでも管理する．併合の際に 2 頂点の後続を交換し，
+    全頂点を走査せずに指定した成分だけを列挙できる．
 
-    - 集合に加わる各要素xに対して，next[x] (xの次の要素)を持っておく(1要素しかない時は，自分自身をnextとする)
-        uniteのときは，next[x]とnext[y]をスワップするだけで良い
+    [使い方]
+      EnumerableDSU uf(n);  0,...,n-1 を 1 要素ずつの集合に分けて初期化する．
+      uf.unite(x,y) は異なる集合を併合して true を返す．同じ集合なら変更せず false．
+      uf.leader(x) は代表元，uf.size(x) は集合の大きさ，uf.same(x,y) は同じ集合かを返す．
+      uf.get(x) は x から巡回順に各要素を一度ずつ含む vector<int> を返す．昇順の保証はない．
 
-    - ChatGpt 5.5 plus が作成
+    [使用例]
+      EnumerableDSU uf(4);
+      uf.unite(1, 3);
+      auto members = uf.get(3);     // {3, 1}
+      bool changed = uf.unite(3, 1);  // false
+
+    [計算量・制約]
+      初期化・空間は O(n)．get は返す要素数 k に対して O(k) 時間・出力領域．
+      それ以外の操作はサイズ併合と経路圧縮により償却 O(α(n))．
+
+    [参照] https://noshi91.hatenablog.com/entry/2019/07/19/180606
+    [作成] ChatGPT 5.5 Plus
 */
-
 
 struct EnumerableDSU {
     int n;

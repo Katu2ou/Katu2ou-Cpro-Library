@@ -1,38 +1,35 @@
 /*
-  <DM分解>
-    - 頂点を，最大マッチングをなす辺に含まれるかどうかに関するグループ分けをしたような感じ?
+  <Dulmage–Mendelsohn 分解 | 二部グラフの最大マッチングとブロック分解>
+    最大マッチングと交互路に基づき，左右の頂点を対応するグループに分ける．
+    辺を左から右へ，マッチング辺だけ逆向きにも張り，強連結成分と未対応頂点からの到達性を使う．
 
-    - 最大マッチングから，どの頂点が十分にカバーされているか，
+    [使い方]
+      auto groups = dulmage_mendelsohn(L,R,edges);  左右の頂点数 L,R と vector<pair<int,int>> を渡す．
+      各辺 (u,v) は 0 <= u < L，0 <= v < R．左右をそれぞれ 0 から数え，右に L を加えない．
+      返り値は vector<pair<vector<int>,vector<int>>>．各組 (A,B) は左頂点列と右頂点列．
+        先頭は右に未対応頂点が残る部分，末尾は左に残る部分．該当なしでも空の組が残り，組数は 2 以上．
+        中間の各組では左右の頂点数が等しい．全ての組で i < min(A.size(), B.size()) の
+        (A[i],B[i]) を集めると最大マッチングが 1 つ得られる．余った頂点は各列の末尾に並ぶ．
+        先頭の右頂点，末尾の左頂点はそれぞれ，その頂点を使わない最大マッチングが存在する．
+      同梱の BipartiteMatching bm(V) は両側を通し番号で扱う．add_edge(u,v) 後，初回の solve() は
+        最大本数（二部でなければ -1）を返す．match[v] は相手または -1．
+      DirectedGraphSCC g(V) は add_edge(u,v) 後に FindStronglyConnectedComponents() で成分数を返す．
+        cmp[v] が成分番号，GenerateTopologicalGraph() は縮約後のグラフを返す．
+      SATSolver sat(n) は add_x_or_y_constraint(s,x,t,y) で (x==s) または (y==t) を追加する．
+        run() が true なら solution に充足する割当が入る．末尾の shortest_path は shortest-path.cpp と重複する．
 
-    - 
+    [使用例]
+      auto groups = dulmage_mendelsohn(2, 1, {{0,0}, {1,0}});
+      auto [left, right] = groups.back();  // 左 2 頂点，右 1 頂点
+      int u = left[0], v = right[0];       // この最大マッチングの辺．left[1] は未対応
 
-    [実装/関数]
-       - vector<pair<vector<int>,vector<int>>> dulmage_mendelsohn(int L, int R, vector<pair<int,int>> edges) :
-        左側頂点集合サイズをL, 右側頂点集合サイズをRとして，edgesは辺 (u,v)　(0 <= u < L, 0 <= v < R)の集合
-        - first の第i要素が指す左側頂点とsecondの第i要素が指す右側頂点の間には必ず辺が存在する
-        - 返り値は必ず長さ2以上のvectorであり，最初と最後の要素のfirst,secondの各vectorは
-            空である可能性がある
-        - 左右辺のindexに注意(L,R未満)
-        - V_0^{-}, V_K^{+} の任意の点に対して，その点を含まない最大マッチングが存在する
-        - V_i に含まれる点は，任意の最大マッチングに対して，V_i に含まれる点と繋がっているかまたは
-        どの点とも繋がっていないかのいずれかである
-    
+    [計算量・制約]
+      V=L+R，辺数 E．最大マッチング後の分解は O(V+E) 時間・空間．
+      マッチングは BFS と DFS を 1 ラウンド O(V+E) で行う．増加したラウンド数は高々 min(L,R)．
+      同梱の型と同名の定義を重ねない．DFS の再帰が深くなる場合がある．
 
-    [計算時間]
-        - 
-        - 
-    
-    [備考]
-    
-    [depends on]
-        - bipartite matching, SCC (コードに記してある)
-
-    [参照]
-        - https://hitonanode.github.io/cplib-cpp/graph/dulmage_mendelsohn_decomposition.hpp.html
-
-    [verified at]
-        - https://atcoder.jp/contests/abc223/submissions/64979178
-        
+    [参照] https://hitonanode.github.io/cplib-cpp/graph/dulmage_mendelsohn_decomposition.hpp.html
+    [提出例] https://atcoder.jp/contests/abc223/submissions/64979178
 */
 
 struct BipartiteMatching {

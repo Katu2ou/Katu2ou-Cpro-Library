@@ -1,28 +1,22 @@
 /*
-  <UnionFind>
-    - 
+  <Union-Find | 連結成分の併合>
+    要素の属する集合を管理する．無向辺を順に追加するときの連結判定や閉路判定に使える．
 
-    [実装/関数]
-        - UnionFind uf(n) : 頂点数を指定
-        - void merge(int a, int b) : 結合
-        - int find(int i) : iが所属する木の親のindexを返す
-        - int size(int i) : iが所属する木のサイズを返す
-        - bool connected(int a, int b) : aとbが連結であるかを返す
-    [計算時間]
-        - 
-    
-    [備考]
-        - 
-    
-    [参照]
-        - 
+    [使い方]
+      UnionFind uf(n);  0,...,n-1 をそれぞれ大きさ 1 の集合にする．
+      uf.find(i) は要素 i の集合の代表元を int で返す．併合によって代表元は変わり得る．
+      uf.merge(a,b) は両集合を併合する．既に同じなら何もしない．返り値は void．
+      uf.connected(a,b) は同じ集合なら true，uf.size(i) は i を含む集合の要素数を返す．
 
-    [verified at]
-        - 
-    
     [使用例]
-        
-        
+      UnionFind uf(4);
+      uf.merge(0, 2);
+      bool same = uf.connected(0, 1);  // false
+      int count = uf.size(2);           // 2
+
+    [計算量・制約]
+      初期化・空間は O(n)．サイズ併合と経路圧縮により，各操作は償却 O(α(n))．
+      要素数は int の範囲内とする．集合の分割や辺の削除には対応しない．
 */
 
 class UnionFind

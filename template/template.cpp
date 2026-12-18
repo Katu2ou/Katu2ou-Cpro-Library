@@ -2,6 +2,32 @@
 // https://github.com/Katu2ou/Katu2ou-Cpro-Library
 // https://github.com/Katu2ou/katu2ou-icpc-regional
 
+/*
+  <競技プログラミング用テンプレート | 基本操作>
+    型の別名，ループ，整数演算，乱数生成をまとめた提出用テンプレート．
+    main は SOLVEFIN が 0 の間 solve() を呼び続ける．1 ケースだけなら solve() 内で SOLVEFIN = 1 とする．
+
+    [使い方]
+      ll は long long，LL は符号付き 128 bit 整数．vi，vl は int，ll の vector．pii，pll は同型のペア．
+      rep(i,n) は [0,n) を昇順，drep(i,n) は降順に走査する．rep2(i,l,r)，drep2(i,l,r) は [l,r) が対象．
+      chmin(a,b)，chmax(a,b) は b によって a を更新したときだけ true を返す．
+      gcd(a,b)，lcm(a,b) は最大公約数と最小公倍数．非負整数に使い，lcm(0,0) は避ける．
+      b > 0 のとき QUO(a,b) は床関数による商，REM(a,b) は [0,b) の余り．
+      POW(a,n) は非負整数乗，modpow(a,n,p) はその剰余，modinv(a,p) は p と互いに素な a の逆元．
+      RNG rng; の rng.random_uniform(l,r) は両端を含む [l,r] の一様整数を ll で返す．
+
+    [使用例]
+      // solve() 内に記述
+      vi a{5, 2, 7};
+      int ans = inf;
+      rep(i, a.size()) chmin(ans, a[i]);  // ans == 2
+      SOLVEFIN = 1;
+
+    [計算量・制約]
+      冪乗は O(log(n+2))，最大公約数・最小公倍数・逆元は入力の大きさに対して対数時間．
+      法は p >= 2，modpow の底は [0,p) とする．途中の積も型の範囲に収める．
+*/
+
 #include <bits/stdc++.h>
 using namespace std;
 

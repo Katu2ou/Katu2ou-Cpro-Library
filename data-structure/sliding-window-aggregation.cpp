@@ -1,26 +1,28 @@
 /*
-(https://motsu-xe.hatenablog.com/entry/2021/05/13/224016)
-(https://nyaannyaan.github.io/library/data-structure/slide-window-aggregation.hpp.html)
+  <Sliding Window Aggregation | キューの総積>
+    先頭から削除し末尾へ追加する列の積を，2 本のスタックで管理する．
+    結合則と両側単位元があればよく，逆元・可換性は不要．
 
-    - 半群Gに対して，
-        - new() : Gの元を要素とする空のqueueを生成
-        - push(x) : queueにxを追加
-        - pop() : queueの先頭の要素を削除する
-        - fold() : queueに入っている要素の総積を求める
-    を償却計算量O(1)で処理するデータ構造(SWAG)
+    [使い方]
+      SlideWindowAggregation<T,decltype(f)> q(f,I);  f(a,b) は順に a,b を結合し，I は単位元．
+      q.push(x) は末尾に x を追加し，q.pop() は先頭を取り除く．ともに返り値は void．
+      q.query() は先頭から末尾へ f で畳み込んだ値を T で返す．空なら I．
 
-    - 半群なので，逆元がとれなくてもよい・単位元がなくてもよい
+    [使用例]
+      auto f = [](int x, int y) { return min(x, y); };
+      SlideWindowAggregation<int, decltype(f)> q(f, INT_MAX);
+      q.push(2); q.push(5);
+      int a = q.query();  // 2
+      q.pop();
+      int b = q.query();  // 5
 
-    - SWAGのstack版は累積積を持っておけば良いので簡単
-    - queueはstack2本で再現できる
-        -> stack2本と元の値を持つstackでSWAGを作る
+    [計算量・制約]
+      f と T のコピーが定数時間なら push, pop は償却 O(1)，query は O(1)．
+      最大要素数 n に対し空間 O(n)．空の状態で pop しない．
 
-    - 渡す関数fは次のように定義して，型はdecltype(f)とする．
-    auto f = [](const pair<int,int> &a, const pair<int,int> &b) {
-        return p{a.first * b.first, a.second * b.first + b.second};
-    };
-
-    - verified with https://atcoder.jp/contests/abc125/submissions/60011788
+    [参照] https://motsu-xe.hatenablog.com/entry/2021/05/13/224016
+           https://nyaannyaan.github.io/library/data-structure/slide-window-aggregation.hpp.html
+    [提出例] https://atcoder.jp/contests/abc125/submissions/60011788
 */
 
 template <typename T, typename F>

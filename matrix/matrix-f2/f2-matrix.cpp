@@ -1,23 +1,33 @@
-//https://nyaannyaan.github.io/library/matrix/f2-matrix.hpp
-
 /*
-  F2_Matrix<4,5> A;
-  A[0]=17;
-  A[1]=13;
-  A[2]=5;
-  A[3]=12;
+  <2 元体上の行列とブール行列積 | F2_Matrix>
+    各行を bitset で持ち，複数の列を一度に XOR して行列積や掃き出しを計算する．
+    経路の有無を調べるときは，加算に OR を使うブール行列積も選べる．
 
-  -> {A={1,0,0,0,1},{1,0,1,1,0},{1,0,1,0,0},{0,0,1,1,0}}
-  2進表記として逆向きに値が設定されるので注意！ <-嘘では
+    [使い方]
+      F2_Matrix<H_MAX,W_MAX> a(h,w); は h 行 w 列の零行列．省略時はそれぞれ上限の大きさ．
+      a[i][j] は i 行の下位から j 番目のビット（0-indexed）．a[i] = 5 で列 0 と 2 が立つ．
+      a * b は AND と XOR による積，and_or_product(a,b) は AND と OR による積を返す．
+        同じテンプレート引数とし，a.W == b.H が必要．* と *= は結果の W が元の a.W のままなので，
+        b.W == a.W の場合に使う．未使用のビットは 0 に保つ．
+      a.sweep(wr) は先頭 wr 列で掃き出しを行い，行全体を更新して先頭 wr 列の階数を返す．省略時は全列．
+      正方行列の a.determinant() は行列式 0 または 1 を返す．a.inverse() は逆行列を返す．
+        inverse() 内の assert では特異行列を検出できないため，先に行列式が 1 であることを確認する．
 
-  int u = A[2].to_ullong();
-  
-  -> u = 5 (また逆向きにして返ってくる)
+    [使用例]
+      using Mat = F2_Matrix<2, 2>;
+      Mat a;
+      a[0] = 3; a[1] = 2;   // 行は順に (1,1)，(0,1)
+      auto b = a * a;       // b == Mat::I(2)
+      int r = a.sweep();    // r == 2，a は単位行列になる
 
+    [計算量・制約]
+      1 行を B ワード（W_MAX ビット分）とする．初期化と記憶領域は O(H_MAX * B)．
+      h×w の行列を左辺とする積と掃き出しは O((H_MAX + hw) * B) 時間．
+      比較演算の定義に libstdc++ の bitset::_Find_first() を使う．
+
+    [参照]
+      https://nyaannyaan.github.io/library/matrix/f2-matrix.hpp
 */
-
-
-
 
 namespace std {
 template <size_t N>

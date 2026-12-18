@@ -1,31 +1,40 @@
 /*
-  <単一始点最短路>
-    - 単一始点最短路問題を解く
+  <単一始点最短路 | 重みと辺数による手法の自動選択>
+    有向・無向の整数重み付きグラフで始点からの距離と経路を求める．
+    始点から到達可能な負閉路がないことを仮定する．
 
-    [実装/関数]
-        - shortest_path<ll , INF> graph(N) : 辺重みの型とinfの値を指定して作る
-        - void graph.add_edge(int a, int b, ll c) : 頂点aからbへの重みcの辺を追加
-        - void graph.solve(int s,int t) : sからの単一始点最短路問題を解く
-            - 負の重みの辺が存在するならBellman-Ford法
-            - 全ての辺重みが非負で，非零の辺重みの値が高々1通りなら，0-1BFSで解く
-            - 全ての辺重みが非負で，辺重みの最大値が十分小さければDial法で解く
-            - それ以外ならdijkstra法で解く
-        - vector<int> retrieve_path(int t) : tまでの最短路を返す(s,...,t)
+    [使い方]
+      shortest_path<T,INFV,INVALID> g(n);  T は距離型．未到達距離 INFV は既定で T の最大値の半分，
+        無効頂点 INVALID は既定で -1．頂点は 0,...,n-1．
+      g.add_edge(u,v,w) は有向辺，g.add_bi_edge(u,v,w) は両向きの辺を追加する．
+      g.solve(s) は全頂点への距離を計算．g.solve(s,t) は終点 t で打ち切ることがある．返り値は void．
+        g.dist[v] は最短距離または INFV，g.prev[v] は直前の頂点または INVALID．
+        g.retrieve_path(t) は両端を含む vector<int> を始点から順に返す．未到達なら空．
+      非負重みでは zero_one_bfs(s,t)，dial(s,t)，dijkstra_vquad(s,t)，dijkstra(s,t) を直接呼べる．
+        t は省略可．各手法の適用条件は下記を参照．
+      g.bellman_ford(s,k) は最大 k 周の緩和中に更新が止まれば true．負閉路の判定には k=n を使う．
+        solve はこの返り値を捨てる．未収束なら経路を復元しない．
+      g.dag_solver(s) は DAG 上でトポロジカル順に緩和し，終了時に全ての入次数が 0 なら true を返す．
+      g.spfa(s) は deque による緩和で，負閉路検出なし．
+        spfa はキュー内の頂点の再緩和で prev を更新しないため，経路が必要なら他の手法を使う．
+      g.floyd_warshall() は全点対の距離を vector<vector<T>> で返す．
+      to_dot は const 関数内で非 const の build_ を呼んでいるため，現状では呼び出すとコンパイルに失敗する．
 
-        - graph.dist[i] : solveの後に，頂点iまでの最短距離を持つ
-    
-    [計算時間]
-        - 
-    
-    [備考]
-        - 
-    
-    [参照]
-        - https://hitonanode.github.io/cplib-cpp/graph/shortest_path.hpp
+    [使用例]
+      shortest_path<long long> g(3);
+      g.add_edge(0, 1, 2);
+      g.add_bi_edge(1, 2, 3);
+      g.solve(0);
+      auto path = g.retrieve_path(2);  // {0, 1, 2}，g.dist[2] == 5
 
-    [verified at]
-        - 
-        
+    [計算量・制約]
+      n 頂点 m 有向辺，最大重み W．負辺があると solve は Bellman-Ford を使い O(n(n+m))．
+      非負で正の重みが高々 1 種類なら 0-1 BFS で O(n+m)，それ以外で W<=10 なら Dial 法で O(nW+m)．
+      残りは密なら O(n²+m)，疎なら O(n+m log(m+1)) の Dijkstra 法．solve の空間は O(n+m)．
+      DAG は O(n+m)．全点対版は辺の初期化も含め O(n³+nm) 時間・O(n²+m) 空間．
+      有限距離を INFV 未満，途中の和を T に収める．
+
+    [参照] https://hitonanode.github.io/cplib-cpp/graph/shortest_path.hpp
 */
 
 template <typename T, T INFV = std::numeric_limits<T>::max() / 2, int INVALID = -1>

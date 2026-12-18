@@ -1,22 +1,31 @@
 /*
-<fpsライブラリ double>
-  - double型でのfpsライブラリ
+  <実数係数の形式的べき級数 | DoubleFPS>
+    double の係数列を次数の小さい順に格納し，複素 FFT を使って多項式の積や級数の逆数を求める．
+    計算には丸め誤差が入る．係数の大きさや次数によっては誤差が増幅される．
 
-  [実装/関数]
+    [使い方]
+      fps f{a0, a1, a2}; は a0 + a1 x + a2 x²．fps は vector<double> を継承した DoubleFPS の別名．
+      f.pre(d) は先頭 d 項を返す（不足分は 0）．f.rev() は係数を逆順にして返す．
+      f.shrink() は末尾から絶対値が 1e-12 以下の項を取り除き，f 自身を変更する．
+      f << k は x^k 倍，f >> k は低次の k 項を捨てて次数を k だけ下げる（k >= 0）．
+      f + g，f - g，f * g は多項式の和・差・積．f.dot(g) は短い方の長さまでの係数ごとの積．
+      f / g，f % g は非零多項式 g で割った商と余り．級数として割るには (f * g.inv(d)).pre(d) を使う．
+      f.diff() は微分，f.integral() は定数項を 0 とした積分，f.eval(t) は実数 t での値を返す．
+      以下は x^d 未満の項を返す．d >= 1 とし，省略時は f.size()．
+        f.inv(d) は 1/f（|f[0]| > 1e-12），f.log(d) は log f（f[0] = 1）．
+        f.exp(d) は exp f（f[0] = 0），f.pow(k,d) は f^k（k は非負整数）．
 
-  [計算時間]
+    [使用例]
+      fps f{1.0, -1.0};
+      auto g = f.inv(4);        // 1/(1-x) の先頭 4 項は {1, 1, 1, 1}
+      auto h = f.pow(2, 3);     // {1, -2, 1}
+      double v = h.eval(2.0);   // 1
 
-  [備考]
-     
-
-  [参照]
-      -
-
-  [verified at]
-      -
-
+    [計算量・制約]
+      入力と出力の最大項数を n とする．加減算・微積分・評価は O(n)，積・商・余りと
+      inv，log，exp は O(n log(n+1))，pow はさらに O(log(k+1))．作業領域は O(n)．
+      積は片方が 60 項以下なら二重ループ，それ以外では FFT を使う．
 */
-
 
 struct DoubleFPS : vector<double> {
     using vector<double>::vector;

@@ -1,51 +1,35 @@
 /*
-  <エラトステネスの篩>
-    - 整数nに対し，2以上n以下の整数に対するエラトステネスの篩を実行する
-    - 篩を実行した際に，各整数が素数であるかのbool表/整数を割り切る最小の素数/n以下の値に対するメビウス関数値/
-    
-    - F(n) = \sum_{n|i} f(i) による f->Fへの変換は(約数系の)ゼータ変換
-    -> f(n) = \sum_{n|i} \mobius(i/n) F(i) (これはメビウスの反転公式)
+  <エラトステネスの篩 | 素因数分解・約数列挙・倍数変換>
+    上限 N までの最小素因数を前計算し，複数の整数の素因数分解や約数列挙に使う．
+    素数の表を使って，倍数全体の和とその逆変換も計算できる．
 
-    ex) f(i) : 値がiである場合のスコア  <->  F(i) : 値がiの倍数である場合のスコアの総和
-    である．Fの値が求めやすい場合に，Fからfを復元することができる．全てのFの値はO(nlogn)で
-    計算できる(もっと早くできる?)
-        特に，f(1) = \sum_{i=1}^n \mobius(i) F(i)
-        (約数系包除原理: ARC185E など)
+    [使い方]
+      Eratosthenes er(N);  N >= 1．1 <= x <= N の範囲で er.isprime[x] は x が素数なら true．0 番目は使わない．
+      er.minfactor[x] は x の最小素因数．素数 p なら p，x=1 のときは 1．
+      er.factorize(x) は (素数,指数) の組を素数の昇順に並べた vector<pair<int,int>>．1 なら空．
+      er.divisors(x) は正の約数を列挙した vector<int>．昇順が必要なら自分でソートする．
+      fast_zeta(f,er.isprime) は長さ N+1 の vector<T> を直接更新する．f[0] は使わない．
+        更新後の F[i] は i の倍数 j に対する f[j] の総和．fast_mobius(F,er.isprime) が逆変換．
+        特に f[1] = Σ μ(i) F[i] となる（メビウスの反転公式，ARC185 E などの約数系包除原理）．
+      M の約数に限定する場合は fact = er.factorize(M)，ds = er.divisors(M) を変数に保存する．
+        fast_zeta_M(f,M,fact,ds)，fast_mobius_M(f,M,fact,ds) は ds を昇順にし，約数に対応する項だけを変換する．
+        添字には約数そのものを使うため f.size() >= M+1 が必要．4 つの変換はいずれも void．
 
-        - 特に，整数mに対してmの約数kに対してのみF(k)が非零の場合は，各約数kに対する
-        f(k)の値をO((logk)^2)で計算できる(実装)
+    [使用例]
+      Eratosthenes er(12);
+      auto fact = er.factorize(12);  // {{2,2}, {3,1}}
+      auto ds = er.divisors(12);     // 6 個
+      vector<int> f(13, 1);
+      fast_zeta_M(f, 12, fact, ds);    // f[2] == 4（2,4,6,12 の分）
+      fast_mobius_M(f, 12, fact, ds);  // f[2] == 1
 
-    [実装/関数]
-        - Eratosthenes er(int n) : 1以上n以下の整数に対して篩を適用する．
-            er.isprime : 素数ならtrueを，そうでないならfalseを持つ配列
-            er.minfactor : 素数なら-1を(?)，そうでないならその値を割り切る2以上の最小の整数を持つ配列
-        - vector<pair<int,int>> er.factorize(int n) : nの素因数分解を{素数,指数}の配列で返す
-        - vector<int> er.divisor(int n) : nの約数を配列で返す
-        - void fast_zeta(vector<T> f, vector<bool> isprime)
-            : 配列fを(0-indexedとして)倍数ゼータ変換する．ここでisprimeはfの配列長のものを渡す．
-        - void fast_mobius(vector<T> F, vector<bool> isprime)
-            : 配列Fを(0-indexedとして)倍数メビウス変換する．
-        - void fast_zeta_M(vector<T> f, int m, vector<pair<int,int>> fact, vector<int> divisor)
-            : 配列fを(0-indexedとして)mの約数の範囲で倍数ゼータ変換する．ここでfact,divisorはmに対応するもの．
-        - void fast_mobius_M(vector<T> F, int m, vector<pair<int,int>> fact, vector<int> divisor)
-            : 配列Fを(0-indexedとして)mの約数の範囲で倍数ゼータ変換する．ここでfact,divisorはmに対応するもの．
-                
-    [計算時間]
-        - isprime : O(nloglogn)
-        - factorize, divisor : O(log n)
-        - 
-    
-    [備考]
-        - //https://qiita.com/drken/items/3beb679e54266f20ab63#7-%E6%B4%BB%E7%94%A8%E4%BE%8B-4-%E9%AB%98%E9%80%9F%E3%83%A1%E3%83%93%E3%82%A6%E3%82%B9%E5%A4%89%E6%8F%9B%E3%81%A8%E7%B4%84%E6%95%B0%E7%B3%BB%E5%8C%85%E9%99%A4%E5%8E%9F%E7%90%86
-    
+    [計算量・制約]
+      構築は O(N log log N) 時間・O(N) 空間．素数判定 O(1)，分解 O(log x)，約数列挙 O(log x + 約数の個数)．
+      全体の変換は O(N log log N)．M の約数が D 個，異なる素因数が K 個なら限定版は O(D log D + KD)．
+      篩や変換のループ内の積，特に限定版の「約数 × 素因数」を int の範囲に収める．
+
     [参照]
-        - 
-
-    [verified at]
-        - 
-    
-    [使用例] 
-        
+      https://qiita.com/drken/items/3beb679e54266f20ab63#7-%E6%B4%BB%E7%94%A8%E4%BE%8B-4-%E9%AB%98%E9%80%9F%E3%83%A1%E3%83%93%E3%82%A6%E3%82%B9%E5%A4%89%E6%8F%9B%E3%81%A8%E7%B4%84%E6%95%B0%E7%B3%BB%E5%8C%85%E9%99%A4%E5%8E%9F%E7%90%86
 */
 
 struct Eratosthenes {

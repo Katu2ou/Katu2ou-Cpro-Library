@@ -1,11 +1,23 @@
 /*
-- 木の直径とそれを構成するパスをO(N)で求める
-	- 各辺の長さが1のとき 
-	- 各辺に正の整数の重みが定まっている時
-	// Gにはvviやvector<vector<Edge<T>>>が入る
+  <木の直径 | 両端と経路の復元>
+    頂点 0 から最遠の頂点を探し，そこから再度最遠の頂点を探す．距離を逆にたどって直径を 1 本復元する．
 
-	-出力: 1要素目に直径の長さ，2要素目以降に直径を構成する点列
-- N=1のときは未対応
+    [使い方]
+      tree_diameter(g) は vector<vector<int>>& を受け取り vector<int> を返す．各辺の長さは 1．
+      weighted_tree_diameter(g) は vector<vector<Edge<T>>>& を受け取り vector<long long> を返す．
+        重み付き版の定義に必要な Edge<T> は graph/graph-template.cpp などで先に用意する．
+      どちらも結果の先頭が直径の長さ，残りが両端を含む経路上の頂点番号（0 始まり）．
+      1 頂点のときは {0,0}．重み付きでは返り値の要素数から距離を求めない．
+
+    [使用例]
+      vector<vector<int>> g{{1}, {0,2}, {1}};
+      auto result = tree_diameter(g);
+      int length = result[0];  // 2
+      vector<int> path(result.begin()+1, result.end());  // {0, 1, 2}
+
+    [計算量・制約]
+      時間・空間 O(n)．空でない連結な無向木を両向きの隣接リストで与える．
+      重みは正の整数とし，距離は long long に収める．重み 0 は復元時に距離が減らない原因になる．
 */
 
 vector<int> tree_diameter(vector<vector<int>> &g){

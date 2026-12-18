@@ -1,4 +1,34 @@
-// template型 matrix 構造体 (https://nyaannyaan.github.io/library/matrix/matrix.hpp)
+/*
+  <行列の演算・累乗・逆行列 | Matrix<T>>
+    要素型 T の行列を二次元配列で管理する．行列積の繰り返しによる線形漸化式の高速化や，
+    ガウスの消去法による行列式・逆行列の計算に使う．
+
+    [使い方]
+      Matrix<T> a(h,w); は h 行 w 列の零行列．a(n) は n 次正方行列．Matrix<T>::I(n) は単位行列．
+      a[i][j] は 0-indexed の (i,j) 成分．a.H() と a.size() は行数，a.W() は列数（行数が正のとき）．
+      a + b，a - b，a == b，a != b は同じ形の行列に使う．a * b では a.W() == b.H() が必要．
+      正方行列 a に対し a ^ k は非負整数 k 乗．k = 0 では単位行列を返す．
+      a.determinant() は行列式を T で返す．a.inverse() は逆行列を返し，存在しなければ行数が 0 になる．
+        inverse_matrix(a.A) でも同じ結果を vector<vector<T>> で取得できる．
+        a.inverse() から後方の関数定義を参照できない型では，Matrix の前に次の宣言を置く．
+        template<class T> vector<vector<T>> inverse_matrix(const vector<vector<T>>&);
+      GaussElimination(a.A, end, diag) は先頭 end 列を対象に行基本変形し，{階数, 行列式} を返す．
+        end の省略時は全列．行列式は対象が正方のときに使う．diag=true ならピボットの上側も消去する．
+
+    [使用例]
+      Matrix<long long> a(2);
+      a[0] = {1, 1};
+      a[1] = {1, 0};
+      auto b = a ^ 5;  // b[0][1] == 5（フィボナッチ数）
+
+    [計算量・制約]
+      h×p と p×w の積は O(hpw)．n 次正方行列の累乗は O(n³ log(k+2))，行列式と逆行列は O(n³)．
+      消去法には非零要素で正確に割れる型（素数 mod の modint など）が必要．
+      同名の GaussElimination を含む他のファイルと併用するときは定義を 1 つにする．
+
+    [参照]
+      https://nyaannyaan.github.io/library/matrix/matrix.hpp
+*/
 
 template <class T>
 struct Matrix {

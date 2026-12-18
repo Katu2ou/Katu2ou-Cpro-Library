@@ -1,3 +1,26 @@
+/*
+  <素因数分解 | 試し割り・Miller–Rabin・Pollard の ρ 法>
+    正整数の異なる素因数とその指数をまとめて返す．小さい素数を取り除き，残りを素数判定と乱択で分解する．
+
+    [使い方]
+      auto factors = Fast_Factrization(n);  関数名はコードの綴りの通り．n >= 1 の ll を渡す．
+      返り値は vector<pair<ll,ll>>．各組 (p,e) は p がちょうど e 回割り切れることを表す．
+      n=1 なら空．大きい素因数の順番は保証されない．昇順が必要なら結果をソートする．
+      Mirror_Rebin(n) は n >= 2 で素数なら true．このファイルの版に 1 を直接渡すと停止しない．
+      Modpow(a,k,m) は a^k，Multiple(a,b,m) は a*b の m による剰余を ll で返す．
+      random_uniform(n) と RNG の同名メソッドは [0,n] の一様整数を返す．
+
+    [使用例]
+      auto factors = Fast_Factrization(360);  // {{2,3}, {3,2}, {5,1}}
+      bool is_prime = Mirror_Rebin(101);     // true
+
+    [計算量・制約]
+      ll は long long．__int128_t と gcd を使用．冪乗は k >= 0，法は正とする．
+      固定した底での判定は O(log n) 回の剰余演算．ρ 法の反復数は最小素因数 p に対し
+      典型的に O(√p) が目安で，試行回数の最悪保証はない．剰余を取る直前の加算も ll に収める．
+      mirror_rebin.cpp と同名の関数があるので，重ねて貼らない．
+*/
+
 // 準備 /////////////////////////////////////////////////////////////////
 /*
 ll GCD(ll a, ll b){
