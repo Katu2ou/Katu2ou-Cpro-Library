@@ -7,6 +7,25 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  tree/euler-tour.cpp, aclibrary-algo/fenwicktree.cpp
     https://judge.yosupo.jp/problem/vertex_add_subtree_sum
+
+    [関数の引数と返り値]
+      main() → int  頂点加算を反映した指定部分木の和を出力する．正常終了時は 0．
+
+    EulerTour
+      EulerTour(const vector<vector<int>>& g, int root = 0)  木 g を root から巡回して各頂点の時刻と祖先を前計算する．
+      is_ancestor(int a, int b) → bool  a が b の祖先か．a=b も真．
+      lca(int u, int v) → int  2 頂点の最近共通祖先．
+      dist(int u, int v) → int  u,v 間の木上の距離．
+      subtree_size(int v) → int  v を根とする部分木の頂点数．
+      preorder_idx(int v) → int  v の行きがけ順の番号．
+      postorder_idx(int v) → int  v の帰りがけ順の番号．
+
+    acl::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
 */
 
 #include <bits/stdc++.h>

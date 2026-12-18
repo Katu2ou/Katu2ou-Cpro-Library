@@ -7,6 +7,32 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/graph-template.cpp, graph/lowlink.cpp, data-structure/unionfind.cpp
     https://judge.yosupo.jp/problem/two_edge_connected_components
+
+    [関数の引数と返り値]
+      main() → int  二辺連結成分ごとの頂点列を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    Edge
+      Edge()  既定の初期状態を作る．
+      Edge(int _to)  端点と指定された重み・辺番号を保持する．
+      Edge(int _to, T _cost)  端点と指定された重み・辺番号を保持する．
+      Edge(int _from, int _to, int _index)  端点と指定された重み・辺番号を保持する．
+      Edge(int _from, int _to, int _index, T _cost)  端点と指定された重み・辺番号を保持する．
+      operator<(const Edge<T>& other) → bool  左右の値を比較した真偽値．
+      operator=(const int& x) → Edge&  左辺を更新してその参照を返す．
+      operator int() → int  辺の行き先となる頂点番号．
+
+    LowLink
+      LowLink(const WGraph<T>& G_)  グラフ G_ の訪問順・lowlink・橋・関節点の情報を構築する．
+      dfs(int id, int k, int par) → int  親 par から id に順番 k で入り，探索後の次の訪問番号を返す．
+
+    UnionFind
+      UnionFind()  既定の初期状態を作る．
+      UnionFind(size_t n)  指定した個数の要素をそれぞれ独立な集合にする．
+      find(int i) → int  指定要素が属する集合の代表．
+      merge(int a, int b) → void  2 要素の集合を併合する．
+      connected(int a, int b) → bool  2 要素が同じ集合か．
+      size(int i) → int  指定要素を含む集合の大きさ．
 */
 
 #include <bits/stdc++.h>

@@ -7,6 +7,14 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  tree/cartesian-tree.cpp
     https://judge.yosupo.jp/problem/cartesian_tree
+
+    [関数の引数と返り値]
+      main() → int  Cartesian 木の各頂点の親番号を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    CartesianTree
+      CartesianTree()  既定の初期状態を作る．
+      CartesianTree(const vector<T>& v)  列 v の順を保つ Cartesian 木の親と左右の子を求める．
 */
 
 #include <bits/stdc++.h>

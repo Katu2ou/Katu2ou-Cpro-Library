@@ -6,6 +6,123 @@
     係数は定数項から昇順に並べる．型や関数の詳細は各実装の先頭を参照．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp, fps-polynomial/multipoint-evaluation.cpp, fps-polynomial/polynomial-interpolation.cpp
     https://judge.yosupo.jp/problem/polynomial_interpolation
+
+    [関数の引数と返り値]
+      main() → int  指定点を通る補間多項式の係数列を出力する．正常終了時は 0．
+      InnerMultipointEvaluation(const FormalPowerSeries<mint>& f, const vector<mint>& xs, const ProductTree<mint>& tree) → vector<mint>
+        積の木 tree を使い各 xs[i] で評価した f の値の列．
+      MultipointEvaluation(const FormalPowerSeries<mint>& f, const vector<mint>& xs) → vector<mint>
+        各点 xs[i] に対応する f(xs[i]) の列．
+      multipoint_evaluation(const FormalPowerSeries<mint>& f, const vector<mint>& xs) → vector<mint>
+        各点 xs[i] に対応する f(xs[i]) の列．
+      polynomial_interpolation(const ProductTree<mint>& tree, const vector<mint>& ys) → FormalPowerSeries<mint>
+        指定した各点で値 ys をとる次数が点数未満の補間多項式．
+      polynomial_interpolation(const vector<mint>& xs, const vector<mint>& ys) → FormalPowerSeries<mint>
+        指定した各点で値 ys をとる次数が点数未満の補間多項式．
+      PolynomialInterpolation(const vector<mint>& xs, const vector<mint>& ys) → FormalPowerSeries<mint>
+        指定した各点で値 ys をとる次数が点数未満の補間多項式．
+      read_poly(int n) → fps  標準入力から n 個の係数を低次順に読む．
+      print(const V& v) → void  列の要素を空白区切りで出力する．
+
+    fps_detail
+      convolution(const vector<Mint>& a, const vector<Mint>& b) → vector<Mint>  係数列 a と b の畳み込み．
+      convolution(const vector<LazyMontgomeryModInt<Mod>>& a, const vector<LazyMontgomeryModInt<Mod>>& b) → vector<LazyMontgomeryModInt<Mod>>
+        係数列 a と b の畳み込み．
+
+    ProductTree
+      ProductTree(const vector<mint>& points)  評価点 points から (x−points[i]) の積を管理する木を作る．
+      build() → void  各区間の一次式の積を葉から構築する．
+      build_ntt() → void  各区間の一次式の積を葉から構築する．
+      evaluate(const fps& f) → vector<mint>  登録した各点での f の値の列．
+      visit(auto&& self, const fps& input, int node)（evaluate 内） → void
+        部分木 node で input の剰余を子へ渡し評価値を書き込む．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
+
+    NTT
+      get_pr() → uint32_t  原始根．
+      setwy(int k) → void  長さ 2^k 用の回転因子を準備する．
+      NTT()  既定の初期状態を作る．
+      fft4(vector<mint>& a, int k) → void  a に長さ 2^k の順変換の蝶演算を施す．
+      ifft4(vector<mint>& a, int k) → void  a に長さ 2^k の逆変換の蝶演算を施す．
+      ntt(vector<mint>& a) → void  配列 a をその場で数論変換する．
+      intt(vector<mint>& a) → void  a をその場で逆変換し正規化する．
+      multiply(const vector<mint>& a, const vector<mint>& b) → vector<mint>  a と b の畳み込み．
+      ntt_doubling(vector<mint>& a) → void  a を倍長の変換結果へ拡張する．
+
+    ArbitraryLazyMontgomeryModIntBase
+      get_r() → UInt  Montgomery 還元用の法の逆元．
+      set_mod(UInt m) → void  法を設定する．変更前の値は再利用しない．
+      ArbitraryLazyMontgomeryModIntBase()  既定の初期状態を作る．
+      ArbitraryLazyMontgomeryModIntBase(const Long& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const ULong& b) → UInt  積 b を Montgomery 還元した値．
+      pow(ULong n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → UInt  通常の整数表示に戻した非負の剰余．
+      get_mod() → UInt  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
+
+    ArbitraryNTT
+      mul(const vector<T>& a, const vector<T>& b) → vector<submint>  補助素数を法とした a と b の畳み込み．
+      multiply(const vector<T>& s, const vector<T>& t, int mod) → vector<int>
+        複数の素数で畳み込み，指定した法で係数を復元した列．
+      multiply(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        複数の素数で畳み込み，指定した法で係数を復元した列．
+      multiply_u128(const vector<T>& s, const vector<T>& t) → vector<u128>  s と t の積の係数を 128 bit に復元した列．
+
+    FormalPowerSeries
+      deg = -1 のときは現在の係数列の長さまで求める．
+      shrink() → void  最高次側の 0 を削る．
+      rev() → FPS  係数順を反転した列．
+      dot(FPS r) → FPS  r と同じ次数同士の積を短い方の長さまで並べた列．
+      pre(int sz) → FPS  先頭 sz 項（不足分は 0）．
+      diff() → FPS  形式微分．
+      integral() → FPS  定数項を 0 とした形式積分．
+      eval(mint x) → mint  点 x での多項式の値．
+      log(int deg = -1) → FPS  定数項 1 の級数の対数を deg 項まで．
+      pow(int64_t k, int deg = -1) → FPS  k 乗の先頭 deg 項．
+      set_fft() → void  この版では ntt_ptr に nullptr を設定する．
+      ntt() → void  この版では未実装．呼ぶと exit(1) で終了する．多項式の積には operator* を使う．
+      intt() → void  この版では未実装．呼ぶと exit(1) で終了する．多項式の積には operator* を使う．
+      ntt_doubling() → void  この版では未実装．呼ぶと exit(1) で終了する．多項式の積には operator* を使う．
+      ntt_pr() → int  この版では未実装．呼ぶと exit(1) で終了する．多項式の積には operator* を使う．
+      inv(int deg) → FormalPowerSeries<mint>  定数項が非零の級数の逆数を deg 項まで．
+      exp(int deg) → FormalPowerSeries<mint>  定数項 0 の級数の指数関数を deg 項まで．
+      operator+= / operator-= / operator/= / operator%=(const FPS& r) → FPS&  左辺を更新してその参照を返す．
+      operator+= / operator-=(const mint& r) → FPS&  左辺を更新してその参照を返す．
+      operator*=(const mint& v) → FPS&  左辺を更新してその参照を返す．
+      operator+(const FPS& r) → FPS  和．
+      operator+(const mint& v) → FPS  和．
+      operator-(const FPS& r) → FPS  差．
+      operator-(const mint& v) → FPS  差．
+      operator*(const FPS& r) → FPS  畳み込みによる積．
+      operator*(const mint& v) → FPS  スカラー倍．
+      operator/(const FPS& r) → FPS  多項式除算の商．
+      operator%(const FPS& r) → FPS  多項式除算の余り．
+      operator-() → FPS  符号を反転した値．
+      operator>> / operator<<(int sz) → FPS  指定次数だけ係数をシフトした級数．
+      operator*=(const FormalPowerSeries<mint>& r) → FormalPowerSeries<mint>&  左辺を更新してその参照を返す．
 */
 
 #define FPS_NO_DEFAULT_ALIASES

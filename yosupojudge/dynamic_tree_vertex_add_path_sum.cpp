@@ -9,6 +9,66 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/link_cut_tree_path_foldable/dynamic_tree_vertex_add_path_sum.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum
+
+    [関数の引数と返り値]
+      main() → int  辺の変更と頂点加算を処理し，質問された経路の和を出力する．正常終了時は 0．
+      op(long long x, long long y) → long long  x と y の和．
+      e() → long long  加算の単位元 0．
+      toggle(long long x) → long long  順序を反転しても変化しない和 x．
+
+    suisen::ObjectPool
+      ObjectPool()  既定の初期状態を作る．
+      ObjectPool(int siz)  siz 個の要素を管理する領域を確保する．
+      capacity() → int  確保済みの容量．
+      size() → int  要素数．
+      alloc() → value_pointer_type  未使用領域を 1 個割り当て，そのポインタを返す．
+      free(value_pointer_type t) → void  t をプールに返す．
+      clear() → void  全要素を取り除く．
+      ensure() → void  次の割り当てに必要な領域を確保する．
+
+    suisen::internal::link_cut_tree::SplayTreeNodeBase
+      SplayTreeNodeBase(const value_type& val = value_type{})  引数を節点の初期データにし，子のない状態から始める．
+      is_root(node_pointer_type node) → bool  節点が補助木の根か．
+      parent(node_pointer_type node) → node_pointer_type&  親を指すポインタへの参照．
+      child(node_pointer_type node, int ch_idx) → node_pointer_type&  ch_idx 側の子への参照．
+      size(node_pointer_type node) → int  指定節点以下の節点数．
+      value(node_pointer_type node) → const value_type&  節点値への参照．
+      set_value(node_pointer_type node, const value_type& new_val) → void  値を new_val に変更する．
+      update(node_pointer_type node) → void  左右の子と節点値から集約情報を更新する．
+      reverse_all(node_pointer_type node) → void  部分木の反転と順逆の集約値交換を行う．
+      push(node_pointer_type node) → void  反転を子に伝える．
+      rot(node_pointer_type node, int ch_idx) → void  ch_idx に応じて節点を回転する．
+      splay(node_pointer_type node) → void  指定節点を補助木の根へ移動する．
+
+    suisen::internal::link_cut_tree::LinkCutTreeBase
+      LinkCutTreeBase()  この操作は禁止．
+      init_pool(int capacity) → void  capacity 個分の節点領域を用意する．
+      make_node(Args&&...args) → node_pointer_type  引数で初期化した新しい節点．
+      make_nodes(const vector<value_type>& vals) → vector<node_pointer_type>  初期値列 vals から作った節点の列．
+      expose(node_pointer_type node) → node_pointer_type  根から指定節点までを優先パスにし，最後に処理した節点を返す．
+      link(node_pointer_type ch, node_pointer_type par) → void  第 1 引数の木を第 2 引数の節点の下につなぐ．
+      cut(node_pointer_type ch) → void  指定した辺を切る．1 引数ならその節点と親を切り離す．
+      cut(node_pointer_type u, node_pointer_type v) → void  指定した辺を切る．1 引数ならその節点と親を切り離す．
+      evert(node_pointer_type u) → void  指定節点を木の根にする．
+      is_connected(node_pointer_type u, node_pointer_type v) → bool  2 頂点が同じ木に属するか．
+      lca(node_pointer_type u, node_pointer_type v) → node_pointer_type  2 頂点の最近共通祖先．
+      get(node_pointer_type u) → value_type  頂点 u が持つ値．
+      set(node_pointer_type u, const value_type& val) → void  頂点 u の値を val に変更する．
+      update_value(node_pointer_type u, Fun&& f) → void  u の値を関数 f で更新する．
+      path_from_root(node_pointer_type u) → vector<node_pointer_type>  根から u の経路の節点列．
+      dfs(auto dfs, node_pointer_type cur)（path_from_root 内） → void  cur 以下を中間順でたどりパスを記録する．
+      path(node_pointer_type u, node_pointer_type v) → optional<vector<node_pointer_type>>
+        u から v の経路の節点列．非連結なら nullopt．
+
+    suisen::internal::link_cut_tree::PathFoldableSplayTreeNode
+      PathFoldableSplayTreeNode(const value_type& val = e())  引数を節点の初期データにし，子のない状態から始める．
+      sum(node_pointer_type node) → value_type  節点以下の列全体の積．
+      update(node_pointer_type node) → void  左右の子と節点値から集約情報を更新する．
+      reverse_all(node_pointer_type node) → void  部分木の反転と順逆の集約値交換を行う．
+
+    suisen::internal::link_cut_tree::LinkCutTreePathFoldable
+      prod_from_root(node_pointer_type u) → value_type  根から u への経路積．
+      prod(node_pointer_type u, node_pointer_type v) → value_type  u から v へ進む順で求めた経路積．
 */
 
 #include <bits/stdc++.h>

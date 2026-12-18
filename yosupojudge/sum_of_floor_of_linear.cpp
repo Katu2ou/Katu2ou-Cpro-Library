@@ -7,6 +7,29 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/math.cpp
     https://judge.yosupo.jp/problem/sum_of_floor_of_linear
+
+    [関数の引数と返り値]
+      main() → int  一次式を割って床を取った値の総和を出力する．正常終了時は 0．
+
+    acl
+      pow_mod(long long x, long long n, int m) → long long  x^n mod m．
+      inv_mod(long long x, long long m) → long long  m を法とする x の逆元．互いに素であることが必要．
+      crt(const vector<long long>& r, const vector<long long>& m) → pair<long long, long long>
+        各 x≡r[i] (mod m[i]) を満たす (最小非負解, 法の最小公倍数)．解なしは (0,0)．
+      floor_sum(long long n, long long m, long long a, long long b) → long long  0≤i<n における ⌊(ai+b)/m⌋ の総和．
+
+    acl::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+
+    acl::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
 */
 
 #include <bits/stdc++.h>

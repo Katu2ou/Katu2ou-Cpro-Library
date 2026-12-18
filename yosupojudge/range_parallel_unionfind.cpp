@@ -8,6 +8,22 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/unionfind.cpp
     https://judge.yosupo.jp/problem/range_parallel_unionfind
+
+    [関数の引数と返り値]
+      main() → int  各区間併合後の同一成分内の頂点対の重みの積和を出力する．正常終了時は 0．
+
+    UnionFind
+      UnionFind()  既定の初期状態を作る．
+      UnionFind(size_t n)  指定した個数の要素をそれぞれ独立な集合にする．
+      find(int i) → int  指定要素が属する集合の代表．
+      merge(int a, int b) → void  2 要素の集合を併合する．
+      connected(int a, int b) → bool  2 要素が同じ集合か．
+      size(int i) → int  指定要素を含む集合の大きさ．
+
+    ParallelUnionFind
+      ParallelUnionFind(vector<ll> x)  頂点値の列 x から区間を併合するための各層を作る．
+      join(int h, int a, int b) → void  長さ 2^h の 2 区間の対応位置を再帰的に併合する．
+      unite(int k, int a, int b) → void  a,b から始まる長さ k の区間どうしを対応させて併合する．
 */
 
 #include <bits/stdc++.h>

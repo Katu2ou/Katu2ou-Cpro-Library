@@ -7,6 +7,15 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/eertree
+
+    [関数の引数と返り値]
+      main() → int  回文木の親・接尾辞リンクと各接頭辞の最長回文接尾辞の番号を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    Eertree
+      Eertree(int n = 0)  長さ n の文字列を扱うための 2 つの根を作る．
+      append(char c) → int  末尾に c を加え，最長回文接尾辞の節点番号を返す．
+      extend(int v)（append 内） → int  節点 v の回文を文字 c で延長できるまで接尾辞リンクをたどった節点．
 */
 
 #include <bits/stdc++.h>

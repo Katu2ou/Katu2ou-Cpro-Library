@@ -7,6 +7,13 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/sum_of_totient_function
+
+    [関数の引数と返り値]
+      main() → int  N 以下の Euler の φ 関数の総和を出力する．正常終了時は 0．
+
+    TotientPrefix
+      TotientPrefix(int n)  上限 n に応じて小さい範囲の φ の累積和を前計算する．
+      sum_phi(ll n) → ll  1 から n までの Euler の φ 関数の総和を法で割った余り．
 */
 
 #include <bits/stdc++.h>

@@ -12,6 +12,64 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/convolution/convolution_F_2_64/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/convolution_F_2_64
+
+    [関数の引数と返り値]
+      main() → int  2^64 元体上での多項式積の係数列を出力する．正常終了時は 0．
+
+    my::span
+      span()  既定の初期状態を作る．
+      span(T* beg, T* end)  連続領域を複製せずに参照する．
+      span(T* beg, size_t cnt)  連続領域を複製せずに参照する．
+      span(vector<T>& vec)  連続領域を複製せずに参照する．
+      span(typename vector<T>::iterator beg, typename vector<T>::iterator end)  連続領域を複製せずに参照する．
+      subspan(size_t beg, size_t cnt = 1e18) → span  beg から cnt 要素を参照する部分範囲．
+      operator[](size_t ind) → T&  指定位置の要素．
+      begin() → T*  先頭を指すイテレータ．
+      end() → T*  末尾の次を指すイテレータ．
+      size() → size_t  要素数．
+
+    Field_64
+      clmul_vec(u64 a, u64 b) → __m128i  ビット列 a,b を F₂ 多項式とみなした繰り上がりなしの積．
+      clmul(u64 a, u64 b) → u128  ビット列 a,b を F₂ 多項式とみなした繰り上がりなしの積．
+      clmul_constexpr(u64 a, u64 b) → u128  ビット列 a,b を F₂ 多項式とみなした繰り上がりなしの積．
+      lg_u128(u128 val) → int  ビット多項式 val の次数．
+      take_mod(u128 val, u128 mod) → u128  val を多項式 mod で割った余り．
+      pow_mod(u128 b, u128 exp, u128 mod) → u128  b^exp を多項式 mod で割った余り．
+      poly_gcd(u128 a, u128 b) → u128  F₂ 多項式 a,b の最大公約多項式．
+      is_irreducible_naive(u128 mod) → bool  多項式 mod が F₂ 上で既約か．
+      is_irreducible(u128 mod) → bool  多項式 mod が F₂ 上で既約か．
+      get(int k)（is_irreducible 内） → auto  x^(2^k)−x を mod で割った余り．
+      find_irreducible_poly(int deg) → u128  次数 deg の既約多項式のビット表現．
+
+    Field_64::aux
+      pow(int exp) → auto  指定指数 exp に対するべき乗．
+
+    Field_64::Field
+      reduce(u128 val) → u64  val を定義多項式で還元したビット列．
+      Field(u64 val, int)  ビット列 val を体の元として格納する．
+      Field()  既定の初期状態を作る．
+      Field(u64 val)  ビット列 val を体の元として格納する．
+      n(int64_t n) → Field  整数 n を標数 2 の体に写した値．
+      power(u64 exp) → Field  体の元の exp 乗．
+      inverse() → Field  非零元の乗法逆元．
+      get() → u64  体の元の 64 bit 表現．
+      operator-() → Field  符号を反転した値．
+      operator+= / operator-= / operator*=(const Field& other) → Field&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator*(Field a, Field b) → Field  標数 2 の有限体上の演算結果．
+      operator== / operator!=(const Field& other) → bool  左右の値を比較した真偽値．
+
+    conv
+      convolve_naive(const vector<R>& a, const vector<R>& b) → vector<R>  F₂ の拡大体上での a,b の積の係数列．
+      gen(vector<F> bs) → vector<F>  基底 bs の部分集合和の列．
+      taylor(span<F> f) → void  f の係数を Taylor 展開用に並べ替える．
+      fft(span<F> f) → void  配列 f に加法 FFT またはその逆変換を施す．
+      convolve(vector<F> a, vector<F> b) → vector<F>  F₂ の拡大体上での a,b の積の係数列．
+
+    conv::FFT::Data
+      init() → void  変換に使う定数表を初期化する．
+
+    conv::FFT
+      prepare(int lg) → void  長さ 2^lg の変換に必要な表を用意する．
 */
 
 #include <algorithm>

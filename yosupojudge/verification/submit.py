@@ -4,6 +4,17 @@
 python3 verification/submit.py                 # 既存の提出の判定取得のみ
 python3 verification/submit.py --send name ... # 指定した問題の検証済みソースを公開提出
 """
+# [関数の引数と返り値]
+# request(path, data=None) は API の相対パス path にリクエストし，JSON を Python の値に変換して返す．
+#   data 省略時は GET，指定時は data を JSON にして POST する．
+# save() は提出記録を一時ファイル経由で保存する．返り値は None．
+# read_source(name) は問題 ID name の検証記録とソースのハッシュを照合し，(記録, ソース文字列) を返す．
+#   不一致なら例外を送出する．
+# send(name) は未記録の問題だけ匿名提出し，提出 ID と状態を保存する．返り値は None．
+# poll(name) は指定問題の提出結果を取得し，問題 ID・提出 ID・ソースを照合して記録を更新する．
+#   返り値は None．通信エラー時は次の取得まで保留する．
+# run() は引数で指定された提出と判定待ちの更新を，処理対象がなくなるまで繰り返す．返り値は None．
+
 import argparse
 from datetime import datetime, timezone
 import fcntl

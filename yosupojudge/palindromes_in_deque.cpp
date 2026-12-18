@@ -11,6 +11,42 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/string/palindromes_in_deque/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/palindromes_in_deque
+
+    [関数の引数と返り値]
+      main() → int  両端の各操作後の回文の種類数と最長接頭・接尾回文の長さを出力する．正常終了時は 0．
+
+    nachia::AmortizedDeque
+      reset_halfway(vector<Elem>& a, vector<Elem>& b) → void  スタック a,b の要素を半分ずつに振り分け直す．
+      push_back(Elem& x) → void  末尾に要素を加える．
+      push_back(Elem&& x) → void  末尾に要素を加える．
+      push_front(Elem& x) → void  先頭に要素を加える．
+      push_front(Elem&& x) → void  先頭に要素を加える．
+      operator[](size_t i) → Elem&  指定位置の要素．
+      operator[](size_t i) → const Elem&  指定位置の要素．
+      at(size_t i) → Elem&  添字 i の要素への参照．
+      at(size_t i) → const Elem&  添字 i の要素への参照．
+      size() → size_t  要素数．
+      pop_back() → void  末尾要素を取り除く．
+      pop_front() → void  先頭要素を取り除く．
+      back() → Elem&  末尾要素．
+      back() → const Elem&  末尾要素．
+      front() → Elem&  先頭要素．
+      front() → const Elem&  先頭要素．
+      empty() → bool  空なら true．
+
+    nachia::DequePalindromicTree
+      backAppendable(Char c, Node* p) → Node*  p からリンクをたどり，指定した側に文字 c を加えて延長できる回文の節点．
+      frontAppendable(Char c, Node* p) → Node*  p からリンクをたどり，指定した側に文字 c を加えて延長できる回文の節点．
+      DequePalindromicTree()  既定の初期状態を作る．
+      ~DequePalindromicTree()  保持している領域を解放する．
+      pushBack(Char ch) → void  文字 ch を末尾に加える．
+      pushFront(Char ch) → void  文字 ch を先頭に加える．
+      popBack() → void  末尾の 1 文字を取り除く．
+      popFront() → void  先頭の 1 文字を取り除く．
+      stringLength() → int  現在の文字列長．
+      numDistinctPalindromes() → int  相異なる非空回文部分文字列の個数．
+      longestSuffixPalindrome() → int  最長回文接尾辞の長さ．
+      longestPrefixPalindrome() → int  最長回文接頭辞の長さ．
 */
 
 #include <vector>

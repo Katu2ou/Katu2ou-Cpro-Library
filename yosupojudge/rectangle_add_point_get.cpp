@@ -10,6 +10,23 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/fenwick_tree/offline_rectangle_add_point_get/rectangle_add_point_get.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/rectangle_add_point_get
+
+    [関数の引数と返り値]
+      main() → int  長方形加算を反映した各指定点の値を出力する．正常終了時は 0．
+
+    suisen::OfflineRectangleAddPointGet
+      add(Index l, Index r, Index d, Index u, T w) → void  半開長方形 [l,r)×[d,u) に w を加える操作を記録する．
+      get(Index x, Index y) → void  点 (x,y) の値を求める質問を登録する．
+      solve() → vector<T>  登録した全長方形の重みを各登録点で合計した列．点の登録順に返す．
+      comp_key(const Key& k1, const Key& k2)（solve 内） → bool  走査イベント k1,k2 の順序比較．
+      floor_pow2(int x) → int  x 以下の最大の 2 べき．
+
+    atcoder::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
 */
 
 #include <bits/stdc++.h>

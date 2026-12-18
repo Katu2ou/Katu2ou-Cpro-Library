@@ -6,6 +6,11 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/rational_approximation
+
+    [関数の引数と返り値]
+      main() → int  分子・分母の上限を満たす上下の最良近似分数を出力する．正常終了時は 0．
+      bounds(ll n, ll x, ll y) → array<ll, 4>
+        分子・分母が n 以下で x/y を挟む最良近似の (下側分子, 分母, 上側分子, 分母)．
 */
 
 #include <bits/stdc++.h>

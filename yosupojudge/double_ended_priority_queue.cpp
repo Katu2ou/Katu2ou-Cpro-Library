@@ -7,6 +7,23 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/double-ended-priority-queue.cpp
     https://judge.yosupo.jp/problem/double_ended_priority_queue
+
+    [関数の引数と返り値]
+      main() → int  各取り出し操作で最小値または最大値を出力する．正常終了時は 0．
+
+    DoubleEndedPriorityQueue
+      DoubleEndedPriorityQueue()  既定の初期状態を作る．
+      push(const T& value) → void  value を 1 個加える．
+      top_min() → const T&  最小値への参照．
+      top_max() → const T&  最大値への参照．
+      pop_min() → void  最小値を 1 個削除する．
+      pop_max() → void  最大値を 1 個削除する．
+      erase(const T& value) → bool  value を 1 個削除できたか．
+      count(const T& value) → int  value の出現数．
+      contains(const T& value) → bool  value があるか．
+      empty() → bool  空なら true．
+      size() → int  要素数．
+      clear() → void  全要素を取り除く．
 */
 
 #include <bits/stdc++.h>

@@ -11,6 +11,26 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/global_minimum_cut_of_dynamic_star_augmented_graph/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph
+
+    [関数の引数と返り値]
+      main() → int  星の辺の各更新後の大域最小カット値を出力する．正常終了時は 0．
+      EVS(vvp g) → void  g から最小カット候補の木を構築する．
+      dfs(int v) → int  v 以下の頂点数を返し，重い子と親を記録する．
+      bfs(int rt) → void  rt から木をたどり分解に使う順序を決める．
+      Query(int v, ll x) → ll  中心から v への辺の重みに x を加えた後の大域最小カット値．
+      HL() → void  候補木を重軽分解し区間更新の準備をする．
+      DFS(int v) → ll  v 以下のカット候補の重みを集計する．
+
+    Lazy_Segment_Tree
+      Set_Lazy(int k, ll x) → void  節点 k の最小値と遅延量に x を加える．
+      Fix(int k) → void  k の最小値を子から再計算する．
+      Push(int k) → void  節点 k の加算を子に伝える．
+      Rec(int a, int b, int k, int l, int r, ll x) → void  [l,r) を担当する k 以下で [a,b) に x を加える．
+      Init(int n_) → void  長さ n_ の木を作る．
+      Open(int k) → ll  位置 k の現在値．
+      Add(int a, int b, ll x) → void  [a,b) に x を加える．
+      Update(int k, ll x) → void  位置 k を x に変更する．
+      Min() → ll  全体の最小値．
 */
 
 #include <algorithm>

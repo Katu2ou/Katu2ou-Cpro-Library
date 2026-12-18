@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """検証記録をソースと照合し，問題へのリンクと提出結果を README.md にまとめる．"""
+# [関数の引数と返り値]
+# read(name) はこのディレクトリの JSON ファイル name を読み，辞書などの Python の値に変換して返す．
+# without_function_notes(code) はソースのバイト列から冒頭の関数解説だけを除いたバイト列を返す．
+#   解説がなければ元の code を返す．ローカル検証時・提出時のハッシュとの照合に使う．
+# render() は全解答と検証記録を照合し，(README の本文, 全問の AC とソースの一致を確認できたか) を返す．
+#   記録に矛盾があるときは ValueError を送出する．
+
 import argparse
 from collections import Counter
 import hashlib
@@ -31,6 +38,17 @@ def read(name):
     return json.loads((HERE / name).read_text())
 
 
+def without_function_notes(code):
+    header, sep, body = code.partition(b'*/')
+    prefix, marker, notes = header.partition('\n    [関数の引数と返り値]\n'.encode())
+    if not code.startswith(b'/*') or not sep or not marker:
+        return code
+    # 行継続でコメント境界が変わり得る場合は，元のファイル全体をそのまま照合する．
+    if b'\\' in notes or b'??/' in notes:
+        return code
+    return prefix + sep + body
+
+
 def render():
     problems = read('problems.json')['problems']
     online = read('online.json')
@@ -56,8 +74,12 @@ def render():
     for name in sorted(names):
         code = (ROOT / (name + '.cpp')).read_bytes()
         digest = hashlib.sha256(code).hexdigest()
+        # 解説の追記前と追記後のどちらで検証した場合も，該当する版の全バイトを照合する．
+        original = without_function_notes(code)
+        original_digest = hashlib.sha256(original).hexdigest()
         test = local[name]
-        if test['problem'] != name or test['sha256'] != digest or test['cases'] <= 0:
+        if (test['problem'] != name or test['sha256'] not in (digest, original_digest)
+                or test['cases'] <= 0):
             raise ValueError('Missing local verification for ' + name)
         if not code.startswith(b'/*') or (JUDGE + '/problem/' + name).encode() not in code[:2048]:
             raise ValueError('Missing header for ' + name)
@@ -66,10 +88,10 @@ def render():
         item = online[name]
         if not item['anonymous'] or item['lang'] != test['lang']:
             raise ValueError('Unexpected submission for ' + name)
-        if item['sha256'] != digest:
+        if item['sha256'] not in (digest, original_digest):
             if name in edits:
                 # 冒頭のコメントだけを提出時の表記に戻し，ファイル全体のハッシュを照合する．
-                header, sep, body = code.partition(b'*/')
+                header, sep, body = original.partition(b'*/')
                 before = edits[name]['before'].encode()
                 after = edits[name]['after'].encode()
                 if not sep or header.count(after) != 1 or b'*/' in before:

@@ -6,6 +6,9 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/static_range_sum
+
+    [関数の引数と返り値]
+      main() → int  各質問 [l,r) に対し累積和の差 sum[r]−sum[l]を出力する．正常終了時は 0．
 */
 
 #include <bits/stdc++.h>

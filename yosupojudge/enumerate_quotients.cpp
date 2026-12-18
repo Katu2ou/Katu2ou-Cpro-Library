@@ -6,6 +6,11 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/enumerate_quotients
+
+    [関数の引数と返り値]
+      main() → int  ⌊N/i⌋ の異なる値の個数と昇順列を出力する．正常終了時は 0．
+      quotients(ll n) → vector<ll>  i=1,…,n に対する異なる ⌊n/i⌋ の昇順列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

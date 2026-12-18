@@ -11,6 +11,23 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/three_edge_connected_components/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/three_edge_connected_components
+
+    [関数の引数と返り値]
+      main() → int  三辺連結成分ごとの頂点列を出力する．正常終了時は 0．
+      three_edge_connected_component_decomposition(const vector<vector<usize>> g) → vector<vector<usize>>
+        無向グラフ g の三辺連結成分ごとの頂点列．
+      absorb(const usize v, const usize w)（three_edge_connected_component_decomposition 内） → void
+        w 側を v に吸収し成分をまとめる．
+      dfs(const usize v, usize p)（three_edge_connected_component_decomposition 内） → void
+        親 p から v を訪問し後退辺と成分の情報を更新する．
+
+    union_enumerate
+      union_enumerate()  既定の初期状態を作る．
+      union_enumerate(const usize size)  指定した個数の要素をそれぞれ独立な集合にする．
+      size() → usize  要素数．
+      enumerate(const usize x) → vector<usize>  x と同じ集合の要素列．
+      get_all() → vector<vector<usize>>  集合ごとにまとめた要素列．
+      unite(const usize x, const usize y) → void  x,y の属する集合を統合する．
 */
 
 #include <algorithm>

@@ -10,6 +10,37 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/graph/tree_decomposition_tw2/tree_decomposition_width_2.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/tree_decomposition_width_2
+
+    [関数の引数と返り値]
+      main() → int  幅 2 以下の木分解を出力する．存在しなければ −1．正常終了時は 0．
+
+    suisen::TreeDecompositionTW2
+      TreeDecompositionTW2(const int n = 0, const vector<pair<int, int>>& edges = {})
+        頂点数と辺列または隣接リストから分解対象のグラフを作る．
+      TreeDecompositionTW2(const vector<vector<int>>& g)  頂点数と辺列または隣接リストから分解対象のグラフを作る．
+      add_edge(int u, int v) → void  無向辺 (u,v) を加える．
+      decomp() → optional<vector<DecompNode>>  幅 2 以下の木分解．不可能なら nullopt．
+      push_if_removable(int i)（decomp 内） → void  除去可能なら i を候補に積む．
+      nice_decomp() → optional<vector<DecompNodeRooted>>  幅 2 以下の標準形の根付き木分解．不可能なら nullopt．
+      fix_deg(int& z)（nice_decomp 内） → void  節点 z の子の数を標準形に直す．
+      fix_path(int u, int v)（nice_decomp 内） → void  隣接する袋 u,v の差を 1 頂点ずつにする．
+      assert_nice(const vector<DecompNodeRooted>& nodes, int root) → void
+        根 root と袋列 nodes が標準形の条件を満たすか検査する．
+      dfs(auto dfs, int u)（assert_nice 内） → void  u 以下を巡回して木分解の条件を調べる．
+      remove_edge(vector<vector<pair<int, int>>>& g, int u, int idx_uv) → int
+        g 上の u の指定辺を除いて相手側の情報を返す．
+      remove_multiedges(vector<vector<pair<int, int>>>& g, int u, int idx_uv) → void  指定辺の多重辺を取り除く．
+      is_unnecessary(int idx_uv)（remove_multiedges 内） → auto  指定した辺を省けるか．
+
+    atcoder::dsu
+      dsu()  既定の初期状態を作る．
+      dsu(int n)  n 個の独立な集合を作る．
+      merge(int a, int b) → int  a,b を含む集合を併合し代表を返す．
+      same(int a, int b) → bool  a,b が同じ集合か．
+      leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
+      size(int a) → int  a が属する集合の要素数．
+      groups() → vector<vector<int>>  連結成分ごとの要素列．
+      _leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
 */
 
 #include <bits/stdc++.h>

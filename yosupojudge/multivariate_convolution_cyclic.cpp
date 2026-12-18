@@ -10,6 +10,203 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/convolution/multi_variate_convolution_circular/multivariate_convolution_cyclic.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/multivariate_convolution_cyclic
+
+    [関数の引数と返り値]
+      main() → int  多変数巡回畳み込みの係数列を出力する．正常終了時は 0．
+      operator>>(istream& in, mint& a) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& out, const mint& a) → ostream&  値を出力して出力ストリームを返す．
+
+    suisen::internal
+      default_convolution(const auto& a, const auto& b) → auto  標準の積ルーチンで得た係数列．
+      chirp_z_transform_naive(const vector<T>& f, T a, T r, int m) → vector<T>  多項式を等比数列上で直接評価した列．
+      convolution_naive(const vector<T>& a, const vector<T>& b) → vector<R>  係数を直接掛けて得る畳み込み．
+
+    suisen
+      chirp_z_transform(vector<T> f, T a, T r, int m, Convolution&& convolution = internal::default_convolution) → vector<T>
+        f を a,ar,…,ar^(m−1) で評価した列．convolution は畳み込み関数．
+      arbitrary_mod_convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        任意の法に対応する a,b の畳み込み．
+      convolution_int(const vector<int>& a, const vector<int>& b) → vector<__uint128_t>
+        非負整数列 a,b の積の係数を 128 bit で復元した列．
+      check_nonnegative(int e)（convolution_int 内） → bool  入力 e が非負か．
+      primitive_root(T p) → T  素数 p の原始根．
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      ext_gcd(long long a, long long b) → tuple<long long, long long, long long>
+        ax+by=gcd(a,b) を満たす (x,y,gcd(a,b))．
+      gcd_inv(long long a, long long m) → pair<long long, long long>  a と m の最大公約数と逆元計算用の係数．
+      inv_mod(long long a, long long mod) → long long  a の mod を法とする逆元．
+      garner(vector<pair<int, int>> eq, int m) → int  合同条件 eq から復元した数を m で割った余り．
+      calc_prefix(int i, long long mod)（garner 内） → auto  Garner 法の先頭 i 桁から値を復元し mod で割った余り．
+
+    suisen::internal::montgomery::Montgomery
+      Montgomery()  既定の初期状態を作る．
+      Montgomery(Int N)  法 N に対する還元用定数を前計算する．
+      make(Int t) → Int  t を Montgomery 表現に直した値．
+      reduce(DInt T) → Int  T を基数 R で Montgomery 還元した値．
+      add(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      sub(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      mul(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      div(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      pow(Int A, long long b) → Int  Montgomery 表現の A の b 乗．
+      divR(DInt t) → Int  t を基数 R で割った商．
+      modR(DInt t) → Int  t を R で割った余り．
+      calcN2(Int N) → Int  法 N と基数から求めた還元・変換用定数．
+      calcR2(Int N, Int N2) → Int  法 N と基数から求めた還元・変換用定数．
+      calcRR(Int N) → Int  法 N と基数から求めた還元・変換用定数．
+
+    suisen::miller_rabin::internal
+      miller_rabin(uint64_t n) → bool  素数判定の結果．
+
+    suisen::miller_rabin
+      is_prime(T n) → bool  引数が素数か．
+
+    suisen::internal::sieve
+      mask_to_index(const uint8_t bits) → uint8_t  1 ビットだけ立ったマスクのビット位置．
+
+    suisen::SimpleSieve
+      SimpleSieve()  既定の初期状態を作る．
+      prime_list(unsigned int max_val = N) → vector<int>  max_val までの素数の列．
+      is_prime(const unsigned int p) → bool  引数が素数か．
+
+    suisen::Sieve
+      Sieve()  既定の初期状態を作る．
+      is_prime(const unsigned int p) → bool  引数が素数か．
+      prime_factor(const unsigned int p) → int  与えた数の素因子の一つ．
+      factorize(unsigned int n) → vector<pair<int, int>>  素因数と指数の組の列．
+      divisors(unsigned int n) → vector<int>  n の正の約数の列．
+
+    suisen::fast_factorize::internal
+      floor_log2(T n) → int  正整数の 2 を底とする対数の床．
+      pollard_rho(const T n) → T  合成数の真の約数を探索した結果．
+      f(T x)（pollard_rho 内） → T  ρ 法の反復写像を 1 回適用した値．
+
+    suisen::fast_factorize
+      factorize(T n) → vector<pair<T, int>>  素因数と指数の組の列．
+
+    suisen::internal::order_prime_mod::mint64
+      mod() → uint64_t  現在の法．
+      set_mod(uint64_t new_mod) → void  法を設定する．変更前の値は再利用しない．
+      mint64()  既定の初期状態を作る．
+      mint64(long long val)  指定した整数から剰余類を作る．
+      val() → uint64_t  通常の整数表示に戻した非負の剰余．
+      pow(long long b) → mint64  自身を指定された非負整数乗にした剰余．
+      safe_mod(long long val) → uint64_t  引数を法の範囲に正規化した値．
+      operator*=(mint64& x, const mint64& y) → mint64&  左辺を更新してその参照を返す．
+      operator*(mint64 x, const mint64& y) → mint64  法の下での演算結果．
+
+    suisen::OrderMod
+      OrderMod()  既定の初期状態を作る．
+      OrderMod(T m)  法 m を素因数分解して位数の計算に必要な情報を準備する．
+      is_primitive_root(U a) → bool  a が設定した法の原始根か．
+      primitive_root() → T  原始根が存在する法での原始根の一つ．
+      operator()(U a) → T  法と互いに素な a の乗法位数．
+      mod() → T  設定した法．
+      totient() → T  Euler の φ 関数の値．
+      carmichael() → T  Carmichael 関数の値．
+      is_prime() → bool  設定した法が素数か．
+      carmichael_prime_factors() → vector<T>  Carmichael 関数値の素因子列．
+      _carmichael(const vector<pair<T, int>>& factorized) → T  Carmichael 関数の値．
+      _totient(const vector<pair<T, int>>& factorized) → T  Euler の φ 関数の値．
+      _is_primitive_root_impl(U a) → bool  a が設定した法の原始根か．
+      dfs(auto dfs, const int l, const int r, const mint val)（_is_primitive_root_impl 内） → bool
+        素因子区間 [l,r) を分割し，べき val から位数の因子を調べる．
+      _primitive_root_impl() → T  原始根が存在する法での原始根の一つ．
+      _order_impl(U a) → U  法と互いに素な a の乗法位数．
+      update(U p, mint val)（_order_impl 内） → void  素因子 p に対応する値 val で位数を更新する．
+      dfs(auto dfs, const int l, const int r, const mint val)（_order_impl 内） → void
+        素因子区間 [l,r) を分割し，べき val から位数の因子を調べる．
+
+    suisen::internal::multi_variate_convolution_circular
+      multi_variate_convolution_circular()  既定の初期状態を作る．
+      multi_variate_convolution_circular(vector<int> n)  各次元の長さを受け取り，添字の変換表を準備する．
+      convolution(vector<mint> f, vector<mint> g) → vector<mint>  各軸で添字を巡回させた f,g の多変数畳み込み．
+      operator()(const vector<mint>& f, const vector<mint>& g) → vector<mint>
+        各軸で添字を巡回させた f,g の多変数畳み込み．
+      fft(vector<mint>& f, bool inverse) → void  各軸に沿って f を変換する．inverse が真なら逆変換．
+
+    suisen::multi_variate_convolution_circular
+      multi_variate_convolution_circular()  既定の初期状態を作る．
+      multi_variate_convolution_circular(vector<int> n)  各次元の長さを受け取り，添字の変換表を準備する．
+      convolution(vector<mint> f, const vector<mint>& g) → vector<mint>  各軸で添字を巡回させた f,g の多変数畳み込み．
+      operator()(const vector<mint>& f, const vector<mint>& g) → vector<mint>
+        各軸で添字を巡回させた f,g の多変数畳み込み．
+      convolution_naive(const vector<mint>& f, const vector<mint>& g) → vector<mint>
+        各軸で添字を巡回させた f,g の多変数畳み込み．
+      with_kth_mod(int k, F&& f) → void  k 番目の補助素数を法として処理 f を呼び出す．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+      bit_ceil(unsigned int n) → unsigned int  n 以上の最小の 2 べき．
+      countr_zero(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      countr_zero_constexpr(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      butterfly(vector<mint>& a) → void  係数列をその場で数論変換する．
+      butterfly_inv(vector<mint>& a) → void  変換列をその場で逆変換する．長さによる除算は呼び出し側で行う．
+      convolution_naive(const vector<mint>& a, const vector<mint>& b) → vector<mint>  係数を直接掛けて得る畳み込み．
+      convolution_fft(vector<mint> a, vector<mint> b) → vector<mint>  高速変換による畳み込みの係数列．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::internal::fft_info
+      fft_info()  既定の初期状態を作る．
+
+    atcoder
+      convolution(vector<mint>&& a, vector<mint>&& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<T>& a, const vector<T>& b) → vector<T>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution_ll(const vector<long long>& a, const vector<long long>& b) → vector<long long>
+        a と b の整数畳み込み．各係数は long long に収まること．
 */
 
 #include <bits/stdc++.h>

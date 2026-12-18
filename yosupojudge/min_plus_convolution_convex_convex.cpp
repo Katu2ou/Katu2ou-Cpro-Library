@@ -9,6 +9,21 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/convolution/min_plus_convolution/min_plus_convolution_convex_convex.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex
+
+    [関数の引数と返り値]
+      main() → int  2 本の凸列の min-plus 畳み込みを出力する．正常終了時は 0．
+
+    suisen
+      monotone_minima(size_t n, size_t m, const Compare& compare) → vector<int>
+        行内の 2 列を比べる compare を使い，n 行 m 列の各行の最小列番号を求めた列．
+      rec(auto rec, size_t u, size_t d, size_t l, size_t r)（monotone_minima 内） → void
+        行区間 [u,d) の最小列を候補 [l,r) から探して記録する．
+      monotone_minima(size_t n, size_t m, const Matrix& matrix) → vector<int>
+        最小位置が広義単調増加な n 行 m 列の行列の各行の最小列番号．
+      min_plus_convolution_convex_convex(const vector<T>& a, const vector<T>& b) → vector<T>
+        凸列 a,b に対し i+j=k ごとに a[i]+b[j] の最小値を並べた列．
+      min_plus_convolution_convex_arbitrary(const vector<T>& a, const vector<T>& b) → vector<T>
+        凸列 a と任意列 b に対し i+j=k ごとの a[i]+b[j] の最小値を並べた列．
 */
 
 #include <bits/stdc++.h>

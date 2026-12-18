@@ -6,6 +6,11 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/longest_increasing_subsequence
+
+    [関数の引数と返り値]
+      main() → int  狭義最長増加部分列の長さと添字列を出力する．正常終了時は 0．
+      lis_indices(const vector<T>& a) → vector<int>  列 a の狭義最長増加部分列を作る添字列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

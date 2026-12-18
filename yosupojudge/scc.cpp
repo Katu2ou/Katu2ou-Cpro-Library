@@ -7,6 +7,27 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/scc.cpp
     https://judge.yosupo.jp/problem/scc
+
+    [関数の引数と返り値]
+      main() → int  強連結成分ごとの頂点をトポロジカル順に出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    acl::scc_graph
+      scc_graph()  既定の初期状態を作る．
+      scc_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int from, int to) → void  from から to へ有向辺を追加する．
+      scc() → vector<vector<int>>  強連結成分ごとの頂点列をトポロジカル順に並べたもの．
+
+    acl::internal::csr
+      csr(int n, const vector<pair<int, E>>& edges)  n 頂点の辺列 edges を始点別に詰める．
+
+    acl::internal::scc_graph
+      scc_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      num_vertices() → int  グラフの頂点数．
+      add_edge(int from, int to) → void  from から to へ有向辺を追加する．
+      scc_ids() → pair<int, vector<int>>  (強連結成分数, 各頂点のトポロジカル順の成分番号列)．
+      dfs(auto self, int v)（scc_ids 内） → void  頂点 v から探索し lowlink と所属成分を更新する．
+      scc() → vector<vector<int>>  強連結成分ごとの頂点列をトポロジカル順に並べたもの．
 */
 
 #include <bits/stdc++.h>

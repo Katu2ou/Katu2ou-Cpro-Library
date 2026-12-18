@@ -8,6 +8,44 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/persistent_range_affine_range_sum
+
+    [関数の引数と返り値]
+      main() → int  各版の区間作用・コピーを反映し，質問された区間和を出力する．正常終了時は 0．
+
+    Affine
+      eval(mint x, int len) → mint  長さ len の列の和 x を変換した ax+b·len．
+      compose(Affine g) → Affine  g の後に自身を適用する合成写像．
+
+    PersistentAffine
+      PersistentAffine(const vector<mint>& a)  初期配列 a から最初の版を構築する．
+      save(Node x) → int  節点 x を保存した番号．
+      join(int u, int v) → int  子 u,v を結合した新しい節点番号．
+      build(const vector<mint>& a, int l, int r) → int  配列 a の [l,r) から作った木の根番号．
+      act(int v, int len, Affine f) → int  長さ len の節点 v に写像 f を適用した新しい節点番号．
+      splice(int dst, int src, int l, int r, int a, int b, Affine f, Affine g) → int
+        区間 [a,b) を src 側から取り，双方の遅延作用を反映した根番号．
+      apply(int root, int l, int r, Affine f) → int  版 root の [l,r) に写像 f を適用した新しい根番号．
+      copy_range(int dst, int src, int l, int r) → int  dst の [l,r) を src の同区間で置換した新しい根番号．
+      prod(int root, int a, int b) → mint  版 root の [a,b) の和．
+      query(int v, int l, int r, int a, int b, Affine f) → mint
+        節点 v の [l,r) と [a,b) の共通部分に祖先の作用 f を加味した和．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

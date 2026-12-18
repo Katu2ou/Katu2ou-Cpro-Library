@@ -8,6 +8,71 @@
     mint::set_mod(p) で素数を設定して factorize(f) を呼ぶ．非零で次数 100 程度までの多項式を想定する．
     使用ライブラリ  aclibrary-algo/modint.cpp
     https://judge.yosupo.jp/problem/factorization_of_polynomials
+
+    [関数の引数と返り値]
+      main() → int  既約因子とそれぞれの重複度を出力する．正常終了時は 0．
+      shrink(Poly& f) → void  f の末尾の 0 を取り除く．
+      degree(const Poly& f) → int  f の次数．
+      divmod(Poly f, const Poly& g) → pair<Poly, Poly>  f を g で割った (商, 余り)．
+      poly_gcd(Poly a, Poly b) → Poly  a,b のモニックな最大公約多項式．
+      mulmod(const Poly& a, const Poly& b, const Poly& f) → Poly  ab を f で割った余り．
+      powmod(Poly a, int e, const Poly& f) → Poly  a^e を f で割った余り．
+      equal_degree(const Poly& f, int d, vector<Poly>& out) → void  f を次数 d の既約因子に分けて out に追加する．
+      factorize(Poly f) → vector<pair<Poly, int>>  f の (既約因子, 重複度) の列．
+
+    acl::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → unsigned int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    acl::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → unsigned int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    acl::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    acl::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
 */
 
 #include <bits/stdc++.h>

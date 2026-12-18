@@ -8,6 +8,36 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  tree/trie.cpp
     https://judge.yosupo.jp/problem/aho_corasick
+
+    [関数の引数と返り値]
+      main() → int  Trie の節点数，親と接尾辞リンク，各単語の末端番号を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    Trie::Node
+      Node(int c_)  引数を節点の初期データにし，子のない状態から始める．
+
+    Trie
+      char_id(char ch) → int  文字 ch に対応する子の添字．
+      subtree_node_count(int node_id) → int  node_id 以下の節点数．
+      erase_path_common(const vector<int>& path) → void  削除する経路 path 上の通過数を減らす．
+      prune_useless_nodes(const vector<int>& path, const vector<int>& edge_chars) → void
+        未使用になった枝を path の末端から外す．
+      erase_accept_index(const string& word, int erase_index) → bool  word の受理リストの指定要素を消せたか．
+      Trie()  既定の初期状態を作る．
+      insert(const string& word, int word_id) → void  文字列 word を登録する．word_id は任意の識別番号．
+      insert(const string& word) → void  文字列 word を登録する．word_id は任意の識別番号．
+      erase(const string& word) → bool  word を 1 個削除できたか．word_id 指定時はその番号を消す．
+      erase(const string& word, int word_id) → bool  word を 1 個削除できたか．word_id 指定時はその番号を消す．
+      search(const string& word, bool prefix = false) → int
+        prefix が偽なら word と一致する件数，真なら word で始まる件数．
+      start_with(const string& prefix) → int  prefix で始まる登録文字列数．
+      word_count(const string& word) → int  word と一致する登録数．
+      count() → int  登録された単語数．
+      size() → int  使用中の節点数．
+      allocated_size() → int  確保した節点数．
+
+    AhoCorasick
+      AhoCorasick(const Trie<26, 'a'>& trie)  全単語を登録済みの trie から接尾辞リンクと遷移表を構築する．
 */
 
 #include <bits/stdc++.h>

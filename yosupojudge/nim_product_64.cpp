@@ -9,6 +9,20 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/number/test/nimber.test.cpp (MIT)
     https://judge.yosupo.jp/problem/nim_product_64
+
+    [関数の引数と返り値]
+      main() → int  64 bit ニム積を出力する．正常終了時は 0．
+
+    Nimber
+      Nimber(ull val = 0)  整数 val のビット列をニム数として保持する．
+      _rec(ull x, ull y) → ull  ニム積 x⊗y を小さいビット幅へ分割して求めた値．
+      operator bool() → bool  非零かどうか．
+      operator+ / operator- / operator*(const Nimber& x) → Nimber  ニム数の演算結果．
+      operator-() → Nimber  符号を反転した値．
+      operator+= / operator-= / operator*=(const Nimber& x) → Nimber&  左辺を更新してその参照を返す．
+      operator>>(IStream& is, Nimber& x) → IStream&  値を読み込んで入力ストリームを返す．
+      operator<<(OStream& os, const Nimber& x) → OStream&  値を出力して出力ストリームを返す．
+      operator== / operator!= / operator<(const Nimber& x) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

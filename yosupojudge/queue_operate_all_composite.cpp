@@ -7,6 +7,23 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/sliding-window-aggregation.cpp
     https://judge.yosupo.jp/problem/queue_operate_all_composite
+
+    [関数の引数と返り値]
+      main() → int  キューの更新を反映し，先頭から写像を順に適用した値を出力する．正常終了時は 0．
+      op(Affine f, Affine g) → Affine  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      identity() → Affine  恒等写像 x↦x．
+
+    SlideWindowAggregation
+      SlideWindowAggregation(F _f, T _i)  結合演算 _f と単位元 _i を持つ空のキューを作る．
+      push_s0(const T& x) → void  対応する側のスタックに x を積み集約値を更新する．
+      push_s1(const T& x) → void  対応する側のスタックに x を積み集約値を更新する．
+      transfer() → void  取り出し側へ要素を移し積を再構築する．
+      push(const T& x) → void  末尾に x を追加する．
+      pop() → void  先頭を取り除く．
+      query() → T  キューの全要素を先頭から演算 f で畳み込んだ値．
+
+    Affine
+      operator()(ll x) → ll  一次関数 ax+b の値．
 */
 
 #include <bits/stdc++.h>

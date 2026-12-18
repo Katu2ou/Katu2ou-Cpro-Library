@@ -7,6 +7,44 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp (LazyMontgomeryModInt), convolution/and-or-xor.cpp
     https://judge.yosupo.jp/problem/bitwise_xor_convolution
+
+    [関数の引数と返り値]
+      main() → int  添字の XOR ごとの積和を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    Bitwise_convolution
+      liner_map(const T& x, const T& y) → pair<T, T>  2 成分 x,y に変換行列を作用させた組．
+      kronecker_product(Vec vec) → Vec  vec の各ビット方向に線形変換を施した列．
+      conv_zero() → T  変換行列用の 0．
+      conv_one() → T  変換行列用の 1．
+      conv_neg() → T  変換行列用の −1．
+      and_map(VecType& vec) → auto  上位集合方向のゼータ変換．
+      and_map_inv(VecType& vec) → auto  上位集合方向のメビウス変換．
+      or_map(VecType& vec) → auto  部分集合方向のゼータ変換．
+      or_map_inv(VecType& vec) → auto  部分集合方向のメビウス変換．
+      xor_map(VecType& vec) → auto  Walsh–Hadamard 変換．
+      xor_map_inv(VecType& vec) → auto  逆 Walsh–Hadamard 変換．
+      convolution(const Vec& a, const Vec& b) → auto  指定の順変換・各点積・逆変換から得る a,b の畳み込み．
+      and_convolution(const Vec&a, const Vec&b) → auto  添字の AND ごとに積を合計した列．
+      xor_convolution(const Vec&a, const Vec&b) → auto  添字の XOR ごとに積を合計した列．
+      or_convolution(const Vec&a, const Vec&b) → auto  添字の OR ごとに積を合計した列．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

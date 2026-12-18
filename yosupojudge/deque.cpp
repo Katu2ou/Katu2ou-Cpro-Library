@@ -6,6 +6,9 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/deque
+
+    [関数の引数と返り値]
+      main() → int  両端の追加・削除を処理し，操作 4 x ごとに 0 始まり x 番目の値を出力する．正常終了時は 0．
 */
 
 #include <bits/stdc++.h>

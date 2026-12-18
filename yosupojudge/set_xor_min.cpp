@@ -8,6 +8,49 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  tree/binary-trie.cpp
     https://judge.yosupo.jp/problem/set_xor_min
+
+    [関数の引数と返り値]
+      main() → int  集合の要素と指定値の XOR の最小値を出力する．正常終了時は 0．
+
+    binary_trie::node
+      node()  既定の初期状態を作る．
+
+    binary_trie
+      mask_value() → U  下位 B ビットのマスク．
+      norm(U x) → U  x を B ビットに制限した値．
+      size_of(node* t) → int  部分木 t の要素数．空なら 0．
+      delete_tree(node* t) → void  t 以下の節点を解放する．
+      clone(node* t) → node*  t 以下を複製した根．
+      add(node* t, U val, int b = B - 1) → node*  ビット b から val を挿入した部分木の根．
+      sub(node* t, U val, int b = B - 1) → node*  ビット b から val を 1 個削除した部分木の根．
+      count_stored(node* t, U val, int b = B - 1) → int  内部表現 val の個数．
+      get_best_stored(node* t, U bias, bool maximize, int b = B - 1) → U  bias との XOR が最大または最小になる格納値．
+      kth_by_xor_stored(node* t, int k, U bias, int b = B - 1) → U  bias との XOR 順で k 番目の格納値．
+      count_less(node* t, U val, int b = B - 1) → int  部分木で val 未満の要素数．
+      count_leq(node* t, U val, int b = B - 1) → int  部分木で val 以下の要素数．
+      dfs_impl(node* t, U prefix, int depth, Go& go, F& f) → void
+        接頭辞 prefix と深さ depth を持ち，go で枝を選び f を呼ぶ．
+      binary_trie()  既定の初期状態を作る．
+      ~binary_trie()  保持している領域を解放する．
+      binary_trie(const binary_trie& other)  other の要素と遅延情報を複製する．
+      binary_trie(binary_trie&& other)  other の要素と遅延情報を複製する．
+      size() → int  要素数．
+      empty() → bool  空なら true．
+      insert(U val) → void  val を 1 個挿入する．
+      erase_one(U val) → bool  val を 1 個削除できたか．
+      erase(U val) → void  存在する val を 1 個削除する．
+      xor_all(U x) → void  全要素と x の XOR を取る．
+      min_element(U bias = 0) → U  bias との XOR を最小にする要素そのもの．
+      max_element(U bias = 0) → U  bias との XOR を最大にする要素そのもの．
+      lower_bound(U val) → int  val 未満の要素数．
+      upper_bound(U val) → int  val 以下の要素数．
+      operator[](int k) → U  小さい順に 0 始まりで k 番目の値．
+      kth_element(U x, int k) → U  x との XOR が小さい順で 0 始まり k 番目の要素そのもの．
+      count(U val, int D = B) → int  val と上位 D ビットが一致する要素数．D=B なら完全一致．
+      dfs(F f) → void  節点を深さ優先にたどり f を呼ぶ．go を渡すと探索する枝を選べる．
+      go(U, int, int)（dfs 内） → bool  全ての枝への移動を許す判定．
+      dfs(Go go, F f) → void  節点を深さ優先にたどり f を呼ぶ．go を渡すと探索する枝を選べる．
+      operator=(binary_trie other) → binary_trie&  左辺を更新してその参照を返す．
 */
 
 #include <bits/stdc++.h>

@@ -7,6 +7,12 @@
     頂点は 0 始まり．各辺を 1 回ずつ入力し，末尾の main() のように呼び出す．
     使用ライブラリ  graph/eulerian-trail.cpp
     https://judge.yosupo.jp/problem/eulerian_trail_directed
+
+    [関数の引数と返り値]
+      main() → int  有向オイラー路の有無と，存在時の頂点列・辺番号列を出力する．正常終了時は 0．
+      eulerian_trail(int n, const vector<pair<int, int>>& edges, bool directed, vector<int>* ids = nullptr) → vector<int>
+        directed で有向・無向を指定する．オイラー路の頂点列を返し，なければ空列．ids に辺番号も格納できる．
+      print(const vector<int>& a) → void  列の要素を空白区切りで出力する．
 */
 
 /*

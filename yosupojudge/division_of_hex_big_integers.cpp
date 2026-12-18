@@ -11,6 +11,178 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/math/bigint/addition_of_big_integers.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/division_of_hex_big_integers
+
+    [関数の引数と返り値]
+      main() → int  16 進の多倍長整数の商と余りを出力する．正常終了時は 0．
+
+    suisen::internal
+      convolution_naive(const vector<T>& a, const vector<T>& b) → vector<R>  係数を直接掛けて得る畳み込み．
+
+    suisen
+      arbitrary_mod_convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        任意の法に対応する a,b の畳み込み．
+      convolution_int(const vector<int>& a, const vector<int>& b) → vector<__uint128_t>
+        非負整数列 a,b の積の係数を 128 bit で復元した列．
+      check_nonnegative(int e)（convolution_int 内） → bool  入力 e が非負か．
+
+    suisen::unsigned_bigint
+      整数型などへの型変換演算子は，引数を取らずに指定した型の値を返す．
+      unsigned_bigint()  既定の初期状態を作る．
+      unsigned_bigint(T v)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      unsigned_bigint(const string& s)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      unsigned_bigint(const char* s)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      divmod(unsigned_bigint a, unsigned_bigint b) → pair<unsigned_bigint, unsigned_bigint>
+        b≠0 に対する a の b による (商, 余り)．商は 0 方向に丸める．
+      _check_leading_zeros() → void  不要な上位の零桁がないことを確認する．
+      _cut_leading_zeros() → void  上位の不要な零桁を取り除く．
+      _incr_assign(unsigned_bigint& a) → unsigned_bigint&  a を 1 増やした参照．
+      _decr_assign(unsigned_bigint& a) → unsigned_bigint&  a を 1 減らした参照．
+      _add_assign(unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint&  a に b を加えた参照．
+      _sub_assign(unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint&  a から b を引いた参照．
+      _cut(int l, int r) → unsigned_bigint  内部桁の区間 [l,r) を切り出した整数．
+      _build(const vector<T>& dat) → unsigned_bigint  内部の桁配列 dat から構築した整数．
+      _mul_naive(const unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint  筆算による a と b の積．
+      _mul_karatsuba(const unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint
+        Karatsuba 法による a と b の積．
+      _mul_fft(const unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint  高速畳み込みによる a と b の積．
+      _compare_powD(const unsigned_bigint& a, int k) → int  a と内部基数の k 乗の大小比較結果．
+      _powD(int k) → unsigned_bigint  内部基数の k 乗．
+      _divmod_int(const unsigned_bigint& a, const unsigned_bigint& b) → pair<unsigned_bigint, unsigned_bigint>
+        a を b で割った (商, 余り)．
+      _divmod_naive(unsigned_bigint& a, unsigned_bigint& b) → pair<unsigned_bigint, unsigned_bigint>
+        a を b で割った (商, 余り)．
+      _divmod_naive(const unsigned_bigint& a, const unsigned_bigint& b) → pair<unsigned_bigint, unsigned_bigint>
+        a を b で割った (商, 余り)．
+      _div_powD(int n, unsigned_bigint b) → unsigned_bigint  内部基数の n 乗を b で割った商．
+      _divmod(unsigned_bigint a, unsigned_bigint b) → pair<unsigned_bigint, unsigned_bigint>
+        a を b で割った (商, 余り)．
+      _to_string() → string  内部の桁配列を通常の表記に変換した文字列．
+      operator unsigned_bigint() → unsigned_bigint  指定した型に変換した値．
+      operator bool() → bool  非零かどうか．
+      operator== / operator!= / operator< / operator<= / operator> / operator>=(const unsigned_bigint& a, const unsigned_bigint& b) → bool
+        左右の値を比較した真偽値．
+      operator<<= / operator>>=(unsigned_bigint& a, int shamt) → unsigned_bigint&  左辺を更新してその参照を返す．
+      operator<< / operator>>(unsigned_bigint a, int shamt) → unsigned_bigint  指定量だけシフトした値．
+      operator++() → unsigned_bigint&  1 つ進める．前置なので更新後を返す．
+      operator++(int) → unsigned_bigint  1 つ進める．後置なので更新前を返す．
+      operator--() → unsigned_bigint&  1 つ戻す．前置なので更新後を返す．
+      operator--(int) → unsigned_bigint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/= / operator%=(unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint&
+        左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/ / operator%(const unsigned_bigint& a, const unsigned_bigint& b) → unsigned_bigint
+        非負の多倍長整数の演算結果．
+      operator __int128_t() → __int128_t  指定した型に変換した値．
+      operator string() → string  指定した型に変換した値．
+      operator>>(istream& in, unsigned_bigint& v) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& out, const unsigned_bigint& v) → ostream&  値を出力して出力ストリームを返す．
+
+    suisen::bigint
+      整数型などへの型変換演算子は，引数を取らずに指定した型の値を返す．
+      bigint()  既定の初期状態を作る．
+      bigint(T v)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      bigint(const string& s)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      bigint(const char* s)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      bigint(const unsigned_bigint& dat)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      bigint(unsigned_bigint&& dat)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      divmod(bigint a, bigint b) → pair<bigint, bigint>  b≠0 に対する a の b による (商, 余り)．商は 0 方向に丸める．
+      bigint(const unsigned_bigint& dat, bool neg)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      bigint(unsigned_bigint&& dat, bool neg)  数値・文字列・桁配列に対応する多倍長整数を作る．
+      fix_sign() → void  値 0 の負号を取り除く．
+      operator bigint() → bigint  指定した型に変換した値．
+      operator bool() → bool  非零かどうか．
+      operator== / operator!= / operator< / operator<= / operator> / operator>=(const bigint& a, const bigint& b) → bool
+        左右の値を比較した真偽値．
+      operator<<= / operator>>=(bigint& a, int shamt) → bigint&  左辺を更新してその参照を返す．
+      operator<< / operator>>(bigint a, int shamt) → bigint  指定量だけシフトした値．
+      operator+() → bigint  自身と同じ値．
+      operator-() → bigint  符号を反転した値．
+      operator++() → bigint&  1 つ進める．前置なので更新後を返す．
+      operator++(int) → bigint  1 つ進める．後置なので更新前を返す．
+      operator--() → bigint&  1 つ戻す．前置なので更新後を返す．
+      operator--(int) → bigint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/= / operator%=(bigint& a, const bigint& b) → bigint&
+        左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/ / operator%(const bigint& a, const bigint& b) → bigint
+        多倍長整数の演算結果．除算は 0 方向に丸める．
+      operator __int128_t() → __int128_t  指定した型に変換した値．
+      operator unsigned_bigint() → unsigned_bigint  指定した型に変換した値．
+      operator string() → string  指定した型に変換した値．
+      operator>>(istream& in, bigint& v) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& out, const bigint& v) → ostream&  値を出力して出力ストリームを返す．
+
+    atcoder::internal
+      bit_ceil(unsigned int n) → unsigned int  n 以上の最小の 2 べき．
+      countr_zero(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      countr_zero_constexpr(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+      butterfly(vector<mint>& a) → void  係数列をその場で数論変換する．
+      butterfly_inv(vector<mint>& a) → void  変換列をその場で逆変換する．長さによる除算は呼び出し側で行う．
+      convolution_naive(const vector<mint>& a, const vector<mint>& b) → vector<mint>  係数を直接掛けて得る畳み込み．
+      convolution_fft(vector<mint> a, vector<mint> b) → vector<mint>  高速変換による畳み込みの係数列．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::internal::fft_info
+      fft_info()  既定の初期状態を作る．
+
+    atcoder
+      convolution(vector<mint>&& a, vector<mint>&& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<T>& a, const vector<T>& b) → vector<T>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution_ll(const vector<long long>& a, const vector<long long>& b) → vector<long long>
+        a と b の整数畳み込み．各係数は long long に収まること．
 */
 
 #include <bits/stdc++.h>

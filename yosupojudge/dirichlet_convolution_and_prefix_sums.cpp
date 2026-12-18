@@ -13,6 +13,41 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/dirichlet_convolution_and_prefix_sums
+
+    [関数の引数と返り値]
+      main() → int  各商を上限としたディリクレ畳み込みの累積和を出力する．正常終了時は 0．
+      exec_block(ll n, F& f, vector<int>& xexist, vector<int>& yexist) → void
+        商が変化する区間ごとに処理 f を呼び出す．
+      mult(ll n, Dir<T>& a, Dir<T>& b) → Dir<T>  累積和表 a,b の表す数論的関数のディリクレ畳み込みの累積和表．
+      solve() → void  標準入力の数論的関数を処理し，指定された点での累積和を出力する．
+      idx(ll x)（exec_block 内） → int  引数 x に対応する商集合の圧縮添字．
+      exec(int x1, int x2, int y1, int y2, int z1, int z2)（mult 内） → void  区間ごとの寄与を積の累積和に加算する．
+
+    Dir
+      Dir()  既定の初期状態を作る．
+      Dir(ll n)  上限から整数商の集合を圧縮し，累積和を格納する領域を作る．
+      operator[](int i) → T&  圧縮添字の位置にある値への参照．
+      pref() → void  保持する値を累積和に変換する．
+      diff() → void  隣接差分で累積和を元に戻す．
+      idx(ll x) → int  引数 x の圧縮添字．
+      val(int id) → ll  添字 id に対応する商集合の値．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <iostream>

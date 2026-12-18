@@ -9,6 +9,15 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/linear_algebra_matrix/test/f2_intersection.test.cpp (MIT)
     https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces
+
+    [関数の引数と返り値]
+      main() → int  2 空間の共通部分の次元と基底を出力する．正常終了時は 0．
+      f2_intersection(const vector<int>& A, const vector<int>& B) → vector<int>
+        F₂ 上の基底 A,B が張る空間の共通部分の基底．
+
+    f2_vector_space
+      f2_vector_space()  既定の初期状態を作る．
+      add(Int x) → Int  x を基底で簡約した値．独立なら基底に加え，従属なら 0．
 */
 
 #include <bits/stdc++.h>

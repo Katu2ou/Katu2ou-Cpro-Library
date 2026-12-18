@@ -10,6 +10,40 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/string/run_enumerate/runenumerate.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/runenumerate
+
+    [関数の引数と返り値]
+      main() → int  連の個数と各連の周期・範囲を出力する．正常終了時は 0．
+
+    suisen::Run
+      Run()  既定の初期状態を作る．
+      Run(int period, int l, int r)  周期 period と半開区間 [l,r) を組にして保持する．
+      operator< / operator> / operator<= / operator>= / operator== / operator!=(const Run& r1, const Run& r2) → bool
+        左右の値を比較した真偽値．
+
+    suisen
+      run_enumerate(Container& s, typename Container::value_type sentinel = numeric_limits<typename Container::value_type>::min()) → vector<Run>
+        番兵 sentinel を利用して列挙した列 s の全ての連．
+      div_conq(auto div_conq, int l, int r)（run_enumerate 内） → vector<Run>  [l,r) を二分して境界をまたぐ連を探す．
+      add_ans(Run&& run)（run_enumerate 内） → void  候補 run を結果に登録する．
+
+    atcoder::internal
+      sa_naive(const vector<int>& s) → vector<int>  接尾辞を直接比較して作る接尾辞配列．
+      sa_doubling(const vector<int>& s) → vector<int>  比較長を倍にしながら作る接尾辞配列．
+      cmp(int x, int y)（sa_doubling 内） → bool  接尾辞の先頭と後半の順位を使った比較結果．
+      sa_is(const vector<int>& s, int upper) → vector<int>  文字値が 0 から upper の列 s の接尾辞配列．
+      induce(const vector<int>& lms)（sa_is 内） → void  LMS 位置の順から他の接尾辞の順を誘導し sa に書き込む．
+
+    atcoder
+      suffix_array(const vector<int>& s, int upper) → vector<int>
+        s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      suffix_array(const vector<T>& s) → vector<int>  s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      suffix_array(const string& s) → vector<int>  s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      lcp_array(const vector<T>& s, const vector<int>& sa) → vector<int>
+        接尾辞配列 sa で隣接する接尾辞どうしの最長共通接頭辞長．
+      lcp_array(const string& s, const vector<int>& sa) → vector<int>
+        接尾辞配列 sa で隣接する接尾辞どうしの最長共通接頭辞長．
+      z_algorithm(const vector<T>& s) → vector<int>  i 番目が s と s[i:] の最長共通接頭辞長となる列．
+      z_algorithm(const string& s) → vector<int>  i 番目が s と s[i:] の最長共通接頭辞長となる列．
 */
 
 #include <bits/stdc++.h>

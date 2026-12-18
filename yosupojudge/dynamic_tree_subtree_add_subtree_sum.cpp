@@ -8,6 +8,29 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum
+
+    [関数の引数と返り値]
+      main() → int  辺の変更と部分木加算を処理し，質問された部分木の和を出力する．正常終了時は 0．
+
+    Node
+      Node(unsigned priority, bool vertex, ll value)  引数を節点の初期データにし，子のない状態から始める．
+
+    EulerTourTree
+      EulerTourTree(const vector<ll>& a)  頂点の初期値 a から独立な木を作る．
+      size(Ptr p) → int  p 以下の列の長さ．空なら 0．
+      sum(Ptr p) → ll  p 以下の頂点値の和．空なら 0．
+      apply(Ptr p, ll d) → void  部分木 p の各頂点に d を加算する．
+      push(Ptr p) → void  p の遅延加算を子へ伝える．
+      pull(Ptr p) → void  p の長さ・和・親子関係を再計算する．
+      join(Ptr a, Ptr b) → Ptr  列 a の後に b を連結した根．
+      split(Ptr p, int k) → pair<Ptr, Ptr>  p を先頭 k 要素と残りに分けた 2 根．
+      locate(Ptr p) → pair<Ptr, int>  p がある (列の根, 列内の位置)．
+      rotate_to(Ptr x) → Ptr  x が先頭になるよう巡回列を回転した根．
+      add_arc(int u, int v) → Ptr  有向辺 u→v を表す節点を作って登録し，そのポインタを返す．
+      link(int u, int v) → void  別の木にある u,v を辺で結ぶ．
+      cut(int u, int v) → void  既存の辺 (u,v) を切る．
+      subtree(int v, int p, ll delta = 0) → ll  p を親とした v の部分木に delta を加えた後の和．
+      add_vertex(int v, ll delta) → void  頂点 v だけに delta を加える．
 */
 
 #include <bits/stdc++.h>

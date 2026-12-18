@@ -9,6 +9,17 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/string/test/lyndon.test.cpp (MIT)
     https://judge.yosupo.jp/problem/lyndon_factorization
+
+    [関数の引数と返り値]
+      main() → int  Lyndon 分解の境界位置列を出力する．正常終了時は 0．
+      lyndon_factorization(const vector<T>& S) → vector<pair<int, int>>  Lyndon 分解した各語の (開始位置, 長さ) の列．
+      lyndon_factorization(const string& s) → vector<pair<int, int>>  Lyndon 分解した各語の (開始位置, 長さ) の列．
+      longest_lyndon_prefixes(const String& s, const LCPLENCallable& lcp) → vector<int>
+        lcp を利用して求めた s の各接尾辞の最長 Lyndon 接頭辞長．
+      run_enumerate(String s) → vector<tuple<int, int, int>>  s の連の (最小周期, 左端, 右端) の列．右端は含まない．
+      enumerate_lyndon_words(int k, int n) → vector<vector<int>>
+        k 文字のアルファベットで長さ条件 n を満たす Lyndon 語の列．
+      gen(int t, int p)（enumerate_lyndon_words 内） → void  位置 t と周期 p から語を延長して結果に追加する．
 */
 
 #include <bits/stdc++.h>

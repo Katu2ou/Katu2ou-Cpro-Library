@@ -12,6 +12,58 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/number_theory/discrete_logarithm_fixed_mod/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/discrete_logarithm_fixed_mod
+
+    [関数の引数と返り値]
+      main() → int  固定した原始根を底とする各入力の離散対数を出力する．正常終了時は 0．
+      qpow(T x, U y, const T& mul_iden = 1) → T  mul_iden を乗法単位元として求める x の y 乗．
+      operator<<(ostream& out, __u128 x) → ostream&  値を出力して出力ストリームを返す．
+      operator<<(ostream& out, __i128 x) → ostream&  値を出力して出力ストリームを返す．
+
+    numtheo::ModIntBase
+      set_mod(val_t p) → void  法を設定する．変更前の値は再利用しない．
+      mod() → val_t  現在の法．
+      ModIntBase()  既定の初期状態を作る．
+      ModIntBase(T v, bool need_mod = true)  指定した整数から剰余類を作る．
+      read_by_mod() → void  入力の 10 進整数を読みながら剰余に変換して自身に代入する．
+      value() → val_t  通常の整数表示に戻した非負の剰余．
+      operator>>(istream& in, Derived& x) → istream&  値を読み込んで入力ストリームを返す．
+      operator+ / operator- / operator*(Derived x) → Derived  法の下での演算結果．
+      operator+= / operator-= / operator*=(Derived x) → Derived&  左辺を更新してその参照を返す．
+      operator-() → Derived  符号を反転した値．
+      operator== / operator!=(Derived x, Derived y) → bool  左右の値を比較した真偽値．
+
+    ds
+      hash64(u64 x) → u64  キー x を混合した 64 bit ハッシュ値．
+      hash(T x) → u64  キー x を混合した 64 bit ハッシュ値．
+
+    ds::hash_table
+      id(u64 x) → u32  x に対応する初期バケット番号．
+      key_pos(key_t k) → u32  キー k の格納位置または挿入位置．
+      hash_table()  既定の初期状態を作る．
+      size() → u32  要素数．
+      exists(key_t k) → bool  キー k が存在するか．
+      operator[](key_t k) → val_t&  キー k の値への参照．未登録なら要素を作る．
+
+    numtheo
+      miller_rabin(T x) → bool  x が素数か．
+      pollard_rho(T x) → T  x の非自明な因子を探索した値．
+      f(MI _x)（pollard_rho 内） → MI  ρ 法の反復写像による次の値．
+      prime_factors(T x, vector<T>& ret) → void
+        x の素因数を求める．ret を渡す版はそこに格納し，戻り値のある版は指数との組を返す．
+      prime_factors(T x) → vector<pair<T, u32>>
+        x の素因数を求める．ret を渡す版はそこに格納し，戻り値のある版は指数との組を返す．
+      phi(T x) → T  x 以下で x と互いに素な正整数の個数．
+      dis_log(ModIntPr<P, _64> a, ModIntPr<P, _64> b) → optional<conditional_t<_64, u64, u32>>
+        a^k=b を満たす指数．解なしは nullopt．
+      dis_logs(ModIntPr<P, _64> a, const vector<ModIntPr<P, _64>>& b) → vector<optional<conditional_t<_64, u64, u32>>>
+        複数の離散対数の解を入力順に並べた列．解なしの要素は nullopt．
+      euler_sieve(u32 N) → void  N までを線形篩で前計算する．
+      fast_ln_preproc(ModIntPr<P, _64> g) → void  原始根 g を底とする離散対数表を用意する．
+      fast_dis_ln(ModIntPr<P, _64> x) → conditional_t<_64, u64, u32>  前計算した底での x の離散対数．
+
+    farey_tech_hpp::aux
+      preproc() → void  離散対数の計算用に分数近似の情報を前計算する．
+      get(val_t x) → pair<u32, i32>  x に対応する分数近似用の係数の組．
 */
 
 #include <iostream>

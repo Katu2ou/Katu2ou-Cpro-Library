@@ -9,6 +9,62 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/number/tetration_mod/tetration_mod.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/tetration_mod
+
+    [関数の引数と返り値]
+      main() → int  べき塔を指定した法で割った余りを出力する．正常終了時は 0．
+
+    suisen::internal::montgomery::Montgomery
+      Montgomery()  既定の初期状態を作る．
+      Montgomery(Int N)  法 N に対する還元用定数を前計算する．
+      make(Int t) → Int  t を Montgomery 表現に直した値．
+      reduce(DInt T) → Int  T を基数 R で Montgomery 還元した値．
+      add(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      sub(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      mul(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      div(Int A, Int B) → Int  Montgomery 表現の A と B の和・差・積・商のうち対応する値．
+      pow(Int A, long long b) → Int  Montgomery 表現の A の b 乗．
+      divR(DInt t) → Int  t を基数 R で割った商．
+      modR(DInt t) → Int  t を R で割った余り．
+      calcN2(Int N) → Int  法 N と基数から求めた還元・変換用定数．
+      calcR2(Int N, Int N2) → Int  法 N と基数から求めた還元・変換用定数．
+      calcRR(Int N) → Int  法 N と基数から求めた還元・変換用定数．
+
+    suisen::miller_rabin::internal
+      miller_rabin(uint64_t n) → bool  素数判定の結果．
+
+    suisen::miller_rabin
+      is_prime(T n) → bool  引数が素数か．
+
+    suisen::internal::sieve
+      mask_to_index(const uint8_t bits) → uint8_t  1 ビットだけ立ったマスクのビット位置．
+
+    suisen::SimpleSieve
+      SimpleSieve()  既定の初期状態を作る．
+      prime_list(unsigned int max_val = N) → vector<int>  max_val までの素数の列．
+      is_prime(const unsigned int p) → bool  引数が素数か．
+
+    suisen::Sieve
+      Sieve()  既定の初期状態を作る．
+      is_prime(const unsigned int p) → bool  引数が素数か．
+      prime_factor(const unsigned int p) → int  与えた数の素因子の一つ．
+      factorize(unsigned int n) → vector<pair<int, int>>  素因数と指数の組の列．
+      divisors(unsigned int n) → vector<int>  n の正の約数の列．
+
+    suisen::fast_factorize::internal
+      floor_log2(T n) → int  正整数の 2 を底とする対数の床．
+      pollard_rho(const T n) → T  合成数の真の約数を探索した結果．
+      f(T x)（pollard_rho 内） → T  ρ 法の反復写像を 1 回適用した値．
+
+    suisen::fast_factorize
+      factorize(T n) → vector<pair<T, int>>  素因数と指数の組の列．
+
+    suisen::internal::tetration_mod
+      saturation_pow(int a, int b) → int  a^b を上限で打ち切った値．
+      saturation_tetration(int a, int b) → int  a の高さ b のべき塔を上限で打ち切った値．
+      pow_mod(int a, int b, int m) → int  a^b mod m．
+
+    suisen
+      tetration_mod(int a, int b, int m) → int  底 a，高さ b のべき塔を m で割った余り．
 */
 
 #include <bits/stdc++.h>

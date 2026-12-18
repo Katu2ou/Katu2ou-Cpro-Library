@@ -8,6 +8,26 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  geometry/geometry-integer.cpp
     https://judge.yosupo.jp/problem/minimum_enclosing_circle
+
+    [関数の引数と返り値]
+      main() → int  各点が最小包含円の円周上にあるかを表すビット列を出力する．正常終了時は 0．
+      dot(const Point& a, const Point& b) → i64  2 ベクトルの内積．
+      cross(const Point& a, const Point& b) → i64  2 ベクトルの外積の符号付き成分．
+      det(const Point& a, const Point& b, const Point& c) → i64  (b−a) と (c−a) の外積．正なら反時計回り．
+      diameter(Point a, Point b) → Circle  a,b を直径の両端とする円．
+      circumcircle(Point a, Point b, Point c) → Circle  3 点 a,b,c の外接円．
+      minimum_circle(vector<Point> p) → Circle  点群 p を全て含む最小の円．
+
+    Point
+      operator== / operator<(const Point& o) → bool  左右の値を比較した真偽値．
+
+    Line
+      Line()  既定の初期状態を作る．
+      Line(Point a, Point b)  傾きと切片から一次関数を作る．
+
+    Circle
+      norm(Point a) → wide  中心と点 a の距離の二乗に分母の二乗を掛けた値．
+      sign(Point a) → wide  点 a が円の外なら正，円周上なら 0，内側なら負となる差．
 */
 
 #include <bits/stdc++.h>

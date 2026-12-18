@@ -13,6 +13,102 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum
+
+    [関数の引数と返り値]
+      main() → int  更新後の指定根への経路の合成値の総和を出力する．正常終了時は 0．
+      vertex(const Info& i) → Path  頂点 i 単独のパス情報．
+      compress(const Path& p, const Path& c) → Path  親側 p と子側 c を縦につないだパス情報．
+      rake(const Point& a, const Point& b) → Point  独立した枝 a,b を横にまとめた情報．
+      add_edge(const Path& a) → Point  パス a を親から見た枝の情報に変換したもの．
+      add_vertex(const Point& a, const Info& i) → Path  枝の集約値 a と頂点情報 i から作るパス情報．
+
+    DynamicRerootingImpl::SplayTreeforDashedEdge::Node
+      Node(const Point& _key)  引数を節点の初期データにし，子のない状態から始める．
+
+    DynamicRerootingImpl::SplayTreeforDashedEdge
+      SplayTreeforDashedEdge()  既定の初期状態を作る．
+      rotr(NP t) → void  節点 t を右回転する．
+      rotl(NP t) → void  節点 t を左回転する．
+      update(NP t) → void  t の子から集約値を再計算する．
+      get_right(NP t) → NP  t 以下の最も右の節点．
+      alloc(const Point& v) → NP  指定された初期情報から作った新しい節点．
+      splay(NP t) → void  t を補助木の根にする．
+      insert(NP t, const Point& v) → NP  t に値 v を挿入した木の根．
+      erase(NP t) → NP  t を除いた木の根．
+
+    DynamicRerootingImpl::TopTree::Node
+      is_root() → bool  補助木の根かどうか．
+      Node(const Info _info)  引数を節点の初期データにし，子のない状態から始める．
+
+    DynamicRerootingImpl::TopTree
+      toggle(NP t) → void  t の向きを反転する．
+      rotr(NP t) → void  節点 t を右回転する．
+      rotl(NP t) → void  節点 t を左回転する．
+      TopTree()  既定の初期状態を作る．
+      push(NP t) → void  t の反転情報を子に伝える．
+      push_rev(NP t) → void  t の反転情報を子に伝える．
+      update(NP t) → void  t の子から集約値を再計算する．
+      splay(NP t) → void  t を補助木の根にする．
+      expose(NP t) → NP  根から指定節点までを優先パスにし，最後に処理した節点を返す．
+      link(NP child, NP parent) → void  第 1 引数の木を第 2 引数の節点の下につなぐ．
+      cut(NP child) → void  指定した辺を切る．1 引数ならその節点と親を切り離す．
+      evert(NP t) → void  指定節点を木の根にする．
+      alloc(const Info& info) → NP  指定された初期情報から作った新しい節点．
+      is_connected(NP u, NP v) → bool  2 頂点が同じ木に属するか．
+      lca(NP u, NP v) → NP  2 頂点の最近共通祖先．
+      set_key(NP t, const Info& v) → void  t の情報を v に更新する．
+      query(NP u) → Path  u を根とした木全体の DP 結果．
+      query_subtree(NP root, NP u) → Path  root を根としたときの u 以下の部分木の DP 結果．
+
+    DynamicRerootingImpl::DynamicRerooting
+      DynamicRerooting(int _n, const vector<Info>& info)  _n 個の頂点と初期情報 info で動的な木を初期化する．
+      add_edge(int u, int v) → void  別の木の u,v を結ぶ．
+      del_edge(int u, int v) → void  辺 (u,v) を削除する．
+      get_info(int u) → Info  頂点 u の現在の情報．
+      set_info(int u, const Info& info) → void  頂点 u の情報を info に更新する．
+      query(int u) → Path  u を根とした木全体の DP 結果．
+      query_subtree(int root, int u) → Path  root を根としたときの u 以下の部分木の DP 結果．
+
+    fastio::Pre
+      Pre()  既定の初期状態を作る．
+
+    fastio
+      load() → void  入力バッファを補充する．
+      flush() → void  出力バッファを標準出力に書き出す．
+      skip_space() → void  次の空白以外の文字まで進める．
+      single_read(char& c) → void  1 要素を読み参照先に格納する．
+      single_read(string& S) → void  1 要素を読み参照先に格納する．
+      single_read(T& x) → void  1 要素を読み参照先に格納する．
+      rd() → void  引数の変数に順番に入力する．引数なしで再帰を終える．
+      rd(Head& head, Tail &...tail) → void  引数の変数に順番に入力する．引数なしで再帰を終える．
+      single_write(const char& c) → void  1 要素を出力バッファに書く．
+      single_write(const bool& b) → void  1 要素を出力バッファに書く．
+      single_write(const string& S) → void  1 要素を出力バッファに書く．
+      single_write(const char* p) → void  1 要素を出力バッファに書く．
+      single_write(const T& _x) → void  1 要素を出力バッファに書く．
+      wt() → void  各引数を順に出力する．引数なしで再帰を終える．
+      wt(const Head& head, const Tail &...tail) → void  各引数を順に出力する．引数なしで再帰を終える．
+      wtn(const Args &...x) → void  引数を順に出力し最後に改行する．
+
+    fastio::Dummy
+      Dummy()  既定の初期状態を作る．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 /**

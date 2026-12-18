@@ -7,6 +7,23 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  geometry/geometry-integer.cpp
     https://judge.yosupo.jp/problem/static_convex_hull
+
+    [関数の引数と返り値]
+      main() → int  凸包の頂点数と反時計回りの頂点列を出力する．正常終了時は 0．
+      dot(const Point& a, const Point& b) → i64  2 ベクトルの内積．
+      cross(const Point& a, const Point& b) → i64  2 ベクトルの外積の符号付き成分．
+      det(const Point& a, const Point& b, const Point& c) → i64  (b−a) と (c−a) の外積．正なら反時計回り．
+      convex_hull(vector<Point> pts, bool include_collinear = false) → vector<Point>
+        点群 pts の凸包の頂点列．include_collinear で辺上の点も残す．
+      should_pop(const Point& a, const Point& b, const Point& c)（convex_hull 内） → bool
+        3 点 a,b,c の向きから中間点 b を取り除くかどうか．
+
+    Point
+      operator== / operator<(const Point& o) → bool  左右の値を比較した真偽値．
+
+    Line
+      Line()  既定の初期状態を作る．
+      Line(Point a, Point b)  傾きと切片から一次関数を作る．
 */
 
 #include <bits/stdc++.h>

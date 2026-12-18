@@ -5,6 +5,10 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/aplusb
+
+    [関数の引数と返り値]
+      main() → int  整数 a,b の和を出力する．正常終了時は 0．
+      add(ll a, ll b) → ll  2 整数 a,b の和．
 */
 
 #include <bits/stdc++.h>

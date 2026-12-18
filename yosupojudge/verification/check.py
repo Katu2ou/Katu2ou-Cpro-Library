@@ -3,6 +3,16 @@
 python3 verification/check.py /path/to/library-checker-problems [problem ...]
 Pass --full to also generate and test every official case for the selected problems.
 """
+# [関数の引数と返り値]
+# digest(path) は path のファイル全体の SHA-256 を 16 進文字列で返す．
+# compile_cpp(source, dest, *options) は追加オプション付きで source をコンパイルして dest に保存する．
+#   返り値は None．失敗時は例外を送出する．
+# cases_for(obj, problem, tmp) は問題設定 obj と問題ディレクトリ problem から入力ファイルのパスを順に生成する．
+#   --full 時の一時生成先は tmp．生成したファイルは次の反復で削除する．
+# check(name, tmp) は問題 ID name の解答を作業用ディレクトリ tmp で検証して結果を記録する．
+#   返り値は None．キャッシュが有効な場合は省略し，失敗時は例外を送出する．
+# run(name) は一時ディレクトリを用意して check を呼び，正常終了なら True，例外時は False を返す．
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib

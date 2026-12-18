@@ -8,6 +8,24 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  geometry/geometry-integer.cpp
     https://judge.yosupo.jp/problem/count_points_in_triangle
+
+    [関数の引数と返り値]
+      main() → int  各三角形の内部の点数を出力する．正常終了時は 0．
+      dot(const Point& a, const Point& b) → i64  2 ベクトルの内積．
+      cross(const Point& a, const Point& b) → i64  2 ベクトルの外積の符号付き成分．
+      det(const Point& a, const Point& b, const Point& c) → i64  (b−a) と (c−a) の外積．正なら反時計回り．
+
+    Point
+      operator== / operator<(const Point& o) → bool  左右の値を比較した真偽値．
+
+    Line
+      Line()  既定の初期状態を作る．
+      Line(Point a, Point b)  傾きと切片から一次関数を作る．
+
+    TriangleCounter
+      TriangleCounter(const vector<Point>& p, const vector<Point>& b)
+        三角形の候補点 p の各有向辺について，左側にある b の点集合を作る．
+      count(int i, int j, int k) → int  頂点 i,j,k から作る三角形の内部の点数．境界は除き，退化時は 0．
 */
 
 #include <bits/stdc++.h>

@@ -7,6 +7,12 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/st_numbering
+
+    [関数の引数と返り値]
+      main() → int  st 番号付けの可否と可能な場合の頂点番号列を出力する．正常終了時は 0．
+      st_numbering(const vector<vector<int>>& g, int s, int t) → vector<int>
+        s を先頭，t を末尾とする各頂点の番号．構成不能なら空列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

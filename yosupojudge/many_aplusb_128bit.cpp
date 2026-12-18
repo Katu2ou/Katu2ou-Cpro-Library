@@ -6,6 +6,11 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/many_aplusb_128bit
+
+    [関数の引数と返り値]
+      main() → int  各テストケースの 128 bit 整数の和を 10 進でを出力する．正常終了時は 0．
+      parse128(const string& s) → i128  10 進表記 s を符号付き 128 bit 整数に直した値．
+      decimal(i128 x) → string  整数 x の 10 進文字列．
 */
 
 #include <bits/stdc++.h>

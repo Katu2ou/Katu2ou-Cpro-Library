@@ -10,6 +10,48 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/graph/edge_coloring_of_bipartite_graph/bipartite_edge_coloring.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/bipartite_edge_coloring
+
+    [関数の引数と返り値]
+      main() → int  必要な色数と各辺の色番号を出力する．正常終了時は 0．
+
+    suisen::BipartiteMatching
+      BipartiteMatching()  既定の初期状態を作る．
+      BipartiteMatching(int n, int m)  左 n 頂点，右 m 頂点の二部グラフを作る．
+      add_edge(int fr, int to) → void  左 fr と右 to を結ぶ．
+      solve() → int  最大マッチングの辺数を返し対応を保存する．
+      bfs()（solve 内） → bool  未対応頂点から層を作り，増加路の候補があるかを返す．
+      dfs(auto dfs, const int r)（solve 内） → bool  右頂点 r から増加路をたどり対応を更新できたか．
+      max_matching() → vector<pair<int, int>>  最大マッチングの (左頂点, 右頂点) の列．
+      min_edge_cover() → vector<pair<int, int>>  最小辺被覆をなす辺の列．
+      min_vertex_cover() → vector<int>  最小頂点被覆の頂点列．右頂点番号には左の頂点数を加える．
+      max_independent_set() → vector<int>  最大独立集合の頂点列．右頂点は左頂点の後に続けて番号を付ける．
+      left_size() → int  左側の頂点数．
+      right_size() → int  右側の頂点数．
+      size() → pair<int, int>  (左頂点数, 右頂点数)．
+      right(int l) → int  左頂点 l と対応する右頂点．未対応なら ABSENT．
+      left(int r) → int  右頂点 r と対応する左頂点．未対応なら ABSENT．
+      graph() → auto  左から右への隣接リスト．
+      reversed_graph() → vector<vector<int>>  右から左への隣接リスト．
+
+    suisen::EdgeColoringOfBipartiteGraph
+      EdgeColoringOfBipartiteGraph(int l = 0, int r = 0)  左 l 頂点，右 r 頂点を用意する．
+      add_edge(int u, int v) → void  左 u と右 v を結ぶ辺を追加する．
+      solve() → pair<int, vector<int>>  (必要色数, 辺の追加順の色番号列)．
+      solve_regular(const int n, const int k, const vector<pair<int, int>>& edges, const int color_offset = 0) → vector<int>
+        両側 n 頂点の k 正則グラフを color_offset から彩色した結果．
+      dfs(auto dfs, int u, int id)（solve_regular 内） → void  頂点 u から未処理辺をたどり交互に辺を振り分ける．
+      contract(const vector<int>& deg, const int k) → pair<int, vector<int>>
+        次数 deg を基に上限 k まで頂点をまとめた (頂点数, 縮約先の列)．
+
+    atcoder::dsu
+      dsu()  既定の初期状態を作る．
+      dsu(int n)  n 個の独立な集合を作る．
+      merge(int a, int b) → int  a,b を含む集合を併合し代表を返す．
+      same(int a, int b) → bool  a,b が同じ集合か．
+      leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
+      size(int a) → int  a が属する集合の要素数．
+      groups() → vector<vector<int>>  連結成分ごとの要素列．
+      _leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
 */
 
 #include <bits/stdc++.h>

@@ -8,6 +8,26 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/graph-template.cpp, graph/lowlink.cpp
     https://judge.yosupo.jp/problem/biconnected_components
+
+    [関数の引数と返り値]
+      main() → int  各二重頂点連結成分の頂点数と頂点列を出力する．正常終了時は 0．
+      biconnected(const WGraph<int>& g) → vector<vector<int>>  隣接リスト g の二重頂点連結成分ごとの頂点列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+      dfs(auto&& self, int u)（biconnected 内） → void  u から DFS し成分の境界でスタックから頂点を取り出す．
+
+    Edge
+      Edge()  既定の初期状態を作る．
+      Edge(int _to)  端点と指定された重み・辺番号を保持する．
+      Edge(int _to, T _cost)  端点と指定された重み・辺番号を保持する．
+      Edge(int _from, int _to, int _index)  端点と指定された重み・辺番号を保持する．
+      Edge(int _from, int _to, int _index, T _cost)  端点と指定された重み・辺番号を保持する．
+      operator<(const Edge<T>& other) → bool  左右の値を比較した真偽値．
+      operator=(const int& x) → Edge&  左辺を更新してその参照を返す．
+      operator int() → int  辺の行き先となる頂点番号．
+
+    LowLink
+      LowLink(const WGraph<T>& G_)  グラフ G_ の訪問順・lowlink・橋・関節点の情報を構築する．
+      dfs(int id, int k, int par) → int  親 par から id に順番 k で入り，探索後の次の訪問番号を返す．
 */
 
 #include <bits/stdc++.h>

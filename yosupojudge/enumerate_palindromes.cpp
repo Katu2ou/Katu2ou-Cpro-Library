@@ -7,6 +7,11 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  string/manacher.cpp
     https://judge.yosupo.jp/problem/enumerate_palindromes
+
+    [関数の引数と返り値]
+      main() → int  各中心での最長回文の長さを出力する．正常終了時は 0．
+      manacher(string& u) → vector<int>  u の各文字と文字間を中心にした最長回文の半径列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

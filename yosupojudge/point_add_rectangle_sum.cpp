@@ -9,6 +9,47 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/fenwick_tree/fenwick_tree_2d_sparse/point_add_rectangle_sum.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/point_add_rectangle_sum
+
+    [関数の引数と返り値]
+      main() → int  一点加算を反映した長方形内の重みの和を出力する．正常終了時は 0．
+
+    suisen::internal::FenwickTreeBase
+      FenwickTreeBase()  既定の初期状態を作る．
+      FenwickTreeBase(index_t n)  長さまたは初期列に従って区間集約用の配列を構築する．
+      size() → int  配列の要素数．
+      add(index_t i, T v) → void  添字 i の値に v を加える．
+      sum(index_t l, index_t r) → T  半開区間 [l,r) の総和．
+      operator[](int i) → auto  指定位置の値を読み書きする代理オブジェクト．
+      operator()(int l, int r) → T  区間 [l,r) の和．
+      get_internal_container() → Container&  部分和を持つ内部配列への参照．
+      FenwickTreeBase(index_t n, Args &&...args)  長さまたは初期列に従って区間集約用の配列を構築する．
+      sum(int r) → T  [0,r) の和．
+      operator T() → T  指定した型に変換した値．
+      operator++() → auto&  1 つ進める．前置なので更新後を返す．
+      operator--() → auto&  1 つ戻す．前置なので更新後を返す．
+      operator+= / operator-= / operator*= / operator/= / operator%= / operator =(T val) → auto&
+        左辺を更新してその参照を返す．
+
+    suisen::FenwickTree
+      FenwickTree()  既定の初期状態を作る．
+      FenwickTree(int n)  長さまたは初期列に従って区間集約用の配列を構築する．
+      FenwickTree(vector<T>&& a)  長さまたは初期列に従って区間集約用の配列を構築する．
+      FenwickTree(const vector<T>& a)  長さまたは初期列に従って区間集約用の配列を構築する．
+
+    suisen::FenwickTree2DSparse
+      FenwickTree2DSparse()  既定の初期状態を作る．
+      FenwickTree2DSparse(int x_num)  x_num を使って座標登録用の領域を用意する．
+      add_point(int x, int y) → void  更新する座標 (x,y) を事前登録する．
+      build() → void  登録点の座標を圧縮し内部の木を構築する．
+      sum(int l, int r, int d, int u) → T  長方形 [l,r)×[d,u) の和．l 省略時は x<r が対象．
+      operator()(int l, int r, int d, int u) → T  長方形 [l,r)×[d,u) の和．l 省略時は x<r が対象．
+      get(int x, int y) → T  点 (x,y) の値．
+      add(int x, int y, const T& val) → void  点 (x,y) に val を加える．
+      apply(int x, int y, F&& f) → void  点 (x,y) の値に関数 f を適用する．
+      set(int x, int y, const T& val) → void  点 (x,y) を val に置き換える．
+      comp_x(int x) → int  x の圧縮添字．
+      comp_y(int k, int y) → int  内部配列 k での y の圧縮添字．
+      sum(int r, int d, int u) → T  長方形 [l,r)×[d,u) の和．l 省略時は x<r が対象．
 */
 
 #include <bits/stdc++.h>

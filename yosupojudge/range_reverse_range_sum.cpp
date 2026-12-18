@@ -9,6 +9,219 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/bbst/reversible_implicit_treap_segtree/range_reverse_range_sum.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/range_reverse_range_sum
+
+    [関数の引数と返り値]
+      main() → int  区間反転を反映した区間和を出力する．正常終了時は 0．
+      op(long long x, long long y) → long long  x と y の和．
+      e() → long long  加算の単位元 0．
+      toggle(long long x) → long long  順序を反転しても変化しない和 x．
+
+    suisen::ptr32
+      ptr32()  既定の初期状態を作る．
+      ptr32(int ptr)  参照先をプール内の添字で表す．
+      ptr32(nullptr_t)  参照先をプール内の添字で表す．
+      is_not_null() → bool  有効な節点を指すか．
+      is_null() → bool  空のポインタか．
+      alloc(Args &&...args) → ptr32  指定引数で作った節点への参照．
+      dealloc(ptr32 p) → void  p の領域を再利用可能にする．
+      dealloc_all(bool shrink) → void  全領域を解放し shrink に応じて容量も縮める．
+      reserve(size_t capacity) → void  指定要素数分の領域を予約する．
+      operator*() → object_type&  参照先へのアクセス．
+      operator->() → object_type*  参照先へのアクセス．
+      operator bool() → bool  有効な参照かどうか．
+      operator int() → int  指定した型に変換した値．
+      operator== / operator!= / operator< / operator<= / operator> / operator>=(const ptr32& l, const ptr32& r) → bool
+        左右の値を比較した真偽値．
+
+    suisen::internal::implicit_treap::ReversibleNode
+      random_priority() → priority_type  平衡化に使う乱数の優先度．
+      ReversibleNode(const value_type val = {})  引数を節点の初期データにし，子のない状態から始める．
+      reserve(size_type capacity) → void  指定要素数分の領域を予約する．
+      value(node_pointer t) → value_type&  節点 t の値への参照．
+      set_value(node_pointer t, const value_type& new_val) → value_type  t の値を変更して元の値を返す．
+      empty(node_pointer t) → bool  空なら true．
+      size(node_pointer t) → size_type&  部分木 t の要素数への参照．
+      safe_size(node_pointer t) → size_type  部分木 t の要素数．空なら 0．
+      priority(node_pointer t) → priority_type&  t の優先度への参照．
+      set_priority(node_pointer t, priority_type new_priority) → void  優先度を設定する．
+      child0(node_pointer t) → node_pointer&  左の子への参照．
+      child1(node_pointer t) → node_pointer&  右の子への参照．
+      child(node_pointer t, bool b) → node_pointer&  b で指定した側の子への参照．
+      set_child0(node_pointer t, node_pointer cid) → node_pointer  左の子を差し替えて元の子を返す．
+      set_child1(node_pointer t, node_pointer cid) → node_pointer  右の子を差し替えて元の子を返す．
+      set_child(node_pointer t, bool b, node_pointer cid) → node_pointer  b 側の子を入れ替えて元の子を返す．
+      reversed(node_pointer t) → bool&  t の反転フラグへの参照．
+      update(node_pointer t) → node_pointer  t のサイズと関連情報を再計算して t を返す．
+      push(node_pointer t) → void  反転を子へ伝える．
+      empty_node() → node_pointer  空の木を表すポインタ．
+      delete_tree(node_pointer t) → void  t 以下の節点を解放する．
+      build(Args &&... args) → node_pointer  初期列から構築した木の根．
+      split(node_pointer t, size_type k) → pair<node_pointer, node_pointer>
+        指定位置で木を 2 個または 3 個に分けた根の組．
+      split(node_pointer t, size_type l, size_type r) → tuple<node_pointer, node_pointer, node_pointer>
+        指定位置で木を 2 個または 3 個に分けた根の組．
+      split_binary_search(node_pointer t, const Predicate& f) → pair<node_pointer, node_pointer>
+        探索条件の境界で分割した 2 根．
+      split_lower_bound(node_pointer t, const value_type& target, const Compare& comp) → pair<node_pointer, node_pointer>
+        探索条件の境界で分割した 2 根．
+      split_upper_bound(node_pointer t, const value_type& target, const Compare& comp) → pair<node_pointer, node_pointer>
+        探索条件の境界で分割した 2 根．
+      merge(node_pointer tl, node_pointer tr) → node_pointer  左から順に結合した列の根．
+      merge(node_pointer tl, node_pointer tm, node_pointer tr) → node_pointer  左から順に結合した列の根．
+      insert_impl(node_pointer t, size_type k, node_pointer new_node) → node_pointer
+        指定位置または端に要素を加えた根．
+      insert(node_pointer t, size_type k, Args &&...args) → node_pointer  指定位置または端に要素を加えた根．
+      push_front(node_pointer t, Args &&...args) → node_pointer  指定位置または端に要素を加えた根．
+      push_back(node_pointer t, Args &&...args) → node_pointer  指定位置または端に要素を加えた根．
+      insert_binary_search_impl(node_pointer t, const Predicate& f, node_pointer new_node) → pair<node_pointer, size_type>
+        条件の境界に挿入した (根, 挿入位置)．
+      insert_binary_search(node_pointer t, const Predicate& f, Args &&...args) → pair<node_pointer, size_type>
+        条件の境界に挿入した (根, 挿入位置)．
+      insert_lower_bound(node_pointer t, const value_type& v, Compare comp) → pair<node_pointer, size_type>
+        条件の境界に挿入した (根, 挿入位置)．
+      insert_upper_bound(node_pointer t, const value_type& v, Compare comp) → pair<node_pointer, size_type>
+        条件の境界に挿入した (根, 挿入位置)．
+      erase(node_pointer t, size_type k) → pair<node_pointer, value_type>  指定位置または端を削除した (根, 元の値)．
+      pop_front(node_pointer t) → pair<node_pointer, value_type>  指定位置または端を削除した (根, 元の値)．
+      pop_back(node_pointer t) → pair<node_pointer, value_type>  指定位置または端を削除した (根, 元の値)．
+      erase_binary_search(node_pointer t, const Predicate& f, const RemovePredicate& g) → pair<node_pointer, optional<pair<size_type, value_type>>>
+        (削除後の根, 該当時は位置と値，なければ nullopt)．
+      erase_lower_bound(node_pointer t, const value_type& v, Compare comp) → pair<node_pointer, optional<pair<size_type, value_type>>>
+        (削除後の根, 該当時は位置と値，なければ nullopt)．
+      erase_upper_bound(node_pointer t, const value_type& v, Compare comp) → pair<node_pointer, optional<pair<size_type, value_type>>>
+        (削除後の根, 該当時は位置と値，なければ nullopt)．
+      erase_if_exists(node_pointer t, const value_type& v, Compare comp) → pair<node_pointer, optional<pair<size_type, value_type>>>
+        (削除後の根, 該当時は位置と値，なければ nullopt)．
+      rotate(node_pointer t, size_type k) → node_pointer  指定した境界で巡回移動した根．
+      rotate(node_pointer t, size_type l, size_type m, size_type r) → node_pointer  指定した境界で巡回移動した根．
+      get(node_pointer t, size_type k) → value_type&  k 番目の値への参照．
+      set_update(node_pointer t, size_type k, const Func& f) → node_pointer  k 番目に f を適用した根．
+      reverse_all(node_pointer t) → node_pointer  列を反転した根．
+      reverse(node_pointer t, size_type l, size_type r) → node_pointer  [l,r) を反転した根．
+      dump(node_pointer t) → vector<value_type>  t を列に展開したもの．
+      rec(auto rec, node_pointer t)（dump 内） → void  中間順に t 以下を結果へ追加する．
+      binary_search(node_pointer t, const Predicate& f) → pair<size_type, optional<value_type>>
+        条件の境界の位置とそこに要素がある場合の値．
+      check_heap(node_pointer t) → void  優先度のヒープ条件を検査する．
+      lower_bound(node_pointer t, const U& target, Compare comp) → pair<size_type, optional<value_type>>
+        条件の境界の位置とそこに要素がある場合の値．
+      upper_bound(node_pointer t, const U& target, Compare comp) → pair<size_type, optional<value_type>>
+        条件の境界の位置とそこに要素がある場合の値．
+      begin(node_pointer t) → iterator  先頭を指すイテレータ．
+      end(node_pointer t) → iterator  末尾の次を指すイテレータ．
+      rbegin(node_pointer t) → reverse_iterator  末尾から読み始める逆イテレータ．
+      rend(node_pointer t) → reverse_iterator  先頭の手前を表す逆イテレータ．
+      cbegin(node_pointer t) → const_iterator  先頭を指すイテレータ．
+      cend(node_pointer t) → const_iterator  末尾の次を指すイテレータ．
+      crbegin(node_pointer t) → const_reverse_iterator  末尾から読み始める逆イテレータ．
+      crend(node_pointer t) → const_reverse_iterator  先頭の手前を表す逆イテレータ．
+
+    suisen::internal::implicit_treap::ReversibleNode::NodeIterator
+      NodeIterator()  既定の初期状態を作る．
+      operator[](difference_type k) → reference  指定したオフセットの要素．
+      begin(node_pointer root) → NodeIterator  指定した根の木の先頭または終端のイテレータ．
+      end(node_pointer root) → NodeIterator  指定した根の木の先頭または終端のイテレータ．
+      NodeIterator(node_pointer root, size_type index)  木 root の位置 index に対応するイテレータを作る．
+      up(const bool positive) → void  移動方向に従って親をたどる．
+      down(node_pointer t, size_type k, const bool positive) → void  t から目的位置 k に向かって子をたどる．
+      suc(difference_type k) → void  現在位置を k だけ移す．
+      operator*() → reference  参照先へのアクセス．
+      operator++() → NodeIterator&  1 つ進める．前置なので更新後を返す．
+      operator--() → NodeIterator&  1 つ戻す．前置なので更新後を返す．
+      operator+= / operator-=(difference_type k) → NodeIterator&  左辺を更新してその参照を返す．
+      operator++(int) → NodeIterator  1 つ進める．後置なので更新前を返す．
+      operator--(int) → NodeIterator  1 つ戻す．後置なので更新前を返す．
+      operator+ / operator-(NodeIterator it, difference_type k) → NodeIterator  指定数の移動またはイテレータ間の差．
+      operator+(difference_type k, NodeIterator it) → NodeIterator  指定数の移動またはイテレータ間の差．
+      operator-(const NodeIterator& lhs, const NodeIterator& rhs) → difference_type
+        指定数の移動またはイテレータ間の差．
+      operator== / operator!= / operator< / operator> / operator<= / operator>=(const NodeIterator& lhs, const NodeIterator& rhs) → bool
+        左右の値を比較した真偽値．
+
+    suisen::internal::implicit_treap::ReversibleRangeProductNode
+      ReversibleRangeProductNode(const value_type& val)  引数を節点の初期データにし，子のない状態から始める．
+      update(node_pointer t) → node_pointer  集約値を更新した根．
+      reverse_all(node_pointer t) → node_pointer  順逆の積を交換し反転した根．
+      prod_all(node_pointer t) → value_type&  全体の積への参照．
+      safe_prod(node_pointer t) → value_type  t の積．空なら単位元．
+      prod(node_pointer t, size_t l, size_t r) → pair<node_pointer, value_type>  (処理後の根, [l,r) の積)．
+      set(node_pointer t, size_t k, const Func& f) → node_pointer  k 番目を f で更新した根．
+      max_right(node_pointer t, const Predicate& f) → uint32_t  判定 f を満たす最長接頭辞の境界．
+      max_right(node_pointer t, uint32_t l, const Predicate& f) → pair<node_pointer, uint32_t>
+        (操作後の根, 判定 f が成立する区間の限界の添字)．
+      min_left(node_pointer t, const Predicate& f) → uint32_t  判定 f を満たす最長接尾辞の境界．
+      min_left(node_pointer t, uint32_t r, const Predicate& f) → pair<node_pointer, uint32_t>
+        (操作後の根, 判定 f が成立する区間の限界の添字)．
+
+    suisen::ReversibleDynamicSegmentTree
+      ReversibleDynamicSegmentTree(node_pointer root, node_pointer_construct)
+        初期データまたは既存の根から列を構築する．
+      ReversibleDynamicSegmentTree()  既定の初期状態を作る．
+      ReversibleDynamicSegmentTree(size_t n, const value_type& fill_value = {})
+        初期データまたは既存の根から列を構築する．
+      ReversibleDynamicSegmentTree(const vector<U>& dat)  初期データまたは既存の根から列を構築する．
+      free() → void  節点を解放する．
+      clear() → void  全要素を取り除く．
+      reserve(size_t capacity) → void  指定要素数分の領域を予約する．
+      empty() → bool  空なら true．
+      size() → int  要素数．
+      operator[](size_t k) → const value_type&  指定位置の要素．
+      get(size_t k) → const value_type&  0 始まりの位置 k の値．
+      front() → const value_type&  先頭要素．
+      back() → const value_type&  末尾要素．
+      set(size_t k, const value_type& val) → void  k 番目を val に変更する．
+      apply(size_t k, const Func& f) → void  k 番目を f で更新する．
+      prod_all() → value_type  列全体の積．
+      prod(size_t l, size_t r) → value_type  [l,r) の要素を先頭から結合した積．
+      insert(size_t k, const value_type& val) → void  指定位置の直前に要素を挿入する．
+      push_front(const value_type& val) → void  先頭に要素を加える．
+      push_back(const value_type& val) → void  末尾に要素を加える．
+      insert_binary_search(const value_type& val, const Predicate& f) → int  指定条件の境界に挿入して位置を返す．
+      insert_lower_bound(const value_type& val, const Compare& comp = {}) → int  指定条件の境界に挿入して位置を返す．
+      insert_upper_bound(const value_type& val, const Compare& comp = {}) → int  指定条件の境界に挿入して位置を返す．
+      erase(size_t k) → value_type  位置 k を削除して元の値を返す．
+      pop_front() → value_type  先頭を削除してその値を返す．
+      pop_back() → value_type  末尾を削除してその値を返す．
+      erase_binary_search(const Predicate& f, const RemovePredicate& g) → optional<pair<int, value_type>>
+        条件に合う要素を削除した (位置, 値)．該当なしは nullopt．
+      erase_lower_bound(const value_type& val, const Compare& comp = {}) → optional<pair<int, value_type>>
+        条件に合う要素を削除した (位置, 値)．該当なしは nullopt．
+      erase_upper_bound(const value_type& val, const Compare& comp = {}) → optional<pair<int, value_type>>
+        条件に合う要素を削除した (位置, 値)．該当なしは nullopt．
+      erase_if_exists(const value_type& val, const Compare& comp = {}) → optional<pair<int, value_type>>
+        条件に合う要素を削除した (位置, 値)．該当なしは nullopt．
+      split(size_t k) → ReversibleDynamicSegmentTree  先頭の指定個数を自身に残し，後半を別の木として返す．
+      split_binary_search(const Predicate& f) → ReversibleDynamicSegmentTree
+        条件で分割し，前半を自身に残して後半を返す．
+      split_lower_bound(const value_type& val, const Compare& comp = {}) → ReversibleDynamicSegmentTree
+        条件で分割し，前半を自身に残して後半を返す．
+      split_upper_bound(const value_type& val, const Compare& comp = {}) → ReversibleDynamicSegmentTree
+        条件で分割し，前半を自身に残して後半を返す．
+      merge(ReversibleDynamicSegmentTree r) → void  右に r を連結する．
+      rotate(size_t k) → void  指定位置で左右の区間を入れ替える．
+      rotate(size_t l, size_t m, size_t r) → void  指定位置で左右の区間を入れ替える．
+      reverse(size_t l, size_t r) → void  [l,r) を反転する．
+      reverse_all() → void  全体を反転する．
+      dump() → vector<value_type>  現在の要素列．
+      binary_search(const Predicate& f) → pair<int, optional<value_type>>
+        指定条件の境界の (位置, 要素)．末尾なら要素は nullopt．
+      lower_bound(const U& target, Compare comp = {}) → pair<int, optional<value_type>>
+        指定条件の境界の (位置, 要素)．末尾なら要素は nullopt．
+      upper_bound(const U& target, Compare comp = {}) → pair<int, optional<value_type>>
+        指定条件の境界の (位置, 要素)．末尾なら要素は nullopt．
+      max_right(size_t l, const Predicate& f) → int  l を固定して判定 f を満たす最大の右端．
+      min_left(size_t r, const Predicate& f) → int  r を固定して判定 f を満たす最小の左端．
+      begin() → iterator  先頭を指すイテレータ．
+      end() → iterator  末尾の次を指すイテレータ．
+      rbegin() → reverse_iterator  末尾から読み始める逆イテレータ．
+      rend() → reverse_iterator  先頭の手前を表す逆イテレータ．
+      cbegin() → const_iterator  先頭を指すイテレータ．
+      cend() → const_iterator  末尾の次を指すイテレータ．
+      crbegin() → const_reverse_iterator  末尾から読み始める逆イテレータ．
+      crend() → const_reverse_iterator  先頭の手前を表す逆イテレータ．
+      root_node() → internal_node_pointer&  木の根への参照．
+      root_node() → const internal_node_pointer&  木の根への参照．
+      set_root_node(internal_node_pointer new_root) → void  根を new_root に変更する．
 */
 
 #include <bits/stdc++.h>

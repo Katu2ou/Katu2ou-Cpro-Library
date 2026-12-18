@@ -11,6 +11,56 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/incremental_minimum_spanning_forest/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest
+
+    [関数の引数と返り値]
+      main() → int  各辺の追加で森から外れる辺番号を出力する．外れなければ −1．正常終了時は 0．
+
+    SplayTree::Node
+      Node(Info info)  引数を節点の初期データにし，子のない状態から始める．
+
+    SplayTree
+      SplayTree()  既定の初期状態を作る．
+      Update(Node* x) → Node*  節点 x の情報を再計算し x を返す．
+      PushDown(Node* x) → void  x の遅延情報を子に伝える．
+      Zig(Node* t) → void  節点 t の周辺を対応する方向に単回転する．
+      Zag(Node* t) → void  節点 t の周辺を対応する方向に単回転する．
+      Splay(Node* t, Node* p = nullptr) → void  t を指定した親 p の直下まで回転する．
+
+    LinkCutTree::SplayInfo
+      Node() → typename SplayTree<SplayInfo>::Node*  情報を保持する splay 木の節点へのポインタ．
+      SplayInfo()  既定の初期状態を作る．
+      Reverse() → void  反転に合わせて節点情報を更新する．
+      NeedPushDown() → bool  子に伝える更新があるか．
+      PushDown() → void  遅延情報を子に反映する．
+      Update() → void  両方の子と自身から経路上の最大辺の情報を再計算する．
+
+    LinkCutTree
+      LinkCutTree(int n_)  指定された頂点数で辺のないグラフを作る．
+      ExpandTo(int m) → void  m 個の節点を扱えるよう拡張する．
+      Splay(Node* x) → void  x を補助木の根にする．
+      Splay(int x) → void  x を補助木の根にする．
+      Access(Node* x) → void  根から x までを優先パスにする．
+      Access(int x) → void  根から x までを優先パスにする．
+      GetRoot(Node* x) → Node*  x を含む木の根．
+      GetRoot(int x) → int  x を含む木の根．
+      MakeRoot(Node* x) → void  x を木の根に変更する．
+      MakeRoot(int x) → void  x を木の根に変更する．
+      Link(Node* x, Node* y) → void  異なる木の x,y を結ぶ．
+      Link(int x, int y) → void  異なる木の x,y を結ぶ．
+      Cut(Node* x, Node* y) → void  x,y 間の辺を切る．
+      Cut(int x, int y) → void  x,y 間の辺を切る．
+
+    Info
+      Info()  既定の初期状態を作る．
+      Reverse() → void  反転に合わせて節点情報を更新する．
+      NeedPushDown() → bool  子に伝える更新があるか．
+      PushDown(Info *, Info *) → void  遅延情報を子に反映する．
+      Update(Info* a, Info* b) → void  両方の子と自身から経路上の最大辺の情報を再計算する．
+
+    IncrementalMinimumSpanningForest
+      IncrementalMinimumSpanningForest(int n_)  指定された頂点数で辺のないグラフを作る．
+      AddEdge(int u, int v, int w, int id) → int
+        重み w，番号 id の辺 (u,v) を追加し，森から外れる辺番号を返す．外れなければ −1，新辺を採用しなければ id．
 */
 
 #include <cassert>

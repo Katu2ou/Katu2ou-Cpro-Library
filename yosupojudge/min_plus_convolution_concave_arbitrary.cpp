@@ -9,6 +9,28 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/other_algorithms/test/concave_min_plus_convolution.test.cpp (MIT)
     https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary
+
+    [関数の引数と返り値]
+      main() → int  凹列と任意列の min-plus 畳み込みを出力する．正常終了時は 0．
+      SMAWK(int N, int M, const function<T(int i, int j)>& weight) → vector<pair<int, T>>
+        N 行 M 列の評価関数 weight から各行の (最小列番号, 最小値) を並べた列．
+      SMAWKAntiMonotone(int N, int M, const function<T(int i, int j)>& weight) → vector<pair<int, T>>
+        N 行 M 列の評価関数 weight から各行の (最小列番号, 最小値) を並べた列．
+      concave_max_plus_convolution(const vector<S>& a, const vector<S>& b) → vector<S>
+        任意列 a と凹列 b から得る i+j=k ごとの a[i]+b[j] の最大値の列．
+      concave_min_plus_convolution(const vector<S>& a, const vector<S>& b) → vector<S>
+        任意列 a と凹列 b から得る i+j=k ごとの a[i]+b[j] の最小値の列．main では入力順を入れ替える．
+      rec(auto&& self, const vector<int>& js, int ib, int ie, int id)（SMAWK 内） → void
+        行と候補列の範囲を分割し該当する行の最小値を更新する．
+      is_concave(const vector<S>& u)（concave_max_plus_convolution 内） → bool  列 u の隣接差が広義単調減少か．
+      select(int i, int j)（concave_max_plus_convolution 内） → S  行 i，列 j で評価する畳み込みの候補値．
+      is_concave(const vector<S>& u)（concave_min_plus_convolution 内） → bool  列 u の隣接差が広義単調減少か．
+      is_valid(int i, int j)（concave_min_plus_convolution 内） → bool  第 2 列の添字 i−j が有効か．
+      has_valid(int il, int ir, int jl, int jr)（concave_min_plus_convolution 内） → bool
+        指定した行・列の範囲に有効な候補があるか．
+      rec(auto&& self, int il, int ir, int jl, int jr)（concave_min_plus_convolution 内） → void
+        行と候補列の範囲を分割し該当する行の最小値を更新する．
+      select(int i, int j)（concave_min_plus_convolution 内） → S  行 i，列 j で評価する畳み込みの候補値．
 */
 
 #include <bits/stdc++.h>

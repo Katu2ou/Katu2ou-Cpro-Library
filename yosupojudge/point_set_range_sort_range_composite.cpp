@@ -10,6 +10,205 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/segment_tree/sortable_segment_tree/point_set_range_sort_range_composite.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/point_set_range_sort_range_composite
+
+    [関数の引数と返り値]
+      main() → int  点更新と区間ソートを反映し，質問区間の写像の合成値を出力する．正常終了時は 0．
+      make(mint a, mint b) → S  一次関数 ax+b を順逆両方向に登録した状態．
+      op(S x, S y) → S  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      e() → S  恒等写像 x↦x．
+      toggle(S x) → S  順方向と逆方向の合成を交換した状態．
+
+    suisen::ptr32
+      ptr32()  既定の初期状態を作る．
+      ptr32(int ptr)  参照先をプール内の添字で表す．
+      ptr32(nullptr_t)  参照先をプール内の添字で表す．
+      is_not_null() → bool  有効な節点を指すか．
+      is_null() → bool  空のポインタか．
+      alloc(Args &&...args) → ptr32  指定引数で作った節点への参照．
+      dealloc(ptr32 p) → void  p の領域を再利用可能にする．
+      dealloc_all(bool shrink) → void  全領域を解放し shrink に応じて容量も縮める．
+      reserve(size_t capacity) → void  指定要素数分の領域を予約する．
+      operator*() → object_type&  参照先へのアクセス．
+      operator->() → object_type*  参照先へのアクセス．
+      operator bool() → bool  有効な参照かどうか．
+      operator int() → int  指定した型に変換した値．
+      operator== / operator!= / operator< / operator<= / operator> / operator>=(const ptr32& l, const ptr32& r) → bool
+        左右の値を比較した真偽値．
+
+    suisen::SortableSegmentTree
+      random_priority() → priority_type  平衡化に使う乱数の優先度．
+      SortableSegmentTree(outer_node_pointer root)  初期データまたは既存の根から列を構築する．
+      SortableSegmentTree()  既定の初期状態を作る．
+      SortableSegmentTree(const vector<pair<key_type, value_type>>& dat)  初期データまたは既存の根から列を構築する．
+      ~SortableSegmentTree()  保持している領域を解放する．
+      size() → size_type  要素数．
+      operator[](size_type k) → auto  指定位置の値を読み書きする代理オブジェクト．
+      get(size_type k) → value_type  0 始まりの位置 k の値．
+      set_value(size_type k, const value_type& val) → value_type  k 番目を val に変えて元の値を返す．
+      set_key_value(size_type i, const key_type& key, const value_type& val) → pair<key_type, value_type>
+        i 番目を変更して変更前の (キー, 値) を返す．
+      insert(size_type i, const key_type& key, const value_type& val) → void  指定位置の直前に要素を挿入する．
+      push_front(const key_type& key, const value_type& val) → void  先頭に要素を加える．
+      push_back(const key_type& key, const value_type& val) → void  末尾に要素を加える．
+      erase(size_type i) → pair<key_type, value_type>  i 番目を削除し (キー, 値) を返す．
+      pop_front() → pair<key_type, value_type>  先頭を削除するが，現実装には return 文がないため使用を避ける．
+      pop_back() → pair<key_type, value_type>  末尾を削除するが，現実装には return 文がないため使用を避ける．
+      split(size_type i) → SortableSegmentTree  先頭の指定個数を自身に残し，後半を別の木として返す．
+      concat(SortableSegmentTree tr) → void  tr を末尾に連結する．
+      prod(size_type l, size_type r) → value_type  [l,r) の要素を先頭から結合した積．
+      sort(size_type l, size_type r, SortingPolicy policy = SortingPolicy::ascending) → void
+        [l,r) を policy で指定されたキー順に並べ替える．
+      sort_asc(size_type l, size_type r) → void  [l,r) をキー昇順に並べ替える．
+      sort_dsc(size_type l, size_type r) → void  [l,r) をキー降順に並べ替える．
+      max_right(size_type l, const Predicate& f) → pair<size_type, value_type>
+        判定 f を満たす (最大右端 r, [l,r) の積)．
+      min_left(size_type r, const Predicate& f) → pair<size_type, value_type>
+        判定 f を満たす (最小左端 l, [l,r) の積)．
+      foreach(const Func& f, bool reversed = false) → void  reversed に応じた順で各要素に f を適用する．
+      dump_keys() → vector<key_type>  現在のキー列．
+      dump_values() → vector<value_type>  現在の値の列．
+      dump_entries() → vector<pair<key_type, value_type>>  現在の (キー, 値) の列．
+
+    suisen::SortableSegmentTree::InnerNode
+      InnerNode(const key_type& key, const value_type& val)  キー key と値 val を持つ内側の木の節点を作る．
+      size(inner_node_pointer t) → size_type&  部分木 t の要素数への参照．
+      safe_size(inner_node_pointer t) → size_type  部分木 t の要素数．空なら 0．
+      const_key(inner_node_pointer t) → const key_type&  節点 t のキーへの参照．
+      key(inner_node_pointer t) → key_type&  節点 t のキーへの参照．
+      min_key(inner_node_pointer t) → key_type&  部分木 t の最小キーへの参照．
+      max_key(inner_node_pointer t) → key_type&  部分木 t の最大キーへの参照．
+      const_value(inner_node_pointer t) → const value_type&  節点 t の値への参照．
+      value(inner_node_pointer t) → value_type&  節点 t の値への参照．
+      set(inner_node_pointer t, const key_type& new_key, const value_type& new_val) → pair<key_type, value_type>
+        キーと値を変更して変更前の組を返す．
+      sum(inner_node_pointer t) → value_type&  部分木の集約値への参照．
+      safe_sum(inner_node_pointer t) → value_type  部分木の集約値．空なら単位元．
+      priority(inner_node_pointer t) → priority_type&  t の優先度への参照．
+      child0(inner_node_pointer t) → inner_node_pointer&  左の子への参照．
+      child1(inner_node_pointer t) → inner_node_pointer&  右の子への参照．
+      set_child0(inner_node_pointer t, inner_node_pointer ct) → inner_node_pointer  左の子を差し替えて元の子を返す．
+      set_child1(inner_node_pointer t, inner_node_pointer ct) → inner_node_pointer  右の子を差し替えて元の子を返す．
+      update(inner_node_pointer t) → inner_node_pointer  t のサイズと関連情報を再計算して t を返す．
+      alloc_node(const key_type& key, const value_type& val) → inner_node_pointer
+        指定されたデータで初期化した新しい節点．
+      dealloc_node(inner_node_pointer t) → void  節点 t を解放する．
+      dealloc_all(inner_node_pointer t) → void  t 以下をまとめて解放する．
+      get_at(inner_node_pointer t, size_type k) → value_type  t の先頭から k 番目の値．
+      set_at(inner_node_pointer t, size_type k, const value_type& val) → value_type
+        k 番目を val に置き換えて元の値を返す．
+      prod_at_range(inner_node_pointer t, size_type l, size_type r) → value_type  t の区間 [l,r) の積．
+      split_at(inner_node_pointer t, size_type k) → pair<inner_node_pointer, inner_node_pointer>
+        t を先頭 k 個と残りに分けた 2 根．
+      split_key(inner_node_pointer t, key_type k) → pair<inner_node_pointer, inner_node_pointer>
+        キーが k 未満と k 以上になるように分けた 2 根．
+      concat(inner_node_pointer tl, inner_node_pointer tr) → inner_node_pointer  引数の順に列をつないだ根．
+      merge(inner_node_pointer t1, inner_node_pointer t2) → inner_node_pointer  2 木をキー順に併合した根．
+      max_right(inner_node_pointer t, const Predicate& f, const value_type& init_sum = e()) → pair<size_type, value_type>
+        判定 f を満たす限界の位置と区間積の組．
+      min_left(inner_node_pointer t, const Predicate& f, const value_type& init_sum = e()) → pair<size_type, value_type>
+        判定 f を満たす限界の位置と区間積の組．
+      foreach(inner_node_pointer t, bool rev, const Func& f) → void  rev で走査方向を指定し各要素に f を適用する．
+
+    suisen::SortableSegmentTree::OuterNode
+      OuterNode(inner_node_pointer inner_node, bool rev = false)  内側の木 inner_node を向き rev で保持する．
+      size(outer_node_pointer t) → size_type&  部分木 t の要素数への参照．
+      safe_size(outer_node_pointer t) → size_type  部分木 t の要素数．空なら 0．
+      inner_size(outer_node_pointer t) → size_type  t が持つ内側の木のサイズ．
+      sum(outer_node_pointer t) → value_type&  部分木の集約値への参照．
+      safe_sum(outer_node_pointer t) → value_type  部分木の集約値．空なら単位元．
+      inner_sum(outer_node_pointer t) → value_type  内側の木の集約値．
+      reversed(outer_node_pointer t) → bool&  t の反転フラグへの参照．
+      priority(outer_node_pointer t) → priority_type&  t の優先度への参照．
+      child0(outer_node_pointer t) → outer_node_pointer&  左の子への参照．
+      child1(outer_node_pointer t) → outer_node_pointer&  右の子への参照．
+      set_child0(outer_node_pointer t, outer_node_pointer ct) → outer_node_pointer  左の子を差し替えて元の子を返す．
+      set_child1(outer_node_pointer t, outer_node_pointer ct) → outer_node_pointer  右の子を差し替えて元の子を返す．
+      inner(outer_node_pointer t) → inner_node_pointer&  内側の木の根への参照．
+      update(outer_node_pointer t) → outer_node_pointer  t のサイズと関連情報を再計算して t を返す．
+      alloc_node(inner_node_pointer inner_node, bool rev = false) → outer_node_pointer
+        指定されたデータで初期化した新しい節点．
+      dealloc_node(outer_node_pointer t) → void  節点 t を解放する．
+      dealloc_all(outer_node_pointer t) → void  t 以下をまとめて解放する．
+      build(const vector<pair<key_type, value_type>>& dat) → outer_node_pointer  初期列から構築した木の根．
+      get_at(outer_node_pointer t, size_type k) → value_type  t の先頭から k 番目の値．
+      set_at(outer_node_pointer t, size_type k, const value_type& val) → value_type
+        k 番目を val に置き換えて元の値を返す．
+      prod(outer_node_pointer t, size_type l, size_type r) → value_type  t の区間 [l,r) の積．
+      split_at(outer_node_pointer t, size_type k) → pair<outer_node_pointer, outer_node_pointer>
+        t を先頭 k 個と残りに分けた 2 根．
+      split_at_range(outer_node_pointer t, size_type l, size_type r) → tuple<outer_node_pointer, outer_node_pointer, outer_node_pointer>
+        [l,r) の前・内部・後の 3 根．
+      concat(outer_node_pointer tl, outer_node_pointer tr) → outer_node_pointer  引数の順に列をつないだ根．
+      concat(outer_node_pointer tl, outer_node_pointer tm, outer_node_pointer tr) → outer_node_pointer
+        引数の順に列をつないだ根．
+      merge_all(outer_node_pointer t) → inner_node_pointer  全ブロックをキー順にまとめた内側の木の根．
+      max_right_prefix(outer_node_pointer t, const Predicate& f) → pair<size_type, value_type>
+        判定 f を満たす最長接頭辞の長さと積．
+      max_right(outer_node_pointer t, size_type l, const Predicate& f) → tuple<outer_node_pointer, size_type, value_type>
+        (処理後の根, 判定 f を満たす限界の位置, 区間積)．
+      min_left_suffix(outer_node_pointer t, const Predicate& f) → pair<size_type, value_type>
+        判定 f を満たす最長接尾辞の境界と積．
+      min_left(outer_node_pointer t, size_type r, const Predicate& f) → tuple<outer_node_pointer, size_type, value_type>
+        (処理後の根, 判定 f を満たす限界の位置, 区間積)．
+      foreach(outer_node_pointer t, bool rev, const Func& f) → void  rev で走査方向を指定し各要素に f を適用する．
+
+    suisen::SortableSegmentTree::proxy
+      operator value_type() → value_type  指定した型に変換した値．
+      operator=(const value_type& val) → value_type  左辺を更新して更新結果を返す．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

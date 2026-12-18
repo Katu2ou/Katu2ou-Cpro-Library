@@ -7,6 +7,33 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/segtree.cpp
     https://judge.yosupo.jp/problem/point_set_range_composite_large_array
+
+    [関数の引数と返り値]
+      main() → int  指定区間の写像の合成値を出力する．正常終了時は 0．
+      op(Affine f, Affine g) → Affine  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      identity() → Affine  恒等写像 x↦x．
+      id(int p)（main 内） → auto  指定座標を座標圧縮した添字．
+
+    acl::segtree
+      segtree()  既定の初期状態を作る．
+      segtree(int n)  長さ n の配列を単位元で初期化する．
+      segtree(const vector<S>& v)  配列 v を初期値として木を構築する．
+      set(int p, S x) → void  位置 p の値を x に置き換える．
+      get(int p) → S  位置 p の現在値．
+      prod(int l, int r) → S  [l,r) を左から結合した値．空なら単位元．
+      all_prod() → S  配列全体の積．
+      max_right(int l) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      max_right(int l, F f) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      min_left(int r) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      min_left(int r, F f) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      update(int k) → void  節点 k の値を左右の子から再計算する．
+
+    Affine
+      operator()(ll x) → ll  一次関数 ax+b の値．
+
+    acl::internal
+      ceil_pow2(int n) → int  2^k≥n を満たす最小の非負整数 k．
+      bsf(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
 */
 
 #include <bits/stdc++.h>

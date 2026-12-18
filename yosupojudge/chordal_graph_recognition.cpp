@@ -7,6 +7,13 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/chordal_graph_recognition
+
+    [関数の引数と返り値]
+      main() → int  弦グラフの判定と，完全消去順または反例の誘導閉路を出力する．正常終了時は 0．
+      chordal_recognition(vector<vector<int>> g) → pair<bool, vector<int>>
+        (弦グラフか, 成功時は完全消去順，失敗時は弦のない誘導閉路)．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+      has(int i, int j)（chordal_recognition 内） → bool  頂点 i,j が隣接するか．
 */
 
 #include <bits/stdc++.h>

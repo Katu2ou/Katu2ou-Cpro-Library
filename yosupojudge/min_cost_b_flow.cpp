@@ -9,6 +9,54 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/flow/test/b_flow.test.cpp (MIT)
     https://judge.yosupo.jp/problem/min_cost_b_flow
+
+    [関数の引数と返り値]
+      main() → int  最小費用，頂点ポテンシャル，各辺の流量を出力する．実行不能なら infeasible．正常終了時は 0．
+      operator<<(ostream& os, const __int128& x) → ostream&  値を出力して出力ストリームを返す．
+
+    mf_graph::simple_queue_int
+      reserve(int n) → void  n 要素分の領域を確保する．
+      size() → int  要素数．
+      empty() → bool  空なら true．
+      push(const int& t) → void  t を末尾に加える．
+      front() → int&  先頭要素．
+      clear() → void  全要素を取り除く．
+      pop() → void  先頭を取り除く．
+
+    mf_graph
+      mf_graph()  既定の初期状態を作る．
+      mf_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int from, int to, Cap cap) → int  容量と始点・終点を指定して有向辺を加え，追加順の辺番号を返す．
+      get_edge(int i) → edge  辺番号に対応する端点・容量・現在の流量などの情報．
+      edges() → vector<edge>  追加順の全辺の現在の情報．
+      change_edge(int i, Cap new_cap, Cap new_flow) → void  辺 i の容量と流量を new_cap, new_flow に変更する．
+      _bfs(int s, int t) → void  残余容量のある辺をたどって距離ラベルを作る．
+      _dfs(int v, int s, Cap up) → Cap  距離ラベルに沿って増加路を探索し，追加できた流量を返す．
+      flow(int s, int t) → Cap  s から t に追加で流せた量．flow_limit は追加量の上限．
+      flow(int s, int t, Cap flow_limit) → Cap  s から t に追加で流せた量．flow_limit は追加量の上限．
+      min_cut(int s) → vector<bool>  残余グラフで s から到達できるかを頂点順に並べた列．
+      dump_graphviz(string filename = "maxflow") → void  現在のフローを Graphviz 形式に変換する．
+
+    mcf_costscaling
+      mcf_costscaling()  既定の初期状態を作る．
+      mcf_costscaling(int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int from_, int to_, Cap cap_, Cost cost_) → int
+        容量と始点・終点を指定して有向辺を加え，追加順の辺番号を返す．
+      add_supply(int v, Cap supply) → void  頂点 v の供給量を supply 増やす．
+      add_demand(int v, Cap demand) → void  頂点 v の需要量を demand 増やす．
+      solve() → RetCost  需給を満たすフローの総費用を最小化して返す．
+      no_admissible_cycle()（solve 内） → bool  許容辺だけの閉路がないことを検査する．
+      potential() → vector<Cost>  最適な残余グラフから求めた各頂点のポテンシャル．
+      get_edge(int e) → edge  辺番号に対応する端点・容量・現在の流量などの情報．
+      edges() → vector<edge>  追加順の全辺の現在の情報．
+
+    B_Flow
+      B_Flow(int N = 0)  指定された頂点数で辺のないグラフを作る．
+      add_supply(int v, CAP supply) → void  頂点 v の供給量を supply 増やす．
+      add_demand(int v, CAP demand) → void  頂点 v の需要量を demand 増やす．
+      add_edge(int s, int t, CAP lower_cap, CAP upper_cap, COST cost) → void
+        s→t に流量の下限 lower_cap，上限 upper_cap，単位費用 cost の辺を追加する．
+      solve() → pair<bool, COST>  (需給を満たせるか, 最小総費用)．実行不能なら (false,0)．
 */
 
 #include <bits/stdc++.h>

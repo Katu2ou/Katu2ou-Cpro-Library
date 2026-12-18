@@ -11,6 +11,28 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/directedmst/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/directedmst
+
+    [関数の引数と返り値]
+      main() → int  最小全域有向木の重みと親の列を出力する．正常終了時は 0．
+      TEN(int n) → ll  10 の n 乗．
+      directedMST(VV<E> g, int r) → DirectedMSTInfo  頂点 r を根とする g の最小全域有向木の情報．
+      root(int i)（directedMST 内） → auto  縮約後に頂点 i が属する集合の代表．
+      mark(int p)（directedMST 内） → void  採用した入辺の復元用に経路を印付けする．
+
+    PairingHeapAllAdd::Node
+      Node(E _e)  引数を節点の初期データにし，子のない状態から始める．
+
+    PairingHeapAllAdd
+      PairingHeapAllAdd()  既定の初期状態を作る．
+      PairingHeapAllAdd(V<E> e)  要素 e を格納したヒープを作る．
+      merge(NP x, NP y) → NP  ヒープ x,y を併合した根．
+      front() → E  補正後の先頭の辺．
+      removeFront() → void  最小の辺を取り除く．
+      meld(PairingHeapAllAdd& r) → void  ヒープ r を自身に併合する．
+      offset() → ll&  全要素への一括加算量への参照．
+
+    DirectedMSTInfo
+      DirectedMSTInfo(size_t n)  n 頂点の有向木の結果を格納する領域を用意する．
 */
 
 #include <cassert>

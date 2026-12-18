@@ -10,6 +10,56 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/scc.cpp, aclibrary-algo/dsu.cpp, fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/incremental_scc
+
+    [関数の引数と返り値]
+      main() → int  有向辺の追加ごとに同一強連結成分内の頂点対の重みの積和を出力する．正常終了時は 0．
+      incremental_scc(int n, const vector<pair<int, int>>& edges) → vector<vector<int>>
+        辺の追加時刻ごとに，両端が初めて同じ強連結成分になる辺の番号をまとめた列．
+      rec(auto&& self, int l, int r, vector<Arc> e)（incremental_scc 内） → void
+        時刻範囲 [l,r] を二分し辺集合 e を併合時刻ごとに振り分ける．
+
+    acl::scc_graph
+      scc_graph()  既定の初期状態を作る．
+      scc_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int from, int to) → void  from から to へ有向辺を追加する．
+      scc() → vector<vector<int>>  強連結成分ごとの頂点列をトポロジカル順に並べたもの．
+
+    acl::dsu
+      dsu()  既定の初期状態を作る．
+      dsu(int n)  n 個の独立な集合を作る．
+      merge(int a, int b) → int  a,b を含む集合を併合し代表を返す．
+      same(int a, int b) → bool  a,b が同じ集合か．
+      leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
+      size(int a) → int  a が属する集合の要素数．
+      groups() → vector<vector<int>>  連結成分ごとの要素列．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
+
+    acl::internal::csr
+      csr(int n, const vector<pair<int, E>>& edges)  n 頂点の辺列 edges を始点別に詰める．
+
+    acl::internal::scc_graph
+      scc_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      num_vertices() → int  グラフの頂点数．
+      add_edge(int from, int to) → void  from から to へ有向辺を追加する．
+      scc_ids() → pair<int, vector<int>>  (強連結成分数, 各頂点のトポロジカル順の成分番号列)．
+      enter(int v)（scc_ids 内） → void  頂点 v の訪問順を決めて探索スタックに積む．
+      scc() → vector<vector<int>>  強連結成分ごとの頂点列をトポロジカル順に並べたもの．
 */
 
 #include <bits/stdc++.h>

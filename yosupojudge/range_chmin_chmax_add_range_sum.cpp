@@ -7,6 +7,33 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/segment-tree-beats-2.cpp
     https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum
+
+    [関数の引数と返り値]
+      main() → int  区間 chmin・chmax・加算を反映した区間和を出力する．正常終了時は 0．
+
+    SegmentTree
+      update_node_max(int k, ll x) → void  節点 k の最大値を x に下げて和も修正する．
+      update_node_min(int k, ll x) → void  節点 k の最小値を x に上げて和も修正する．
+      push(int k) → void  k の遅延情報を子へ伝播する．
+      update(int k) → void  k の最大値・最小値・個数・和を子から再計算する．
+      _update_min(ll x, int a, int b, int k, int l, int r) → void  [a,b) の各値を x 以下に切り詰める．
+      _update_max(ll x, int a, int b, int k, int l, int r) → void  [a,b) の各値を x 以上に引き上げる．
+      addall(int k, ll x) → void  節点 k 全体に x を足す．
+      updateall(int k, ll x) → void  節点 k 全体を x にする．
+      _add_val(ll x, int a, int b, int k, int l, int r) → void  [a,b) の全要素に x を足す．
+      _update_val(ll x, int a, int b, int k, int l, int r) → void  [a,b) の全要素に x を代入する．
+      _query_max(int a, int b, int k, int l, int r) → ll  [a,b) の最大値．
+      _query_min(int a, int b, int k, int l, int r) → ll  [a,b) の最小値．
+      _query_sum(int a, int b, int k, int l, int r) → ll  [a,b) の総和．
+      SegmentTree(int n)  指定した長さまたは初期配列から区間の集約値を管理する木を構築する．
+      SegmentTree(int n, ll* a)  指定した長さまたは初期配列から区間の集約値を管理する木を構築する．
+      update_min(int a, int b, ll x) → void  [a,b) の各値を x 以下に切り詰める．
+      update_max(int a, int b, ll x) → void  [a,b) の各値を x 以上に引き上げる．
+      add_val(int a, int b, ll x) → void  [a,b) の全要素に x を足す．
+      update_val(int a, int b, ll x) → void  [a,b) の全要素に x を代入する．
+      query_max(int a, int b) → ll  [a,b) の最大値．
+      query_min(int a, int b) → ll  [a,b) の最小値．
+      query_sum(int a, int b) → ll  [a,b) の総和．
 */
 
 #include <bits/stdc++.h>

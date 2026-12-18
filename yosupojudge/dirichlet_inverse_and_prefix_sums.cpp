@@ -13,6 +13,46 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums
+
+    [関数の引数と返り値]
+      main() → signed  各商を上限としたディリクレ逆元の累積和を出力する．正常終了時は 0．
+      floor(T a, T b) → T  第 1 引数を第 2 引数で割った商の床．
+      ceil(T x, T y) → T  第 1 引数を第 2 引数で割った商の天井．
+      bmod(T x, T y) → T  床除算に対応する x の y による余り．
+      divmod(T x, T y) → pair<T, T>  x を y で割った (床商, 余り)．
+      SUM(const U& A) → T  配列 A の総和．
+      cumsum(vector<U>& A, int off = 1) → vector<T>  A の累積和の列．off で先頭の扱いを指定する．
+      integer_kth_root(u64 k, u64 a) → u64  a の k 乗根の床．
+      solve() → void  標準入力の数論的関数を処理し，指定された点での累積和を出力する．
+      power(S x, ll n)（integer_kth_root 内） → S  x の n 乗．
+
+    S
+      operator*=(const S& o) → S&  左辺を更新してその参照を返す．
+
+    Dirichlet
+      Dirichlet(u64 N)  上限から整数商の集合を圧縮し，累積和を格納する領域を作る．
+      get_index(u64 d) → u32  値 d に対応する商集合の圧縮添字．
+      get_floor(u32 i) → u64  添字 i に対応する商集合の値．
+      gen_sum_table(F f) → vc<T>  関数 f から商集合上に作る累積和の表．
+      convolution(vc<T> F, vc<T> G) → vc<T>  累積和表 F,G に対応するディリクレ畳み込みの累積和表．
+      div(vc<T> H, vc<T> F) → vc<T>  H=F∗G を満たす商 G の累積和表．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

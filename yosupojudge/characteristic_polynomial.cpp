@@ -10,6 +10,104 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/linear_algebra/characteristic_polynomial/characteristic_polynomial.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/characteristic_polynomial
+
+    [関数の引数と返り値]
+      main() → int  特性多項式の係数を低次順に出力する．正常終了時は 0．
+      operator>>(istream& in, mint& a) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& out, const mint& a) → ostream&  値を出力して出力ストリームを返す．
+
+    suisen::Matrix
+      Matrix()  既定の初期状態を作る．
+      Matrix(int n)  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      Matrix(int n, int m, T fill_value = T(0))  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      Matrix(const vector<vector<T>>& dat)  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      operator[](int i) → const vector<T>&  指定行への参照．
+      operator[](int i) → vector<T>&  指定行への参照．
+      shape() → pair<int, int>  (行数, 列数)．
+      row_size() → int  行数．
+      col_size() → int  列数．
+      e0(int n) → Matrix<T>  n 次零行列．
+      e1(int n) → Matrix<T>  n 次単位行列．
+      pow(long long b) → Matrix<T>  正方行列の b 乗．
+      inv() → Matrix<T>  正則行列の逆行列．
+      safe_inv() → optional<Matrix<T>>  逆行列．特異なら nullopt．
+      det() → T  正方行列の行列式．
+      det_arbitrary_mod() → T  法が合成数でも計算できる行列式．
+      assert_square() → void  正方行列であることを検査する．
+      submatrix(int row_begin, int row_end, int col_begin, int col_end) → Matrix<T>
+        行と列をそれぞれ begin 以上 end 未満で切り出した部分行列．
+      assign_submatrix(int row_begin, int col_begin, const Matrix<T>& A) → void
+        指定の行・列を左上として A を書き込む．
+      Matrix(int n, Identity ident)  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      operator vector<vector<T>>() → vector<vector<T>>  指定した型に変換した値．
+      operator== / operator!=(const Matrix<T>& A, const Matrix<T>& B) → bool  左右の値を比較した真偽値．
+      operator+= / operator-= / operator*= / operator/=(Matrix<T>& A, const Matrix<T>& B) → Matrix<T>&
+        左辺を更新してその参照を返す．
+      operator*= / operator/=(Matrix<T>& A, const T& val) → Matrix<T>&  左辺を更新してその参照を返す．
+      operator+ / operator-(Matrix<T> A, const Matrix<T>& B) → Matrix<T>  行列の演算結果．
+      operator* / operator/(const Matrix<T>& A, const Matrix<T>& B) → Matrix<T>  行列の演算結果．
+      operator*(const T& val, Matrix<T> A) → Matrix<T>  行列の演算結果．
+      operator* / operator/(Matrix<T> A, const T& val) → Matrix<T>  行列の演算結果．
+      operator/(const T& val, const Matrix<T>& A) → Matrix<T>  行列の演算結果．
+      operator*(const Matrix<T>& A, const vector<T>& x) → vector<T>  行列の演算結果．
+
+    suisen
+      hessenberg_reduction(Matrix<T> A) → Matrix<T>  A と相似な上 Hessenberg 行列．
+      characteristic_polynomial(const Matrix<T>& A) → vector<T>  det(xI−A) の係数を低次順に並べた列．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

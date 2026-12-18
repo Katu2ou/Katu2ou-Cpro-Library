@@ -10,6 +10,24 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/graph/test/minimum_steiner_tree.test.cpp (MIT)
     https://judge.yosupo.jp/problem/minimum_steiner_tree
+
+    [関数の引数と返り値]
+      main() → int  端点集合を結ぶ最小費用・辺数・辺番号列を出力する．正常終了時は 0．
+      MinimumSteinerTreeDP(int n, const vector<tuple<int, int, T>>& edges, const vector<int>& terminals) → pair<T, vector<int>>
+        端点集合 terminals を結ぶ (最小費用, 採用した辺の番号列)．
+      MinimumSteinerTreeDense(int n, const vector<tuple<int, int, T>>& edges, const vector<int>& terminals) → pair<T, vector<int>>
+        端点集合 terminals を結ぶ (最小費用, 採用した辺の番号列)．
+      reset() → void  互いに素な集合の管理状態を初期化する．
+      find(int x) → int  x の属する集合の代表．
+      merge(int x, int y) → void  x,y の集合を併合する．
+      same(int x, int y) → bool  x と y が同じ集合か．
+      MinimumSteinerTree(int n, const vector<tuple<int, int, T>>& edges, const vector<int>& terminals) → pair<T, vector<int>>
+        端点集合 terminals を結ぶ (最小費用, 採用した辺の番号列)．
+      f(int i, int s)（MinimumSteinerTreeDP 内） → int  頂点 i と端点集合 s を一次元化した状態番号．
+      rec(auto&& self, int cur)（MinimumSteinerTreeDP 内） → void  状態 cur から逆にたどり採用した辺を復元する．
+      solve(int ban_set)（MinimumSteinerTreeDense 内） → pair<bool, T>
+        ban_set の頂点を除いたときの (接続可能か, 費用)．
+      use_dp()（MinimumSteinerTree 内） → bool  端点集合の部分集合 DP を選ぶか．
 */
 
 #include <bits/stdc++.h>

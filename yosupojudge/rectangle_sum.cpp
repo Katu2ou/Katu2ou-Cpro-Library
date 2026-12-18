@@ -9,6 +9,20 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/fenwicktree.cpp
     https://judge.yosupo.jp/problem/rectangle_sum
+
+    [関数の引数と返り値]
+      main() → int  各長方形内の点の重みの総和を出力する．正常終了時は 0．
+      rectangle_sum(vector<WeightedPoint> points, const vector<Rectangle>& queries) → vector<ll>
+        重み付き点 points のうち各半開長方形に入る点の重みの総和を質問順に並べた列．
+      rank(int y)（rectangle_sum 内） → auto  y 未満の登録座標数．
+      by_x(const auto& a, const auto& b)（rectangle_sum 内） → bool  x 座標の昇順で a が b より前か．
+
+    acl::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
 */
 
 #include <bits/stdc++.h>

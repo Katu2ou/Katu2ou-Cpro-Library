@@ -7,6 +7,24 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  geometry/geometry-integer.cpp
     https://judge.yosupo.jp/problem/closest_pair
+
+    [関数の引数と返り値]
+      main() → int  最も近い 2 点の添字を出力する．正常終了時は 0．
+      dot(const Point& a, const Point& b) → i64  2 ベクトルの内積．
+      cross(const Point& a, const Point& b) → i64  2 ベクトルの外積の符号付き成分．
+      det(const Point& a, const Point& b, const Point& c) → i64  (b−a) と (c−a) の外積．正なら反時計回り．
+      sq(ll x) → ll  x の二乗．
+      distance2(Point a, Point b) → ll  2 点 a,b の距離の二乗．
+      closest_pair(const vector<Point>& p) → pair<int, int>  最近点対の元の添字の組．
+      rec(auto&& self, int l, int r)（closest_pair 内） → void
+        [l,r) 内の最近点対を調べて最良値を更新し，添字を y 順に整列する．
+
+    Point
+      operator== / operator<(const Point& o) → bool  左右の値を比較した真偽値．
+
+    Line
+      Line()  既定の初期状態を作る．
+      Line(Point a, Point b)  傾きと切片から一次関数を作る．
 */
 
 #include <bits/stdc++.h>

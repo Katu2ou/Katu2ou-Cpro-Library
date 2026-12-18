@@ -9,6 +9,46 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/algorithm/offline_dynamic_connectivity_component_sum/dynamic_graph_vertex_add_component_sum.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum
+
+    [関数の引数と返り値]
+      main() → int  辺の増減・頂点加算を処理し，指定した連結成分の和を出力する．正常終了時は 0．
+      merge(S& pd, const S& cd) → void  子の情報 cd を親 pd に合算し，更新前の値を保存する．
+      undo(S& d) → void  d の直前の併合を取り消す．
+      get_value(const S& d) → long long  d が持つ現在の成分和．
+
+    suisen::UndoUnionFind
+      UndoUnionFind()  既定の初期状態を作る．
+      UndoUnionFind(int n)  指定した個数の要素をそれぞれ独立な集合にする．
+      root(int x) → int  指定要素が属する集合の代表．
+      operator[](int x) → int  x の属する集合の代表．
+      merge(int x, int y) → bool  x,y の併合を履歴に積み，異なる集合が結合されたかを返す．
+      same(int x, int y) → bool  2 要素が同じ集合か．
+      size(int x) → int  指定要素を含む集合の大きさ．
+      groups() → auto  集合ごとにまとめた要素列．
+      snapshot() → void  現在を巻き戻しの基準にする．
+      undo() → void  直前の merge 1 回分を取り消す．
+      rollback() → void  直前の snapshot の状態まで戻す．
+
+    suisen::UndoUnionFindComponentSum
+      UndoUnionFindComponentSum()  既定の初期状態を作る．
+      UndoUnionFindComponentSum(int n, const T& init_value = T{})  各頂点の初期値を設定し，頂点ごとに独立な集合を作る．
+      UndoUnionFindComponentSum(const vector<T>& init_values)  各頂点の初期値を設定し，頂点ごとに独立な集合を作る．
+      merge(int x, int y) → bool  x,y の併合を履歴に積み，異なる集合が結合されたかを返す．
+      snapshot() → void  現在を巻き戻しの基準にする．
+      undo() → void  直前の merge 1 回分を取り消す．
+      rollback() → void  直前の snapshot の状態まで戻す．
+      sum(int x) → const T&  x を含む集合の合計値への参照．
+      sum(int x) → T&  x を含む集合の合計値への参照．
+
+    suisen::OfflineDynamicConnectivityComponentSum
+      OfflineDynamicConnectivityComponentSum()  既定の初期状態を作る．
+      add_query(int u, int v) → void  辺 (u,v) の追加を時系列に登録する．
+      del_query(int u, int v) → void  辺 (u,v) の削除を登録する．
+      connectivity_query(int u, int v) → void  u,v の連結性の質問を登録する．
+      component_sum_query(int u) → void  u が属する連結成分の和の質問を登録する．
+      answer(const vector<T>& init_values) → vector<variant<bool, U>>
+        頂点初期値 init_values から求めた質問順の真偽値または成分和の列．
+      dfs(auto dfs, int k)（answer 内） → void  時間軸の節点 k に有効な辺を併合し，子の処理後に元に戻す．
 */
 
 #include <bits/stdc++.h>

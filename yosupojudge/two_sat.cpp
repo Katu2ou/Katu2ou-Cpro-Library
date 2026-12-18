@@ -7,6 +7,27 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/twosat.cpp
     https://judge.yosupo.jp/problem/two_sat
+
+    [関数の引数と返り値]
+      main() → int  充足可能性と，可能なら真偽値の割当てを出力する．正常終了時は 0．
+
+    acl::two_sat
+      two_sat()  既定の初期状態を作る．
+      two_sat(int n)  n 個の bool 変数を用意する．
+      add_clause(int i, bool f, int j, bool g) → void  節 (x_i=f) ∨ (x_j=g) を追加する．
+      satisfiable() → bool  全ての節を同時に満たせるかを判定し，解を保存する．
+      answer() → vector<bool>  直前の satisfiable() が真のときの各変数の割当て．
+
+    acl::internal::csr
+      csr(int n, const vector<pair<int, E>>& edges)  n 頂点の辺列 edges を始点別に詰める．
+
+    acl::internal::scc_graph
+      scc_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      num_vertices() → int  グラフの頂点数．
+      add_edge(int from, int to) → void  from から to へ有向辺を追加する．
+      scc_ids() → pair<int, vector<int>>  (強連結成分数, 各頂点のトポロジカル順の成分番号列)．
+      dfs(auto self, int v)（scc_ids 内） → void  頂点 v から探索し lowlink と所属成分を更新する．
+      scc() → vector<vector<int>>  強連結成分ごとの頂点列をトポロジカル順に並べたもの．
 */
 
 #include <bits/stdc++.h>

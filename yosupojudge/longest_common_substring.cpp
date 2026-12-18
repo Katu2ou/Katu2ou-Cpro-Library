@@ -7,6 +7,30 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/string.cpp
     https://judge.yosupo.jp/problem/longest_common_substring
+
+    [関数の引数と返り値]
+      main() → int  最長共通部分文字列を表す両文字列での半開区間を出力する．正常終了時は 0．
+      longest_common_substring(const string& s, const string& t) → array<int, 3>
+        最長共通部分文字列の (s での開始位置, t での開始位置, 長さ)．
+
+    acl
+      suffix_array(const vector<int>& s, int upper) → vector<int>
+        s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      suffix_array(const vector<T>& s) → vector<int>  s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      suffix_array(const string& s) → vector<int>  s の接尾辞の開始添字を辞書順に並べた列．upper は文字値の上限．
+      lcp_array(const vector<T>& s, const vector<int>& sa) → vector<int>
+        接尾辞配列 sa で隣接する接尾辞どうしの最長共通接頭辞長．
+      lcp_array(const string& s, const vector<int>& sa) → vector<int>
+        接尾辞配列 sa で隣接する接尾辞どうしの最長共通接頭辞長．
+      z_algorithm(const vector<T>& s) → vector<int>  i 番目が s と s[i:] の最長共通接頭辞長となる列．
+      z_algorithm(const string& s) → vector<int>  i 番目が s と s[i:] の最長共通接頭辞長となる列．
+
+    acl::internal
+      sa_naive(const vector<int>& s) → vector<int>  接尾辞を直接比較して作る接尾辞配列．
+      sa_doubling(const vector<int>& s) → vector<int>  比較長を倍にしながら作る接尾辞配列．
+      cmp(int x, int y)（sa_doubling 内） → bool  接尾辞の先頭と後半の順位を使った比較結果．
+      sa_is(const vector<int>& s, int upper) → vector<int>  文字値が 0 から upper の列 s の接尾辞配列．
+      induce(const vector<int>& lms)（sa_is 内） → void  LMS 位置の順から他の接尾辞の順を誘導し sa に書き込む．
 */
 
 #include <bits/stdc++.h>

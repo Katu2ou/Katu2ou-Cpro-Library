@@ -10,6 +10,60 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/sequence/binomial_coefficient/binomial_coefficient.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/binomial_coefficient
+
+    [関数の引数と返り値]
+      main() → int  各 n,k に対する C(n,k) の指定した法での剰余を出力する．正常終了時は 0．
+
+    suisen::barrett
+      barrett()  既定の初期状態を作る．
+      barrett(uint32_t M)  法 m と高速除算の補助定数を保存する．
+      mod() → int32_t  現在の法．
+      umod() → uint32_t  現在の法．
+      quo(uint64_t x) → uint64_t  x を法で割った商．
+      rem(uint64_t x) → uint32_t  x を法で割った余り．
+      quorem(uint64_t x) → pair<uint64_t, uint32_t>  x を法で割った (商, 余り)．
+      mul(uint32_t a, uint32_t b) → uint32_t  ab を法で割った余り．
+
+    suisen
+      binom_table(int n) → vector<vector<T>>  n までの二項係数の三角表．
+
+    suisen::binom_small_mod::binom_prime_power_mod
+      binom_prime_power_mod()  既定の初期状態を作る．
+      binom_prime_power_mod(uint32_t p, uint32_t q, uint32_t m)  素数 p の q 乗を法とする二項係数の表を準備する．
+      operator()(int64_t n_, int64_t k_) → int32_t  上段と下段を指定した二項係数を設定した法で割った余り．
+      invs(const vector<uint32_t>& vs) → vector<uint32_t>  列 vs の各要素の逆元を並べた列．
+
+    suisen::binom_small_mod
+      binom_small_mod()  既定の初期状態を作る．
+      binom_small_mod(int m)  法 m を素因数分解し，各素数べきに対する表を準備する．
+      operator()(long long n, long long k) → int  上段と下段を指定した二項係数を設定した法で割った余り．
+
+    suisen::binom_small_mod::crt_
+      crt_()  既定の初期状態を作る．
+      crt_(vector<int>&& m)  法の列 m の剰余を結合するための係数を準備する．
+      operator()(const vector<int>& r) → int  各法での剰余 r を中国剰余定理で復元した値．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder
+      pow_mod(long long x, long long n, int m) → long long  x^n mod m．
+      inv_mod(long long x, long long m) → long long  m を法とする x の逆元．互いに素であることが必要．
+      crt(const vector<long long>& r, const vector<long long>& m) → pair<long long, long long>
+        各 x≡r[i] (mod m[i]) を満たす (最小非負解, 法の最小公倍数)．解なしは (0,0)．
+      floor_sum(long long n, long long m, long long a, long long b) → long long  0≤i<n における ⌊(ai+b)/m⌋ の総和．
 */
 
 #include <bits/stdc++.h>

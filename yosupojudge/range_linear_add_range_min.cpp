@@ -11,6 +11,32 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/data_structure/range_linear_add_range_min/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/range_linear_add_range_min
+
+    [関数の引数と返り値]
+      main() → int  区間への一次式加算を反映した区間最小値を出力する．正常終了時は 0．
+      chmax(T& a, T b) → bool  b が大きければ a を更新し，更新の有無を返す．
+      chmin(T& a, T b) → bool  b が小さければ a を更新し，更新の有無を返す．
+      ceil(T x, U y) → T  第 1 引数を第 2 引数で割った商の天井．
+      floor(T x, U y) → T  第 1 引数を第 2 引数で割った商の床．
+      popcnt(T x) → int  x の立っているビット数．
+      topbit(T x) → int  x の最上位の立ったビットの位置．x=0 なら −1．
+      lowbit(T x) → int  x の最下位の立ったビットの位置．x=0 なら −1．
+
+    RangeLinearAddRangeMin
+      RangeLinearAddRangeMin()  既定の初期状態を作る．
+      RangeLinearAddRangeMin(vector<T>& a)  配列 a から区間ごとの下側凸包を構築する．
+      update(int L, int R, ll a, ll b) → void  [L,R) の各位置 i に ai+b を加える．
+      query(int L, int R) → ll  [L,R) の現在の最小値．
+      cross(const P& a, const P& b) → i128  ベクトル a,b の外積．
+      find(int i) → void  節点 i の両側の凸包を結ぶ橋を更新する．
+      subtree(int i) → ll  節点 i の部分木での遅延加算を含む最小値．
+      merge(Linear a, Linear b) → Linear  加算する一次式 a,b の係数ごとの和．
+      apply(P a, Linear b) → P  点 a の高さに一次式 b を加えた点．
+
+    RangeLinearAddRangeMin::P
+      P(ll _x = 0, ll _y = 0)  入力した座標から二次元ベクトルを作る．
+      operator+ / operator-(const P& p) → P  座標ごとに和・差を取ったベクトル．
+      operator< / operator== / operator!=(const P& p) → bool  左右の値を比較した真偽値．
 */
 
 #include <algorithm>

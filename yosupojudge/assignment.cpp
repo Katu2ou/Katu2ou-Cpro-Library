@@ -9,6 +9,19 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/graph/assignment_problem/assignment.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/assignment
+
+    [関数の引数と返り値]
+      main() → int  最小費用と各行に割り当てた列番号を出力する．正常終了時は 0．
+
+    suisen
+      assignment_problem(const vector<vector<T>>& a) → pair<T, vector<int>>
+        費用行列 a に対する (最小割当費用, 各行に割り当てた列番号)．
+      add_edge(int u, int v, int cap, T cost)（assignment_problem 内） → void
+        u→v に容量 cap，費用 cost の辺とその逆辺を追加する．
+      update_dist(int u, int eid)（assignment_problem 内） → bool  頂点 u の辺 eid により距離を緩和できたか．
+      sssp_dijkstra()（assignment_problem 内） → void  ポテンシャルで補正した費用で最短路を探索する．
+      sssp_dag()（assignment_problem 内） → void  DAG の順序で初期最短距離を求める．
+      update_potential()（assignment_problem 内） → void  最短距離を使ってポテンシャルを更新する．
 */
 
 #include <bits/stdc++.h>

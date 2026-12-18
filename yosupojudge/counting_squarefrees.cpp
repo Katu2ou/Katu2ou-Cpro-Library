@@ -10,6 +10,15 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/number/count_square_free/counting_squarefrees.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/counting_squarefrees
+
+    [関数の引数と返り値]
+      main() → int  N 以下の平方因子を持たない正整数の個数を出力する．正常終了時は 0．
+
+    suisen
+      floor_kth_root(T x, int k) → T  x の k 乗根の床．
+      ceil_kth_root(T x, int k) → T  x の k 乗根の天井．
+      count_square_free(long long n) → long long  1 以上 n 以下の平方因子を持たない整数の個数．
+      quo(int i)（count_square_free 内） → int  添字 i に対応する整数商．
 */
 
 #include <bits/stdc++.h>

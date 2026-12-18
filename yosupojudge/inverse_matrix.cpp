@@ -8,6 +8,50 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp (LazyMontgomeryModInt), matrix/matrix/matrix.cpp
     https://judge.yosupo.jp/problem/inverse_matrix
+
+    [関数の引数と返り値]
+      main() → int  逆行列を出力する．特異なら −1．正常終了時は 0．
+      GaussElimination(vector<vector<T>>& a, int pivot_end = -1, bool diagonalize = false) → pair<int, T>
+        a を行基本変形し (階数, 符号付きピボット積) を返す．pivot_end は対象列の終端，diagonalize で上側も消去．
+      inverse_matrix(const vector<vector<mint>>& a) → vector<vector<mint>>  正方行列 a の逆行列．特異なら空配列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+      read_matrix(int n, int m) → Matrix<mint>  標準入力から読み込んだ n 行 m 列の行列．
+
+    Matrix
+      Matrix()  既定の初期状態を作る．
+      Matrix(int n, int m)  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      Matrix(int n)  形状と初期値または二次元配列から作る．次数だけなら正方行列．
+      H() → int  行数．
+      W() → int  列数．
+      size() → int  行数．
+      operator[](int k) → const vector<T>&  指定行への参照．
+      operator[](int k) → vector<T>&  指定行への参照．
+      I(int n) → Matrix  n 次単位行列．
+      inverse() → Matrix  逆行列．特異なら空の行列．
+      determinant() → T  正方行列の行列式．
+      operator+= / operator-= / operator*=(const Matrix& B) → Matrix&  左辺を更新してその参照を返す．
+      operator^=(long long k) → Matrix&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator*(const Matrix& B) → Matrix  行列の演算結果．
+      operator^(const long long k) → Matrix  行列の指定指数乗．
+      operator== / operator!=(const Matrix& B) → bool  左右の値を比較した真偽値．
+      operator<<(ostream& os, const Matrix& p) → ostream&  値を出力して出力ストリームを返す．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

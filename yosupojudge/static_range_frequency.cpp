@@ -7,6 +7,36 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/wavelet-matrix.cpp
     https://judge.yosupo.jp/problem/static_range_frequency
+
+    [関数の引数と返り値]
+      main() → int  指定値の各区間での出現回数を出力する．正常終了時は 0．
+
+    bit_vector
+      get(u32 i) → u32  i 番目のビット．
+      set(u32 i) → void  i 番目を 1 にする．
+      bit_vector()  既定の初期状態を作る．
+      bit_vector(int _n)  指定したビット数の零列を作る．
+      init(int _n) → void  長さ _n の領域を初期化する．
+      build() → void  各ワードの累積個数を作る．
+      rank0(u32 i) → u32  [0,i) の 0 の個数．
+      rank1(u32 i) → u32  [0,i) の 1 の個数．
+
+    WaveletMatrix
+      WaveletMatrix(u32 _n)  長さ指定なら格納領域を用意し，列指定なら検索用の表も構築する．
+      WaveletMatrix(const vector<T>& _a)  長さ指定なら格納領域を用意し，列指定なら検索用の表も構築する．
+      build() → void  ビットごとに安定分割して検索用の表を作る．
+      set(u32 i, const T& x) → void  構築前に位置 i の値を x にする．
+      succ0(int l, int r, int h) → pair<u32, u32>  [l,r) を第 h ビットが指定値の側に写した次の区間．
+      succ1(int l, int r, int h) → pair<u32, u32>  [l,r) を第 h ビットが指定値の側に写した次の区間．
+      access(u32 k) → T  元の配列の k 番目の値．
+      kth_smallest(u32 l, u32 r, u32 k) → T  [l,r) で小さい順に 0 始まり k 番目の値．
+      kth_largest(int l, int r, int k) → T  [l,r) で大きい順に 0 始まり k 番目の値．
+      range_freq(int l, int r, T upper) → int
+        [l,r) のうち lower 以上 upper 未満の個数．lower 省略時は upper 未満の全て．
+      range_freq(int l, int r, T lower, T upper) → int
+        [l,r) のうち lower 以上 upper 未満の個数．lower 省略時は upper 未満の全て．
+      prev_value(int l, int r, T upper) → T  [l,r) で upper 未満の最大値．なければ T(−1)．
+      next_value(int l, int r, T lower) → T  [l,r) で lower 以上の最小値．なければ T(−1)．
 */
 
 #include <bits/stdc++.h>

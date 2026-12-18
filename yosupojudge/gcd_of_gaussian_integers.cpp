@@ -6,6 +6,16 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/gcd_of_gaussian_integers
+
+    [関数の引数と返り値]
+      main() → int  ガウス整数の最大公約数の実部と虚部を出力する．正常終了時は 0．
+      gaussian_gcd(Gaussian a, Gaussian b) → Gaussian  ガウス整数 a,b の最大公約数の一つ．
+      nearest(ll t)（gaussian_gcd 内） → auto  除算の分子 t から最寄りの整数に丸めた商．
+
+    Gaussian
+      norm() → ll  実部と虚部の二乗和．
+      conjugate() → Gaussian  虚部の符号を反転した共役元．
+      operator* / operator-(Gaussian b) → Gaussian  ガウス整数の演算結果．
 */
 
 #include <bits/stdc++.h>

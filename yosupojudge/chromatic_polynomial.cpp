@@ -8,6 +8,33 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/chromatic_polynomial
+
+    [関数の引数と返り値]
+      main() → int  彩色多項式の係数列を出力する．正常終了時は 0．
+      subset_product(const vector<mint>& a, const vector<mint>& b, int n) → vector<mint>
+        n 要素の集合上で，添字 S ごとに Σ_{T⊆S} a[T]b[S−T] を並べた列．
+      partition_weights(const vector<mint>& s, vector<mint> w) → vector<mint>
+        ブロックの重み s と集合の重み w からブロック数別に合計した列．
+      chromatic_polynomial(int n, const vector<pair<int, int>>& edges) → vector<mint>
+        n 頂点の辺列 edges から求めた彩色多項式の係数列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

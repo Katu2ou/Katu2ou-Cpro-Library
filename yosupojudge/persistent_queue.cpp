@@ -9,6 +9,14 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/data_structure/test/persistent_queue.test.cpp (MIT)
     https://judge.yosupo.jp/problem/persistent_queue
+
+    [関数の引数と返り値]
+      main() → int  指定した版の先頭を取り出すたびにその値を出力する．正常終了時は 0．
+
+    persistent_queue
+      persistent_queue()  既定の初期状態を作る．
+      pop(int t) → pair<int, T>  版 t の先頭を除いた (新しい版番号, 除いた要素)．
+      push(int t, const T& dat) → int  版 t の末尾に dat を加えた新しい版番号．
 */
 
 #include <bits/stdc++.h>

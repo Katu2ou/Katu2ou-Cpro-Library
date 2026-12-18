@@ -9,6 +9,21 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/range_query/static_range_mode_query/static_range_mode_query.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/static_range_mode_query
+
+    [関数の引数と返り値]
+      main() → int  各区間の最頻値と出現回数を出力する．正常終了時は 0．
+
+    suisen::StaticRangeModeQuery
+      StaticRangeModeQuery()  既定の初期状態を作る．
+      StaticRangeModeQuery(const vector<T>& a)  初期列 a をブロックに分割して範囲質問用の表を作る．
+      query(const int l, const int r) → pair<T, int>  非空区間 [l,r) の (最頻値の一つ, 出現回数)．
+      operator()(int l, int r) → pair<T, int>  非空区間 [l,r) の (最頻値の一つ, 出現回数)．
+      _query_blocks(int l_block, int r_block) → const auto&  ブロック範囲の前計算済みの最頻値情報への参照．
+      _query_blocks(int l_block, int r_block) → auto&  ブロック範囲の前計算済みの最頻値情報への参照．
+      _check_left_bound(int v, int pos_index, int l) → int  値 v の出現位置と左端 l から求めた出現回数の境界．
+      _check_right_bound(int v, int pos_index, int r) → int  値 v の出現位置と右端 r から求めた出現回数の境界．
+      _cld(int num, int den) → int  num/den の切り上げ．
+      _fld(int num, int den) → int  num/den の切り捨て．
 */
 
 #include <bits/stdc++.h>

@@ -7,6 +7,17 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/mirror_rebin.cpp, math/fast_factorization.cpp
     https://judge.yosupo.jp/problem/primitive_root
+
+    [関数の引数と返り値]
+      main() → int  各素数の原始根の一つを出力する．正常終了時は 0．
+      Modpow(__int128_t a, ll n, ll mo) → ll  a^n mod mo．
+      Multiple(__int128_t a, __int128_t b, ll mo) → ll  ab mod mo．
+      Mirror_Rebin(ll n) → bool  n が素数かを Miller–Rabin 法で判定した結果．
+      rho(ll n) → ll  n の非自明な因子を探索した結果．
+      factor_rec(ll n, vector<ll>& ans) → void  n を再帰的に分解し素因子を ans に追加する．
+      Fast_Factrization(ll n) → vector<pair<ll, ll>>  n の (素因数, 指数) の列．
+      Primitive_Root(ll p) → ll  素数 p を法とする原始根の一つ．
+      next(ll z)（rho 内） → auto  Pollard の ρ 法で z から移る次の値．
 */
 
 #include <bits/stdc++.h>

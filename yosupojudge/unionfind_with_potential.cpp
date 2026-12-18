@@ -8,6 +8,20 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/weighted-unionfind.cpp
     https://judge.yosupo.jp/problem/unionfind_with_potential
+
+    [関数の引数と返り値]
+      main() → int  制約の整合性と，求められる場合の重みの差を出力する．正常終了時は 0．
+      norm_mod(ll x) → ll  x を法の範囲に正規化した値．
+
+    WeightedUnionFind
+      WeightedUnionFind()  既定の初期状態を作る．
+      WeightedUnionFind(size_t n)  指定した個数の要素をそれぞれ独立な集合にする．
+      find(int i) → int  指定要素が属する集合の代表．
+      merge(int a, int b, Type w) → void  weight(b)−weight(a)=w となるよう両集合を併合する．
+      diff(int a, int b) → Type  同じ成分の a,b について b の重みから a の重みを引いた値．
+      connected(int a, int b) → bool  2 要素が同じ集合か．
+      size(int i) → int  指定要素を含む集合の大きさ．
+      weight(int i) → Type  根を基準とする i の重み．
 */
 
 #include <bits/stdc++.h>

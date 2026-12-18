@@ -9,6 +9,34 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/point_add_range_contour_sum/vertex_add_range_contour_sum_on_tree.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree
+
+    [関数の引数と返り値]
+      main() → int  頂点加算を反映した指定距離範囲の頂点値の和を出力する．正常終了時は 0．
+      op(long long x, long long y) → long long  x と y の和．
+      e() → long long  加算の単位元 0．
+
+    suisen::PointAddRangeContourSum::InternalSegmentTree
+      InternalSegmentTree(int n = 0)  長さまたは初期列に従って区間集約用の配列を構築する．
+      InternalSegmentTree(InputIterator first, InputIterator last)  長さまたは初期列に従って区間集約用の配列を構築する．
+      add(int i, const value_type& val) → void  指定位置の値に第 2 引数を加える．
+      sum(int l, int r) → value_type  半開区間 [l,r) の総和．
+
+    suisen::PointAddRangeContourSum
+      PointAddRangeContourSum(int n = 0, const value_type& fill_value = e())
+        頂点数または初期値列から木を用意する．辺の登録後に build する．
+      PointAddRangeContourSum(const vector<value_type>& a)
+        頂点数または初期値列から木を用意する．辺の登録後に build する．
+      add_edge(int u, int v) → void  u と v の間に木の辺を加える．
+      build() → void  重心分解し，各重心からの距離順にデータ構造を作る．
+      rec(auto rec, int r, int siz)（build 内） → int  根 r，頂点数 siz の成分を分割して重心を返す．
+      get_centroid(auto get_centroid, int u, int p)（build 内） → void  親 p を除き u 以下のサイズと重心を求める．
+      comp(int i, int j)（build 内） → bool  併合候補 i,j の優先順．
+      build_sequence(const int root_head, const bool child_index)（build 内） → sequence_type
+        枝ごとに距離順の対応表を作り，その順を使う区間データ構造を返す．
+      get(int u) → value_type  頂点 u の現在値．
+      add(int u, const value_type& val) → void  頂点 u に第 2 引数の値を加える．
+      sum(int u, int dl, int dr) → value_type  u からの距離が [dl,dr) の頂点値の総和．
+      reorder(int s) → void  列を内部の距離順に並べ替える．
 */
 
 #include <bits/stdc++.h>

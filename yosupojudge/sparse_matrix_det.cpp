@@ -9,6 +9,91 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/linear_algebra_matrix/test/det_of_blackbox_matrix.test.cpp (MIT)
     https://judge.yosupo.jp/problem/sparse_matrix_det
+
+    [関数の引数と返り値]
+      main() → int  疎行列の行列式を出力する．正常終了時は 0．
+      find_linear_recurrence(const vector<Tfield>& S) → pair<int, vector<Tfield>>  列 S の (漸化式の次数, 係数列)．
+      monomial_mod_polynomial(long long N, const vector<Tfield>& f_reversed) → vector<Tfield>
+        係数を逆順に持つ法多項式で x^N を割った余りの係数列．
+      guess_kth_term(const vector<Tfield>& initial_elements, long long k) → Tfield
+        初期列 initial_elements から漸化式を推定して得た第 k 項．
+      gen_random_vector(int len) → vector<ModInt>  長さ len の乱数ベクトル．
+      linear_system_solver_lanczos(const Matrix& A, const vector<T>& b) → vector<T>
+        行列ベクトル積を使って求めた Ax=b の解ベクトル．
+      blackbox_determinant(const Matrix& M) → Tp  行列 M の行列式の乱択計算結果．
+      reversed_minimal_polynomial_of_matrix(const Matrix& M) → vector<Tp>  行列 M の最小多項式を推定した逆順の係数列．
+      blackbox_matrix_pow_vec(const Matrix& A, long long k, vector<Tp> b) → vector<Tp>
+        行列 A の k 乗とベクトル b の積．
+      ntt(vector<MODINT>& a, bool is_inverse = false) → void  is_inverse に応じて a を順変換または逆変換する．
+      nttconv_(const vector<int>& a, const vector<int>& b) → vector<ModInt<MOD>>  指定素数を法とした a,b の畳み込み．
+      garner_ntt_(int r0, int r1, int r2, int mod) → long long  3 個の剰余 r0,r1,r2 から復元した値の mod による剰余．
+      nttconv(vector<MODINT> a, vector<MODINT> b, bool skip_garner) → vector<MODINT>
+        a,b の畳み込み．skip_garner で係数の復元方法を選ぶ．
+      nttconv(const vector<MODINT>& a, const vector<MODINT>& b) → vector<MODINT>
+        a,b の畳み込み．skip_garner で係数の復元方法を選ぶ．
+      adjust(poly C, const poly& B, Tfield d, Tfield b, int m)（find_linear_recurrence 内） → poly
+        不一致量 d に基づいて漸化式の候補 C を修正する．
+      self_conv(vector<Tfield> x)（monomial_mod_polynomial 内） → vector<Tfield>  x と自身の畳み込み．
+      applyD1(vector<T> v)（linear_system_solver_lanczos 内） → auto  v に対応する乱択対角行列を掛けたベクトル．
+      applyD2(vector<T> v)（linear_system_solver_lanczos 内） → auto  v に対応する乱択対角行列を掛けたベクトル．
+      applyAtilde(vector<T> v)（linear_system_solver_lanczos 内） → vector<T>  変換後の行列を v に掛けたベクトル．
+      dot(const vector<T>& vl, const vector<T>& vr)（linear_system_solver_lanczos 内） → T  2 ベクトルの内積．
+      scalar_vec(const T& x, vector<T> vec)（linear_system_solver_lanczos 内） → vector<T>  vec を x 倍したベクトル．
+
+    ModInt
+      mod() → int  現在の法．
+      get_primitive_root() → int  法の原始根．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      ModInt()  既定の初期状態を作る．
+      _setval(lint v) → ModInt&  v を格納し自身への参照を返す．
+      ModInt(lint v)  指定した整数から剰余類を作る．
+      pow(lint n) → ModInt  自身を指定された非負整数乗にした剰余．
+      _precalculation(int N) → void  N までの階乗・逆階乗などを準備する．
+      inv() → ModInt  法と互いに素な値の乗法逆元．
+      fac(int n) → ModInt  n!．
+      facinv(int n) → ModInt  n! の逆元．
+      doublefac(int n) → ModInt  n の二重階乗．
+      nCr(int n, int r) → ModInt  二項係数 C(n,r)．
+      nPr(int n, int r) → ModInt  n 個から r 個選ぶ順列数．
+      binom(long long n, long long r) → ModInt  二項係数 C(n,r)．
+      multinomial(const Vec& ks) → ModInt  各群の大きさに対応する多項係数．
+      multinomial(Args... args) → ModInt  各群の大きさに対応する多項係数．
+      catalan(int n) → ModInt  第 n カタラン数．
+      sqrt() → ModInt  法の下での平方根の一つ．平方根がなければ 0．
+      operator bool() → bool  非零かどうか．
+      operator+ / operator- / operator* / operator/(const ModInt& x) → ModInt  法の下での演算結果．
+      operator-() → ModInt  符号を反転した値．
+      operator+= / operator-= / operator*= / operator/=(const ModInt& x) → ModInt&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(lint a, const ModInt& x) → ModInt  法の下での演算結果．
+      operator== / operator!= / operator<(const ModInt& x) → bool  左右の値を比較した真偽値．
+      operator>>(istream& is, ModInt& x) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& os, const ModInt& x) → ostream&  値を出力して出力ストリームを返す．
+
+    sparse_matrix
+      sparse_matrix(int H = 0, int W = 0)  H 行 W 列で非零要素のない行列を用意する．
+      height() → int  行数．
+      width() → int  列数．
+      add_element(int i, int j, Tp val) → void  i 行 j 列に値 val を登録する．
+      prod(const vector<Tp>& vec) → vector<Tp>  列ベクトルを右から掛けた積．
+      prod_left(const vector<Tp>& vec) → vector<Tp>  行ベクトルを左から掛けた積．
+      vecvec() → vector<vector<Tp>>  全要素を二次元配列に展開したもの．
+
+    toeplitz_ntt
+      toeplitz_ntt(const vector<NTTModInt>& vh, const vector<NTTModInt>& vw)
+        対角線ごとの値から行列ベクトル積のための変換列を準備する．
+      height() → int  行数．
+      width() → int  列数．
+      prod(vector<NTTModInt> b) → vector<NTTModInt>  列ベクトルを右から掛けた積．
+      prod_left(vector<NTTModInt> b) → vector<NTTModInt>  行ベクトルを左から掛けた積．
+      vecvec() → vector<vector<NTTModInt>>  全要素を二次元配列に展開したもの．
+
+    square_toeplitz_ntt
+      square_toeplitz_ntt(const vector<NTTModInt>& t)  対角線ごとの値から行列ベクトル積のための変換列を準備する．
+      height() → int  行数．
+      width() → int  列数．
+      prod(vector<NTTModInt> b) → vector<NTTModInt>  列ベクトルを右から掛けた積．
+      prod_left(vector<NTTModInt> b) → vector<NTTModInt>  行ベクトルを左から掛けた積．
+      vecvec() → vector<vector<NTTModInt>>  全要素を二次元配列に展開したもの．
 */
 
 #include <bits/stdc++.h>

@@ -6,6 +6,10 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/number_of_subsequences
+
+    [関数の引数と返り値]
+      main() → int  相異なる非空部分列の個数を出力する．正常終了時は 0．
+      subsequence_count(const vector<int>& a) → int  列 a の空でない相異なる部分列の個数を 998244353 で割った余り．
 */
 
 #include <bits/stdc++.h>

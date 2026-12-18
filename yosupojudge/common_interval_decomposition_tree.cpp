@@ -9,6 +9,45 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/permutation_tree/common_interval_decomposition_tree.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/common_interval_decomposition_tree
+
+    [関数の引数と返り値]
+      main() → int  共通区間分解木の各節点の親・区間・種類を出力する．正常終了時は 0．
+      solve(vector<int> p) → void  順列 p の共通区間分解木を作り，各節点の親・区間・種類を出力する．
+      dfs(auto dfs, const suisen::PermutationTree& cur, int par)（solve 内） → void
+        親番号 par を伴って節点 cur をたどり，出力する節点情報を記録する．
+
+    suisen::PermutationTree
+      PermutationTree()  既定の初期状態を作る．
+      PermutationTree(const vector<int>& p)  順列または指定された区間から分解木の節点を作る．
+      length() → int  区間の長さ．
+      begin_index() → int  区間内の最小添字．
+      end_index() → int  区間の右端（含まない）．
+      min_index() → int  区間内の最小添字．
+      max_index() → int  区間内の最大添字．
+      get_index_range() → pair<int, int>  添字の半開区間．
+      get_index_range_closed() → pair<int, int>  添字の閉区間．
+      begin_value() → int  区間内の最小値．
+      end_value() → int  区間の最大値に 1 を足した値．
+      min_value() → int  区間内の最小値．
+      max_value() → int  区間内の最大値．
+      get_value_range() → pair<int, int>  値の半開区間．
+      get_value_range_closed() → pair<int, int>  値の閉区間．
+      is_join_node() → bool  隣接する子の連結も共通区間になる節点か．
+      dfs(auto dfs, const PermutationTree& u, size_t d)（operator<< 内） → void  u 以下を再帰的に処理する．
+      PermutationTree(int len, int il, int vl)  順列または指定された区間から分解木の節点を作る．
+      left_strong_intervals(const vector<int>& p) → vector<vector<int>>  順列 p の強区間の境界候補を端点別に集めた表．
+      erase(list_node_pointer node)（left_strong_intervals 内） → list_node_pointer  node を連結リストから外す．
+      pop_tail()（left_strong_intervals 内） → void  末尾の候補を外す．
+      rec_update(auto rec_update, minmax_stack& vals, list_node_pointer nr, auto comp)（left_strong_intervals 内） → bool
+        候補の境界と分割点を再帰的に更新する．
+      splitter_num(list_node_pointer node)（left_strong_intervals 内） → auto  node の分割点の数．
+      right_strong_intervals(vector<int> p) → vector<vector<int>>  順列 p の強区間の境界候補を端点別に集めた表．
+      connectable(const pair<int, int>& p, const pair<int, int>& q) → bool  隣り合う区間 p,q を結合できるか．
+      build(const vector<int>& p) → PermutationTree  順列 p に対応する共通区間分解木．
+      operator<<(ostream& out, const PermutationTree& t) → ostream&  値を出力して出力ストリームを返す．
+
+    suisen::PermutationTree::DoublyLinkedList
+      DoublyLinkedList(int idx)  添字 idx を持つリスト節点を作る．
 */
 
 #include <bits/stdc++.h>

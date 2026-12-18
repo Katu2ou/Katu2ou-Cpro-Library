@@ -7,6 +7,16 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/predecessor_problem
+
+    [関数の引数と返り値]
+      main() → int  集合の更新を処理し，所属判定または指定値の前後の要素を出力する．正常終了時は 0．
+
+    FastSet
+      FastSet(const string& s)  文字列 s で 1 の位置を集合に登録する．
+      contains(int k) → bool  k が集合にあるか．
+      set(int k, bool value) → void  value の真偽に応じて k を追加または削除する．
+      next(int k) → int  k 以上の最小要素．なければ −1．
+      prev(int k) → int  k 以下の最大要素．なければ −1．
 */
 
 #include <bits/stdc++.h>

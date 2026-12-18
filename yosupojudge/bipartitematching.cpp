@@ -7,6 +7,32 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/maxflow.cpp
     https://judge.yosupo.jp/problem/bipartitematching
+
+    [関数の引数と返り値]
+      main() → int  最大マッチングの辺数と左右の頂点対を出力する．正常終了時は 0．
+
+    acl::mf_graph
+      mf_graph()  既定の初期状態を作る．
+      mf_graph(int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int from, int to, Cap cap) → int  容量と始点・終点を指定して有向辺を加え，追加順の辺番号を返す．
+      get_edge(int i) → edge  辺番号に対応する端点・容量・現在の流量などの情報．
+      edges() → vector<edge>  追加順の全辺の現在の情報．
+      change_edge(int i, Cap new_cap, Cap new_flow) → void  辺 i の容量と流量を new_cap, new_flow に変更する．
+      flow(int s, int t) → Cap  s から t に追加で流せた量．flow_limit は追加量の上限．
+      flow(int s, int t, Cap flow_limit) → Cap  s から t に追加で流せた量．flow_limit は追加量の上限．
+      bfs()（flow 内） → void  残余容量のある辺をたどって距離ラベルを作る．
+      dfs(auto self, int v, Cap up)（flow 内） → Cap  距離ラベルに沿って増加路を探索し，追加できた流量を返す．
+      min_cut(int s) → vector<bool>  残余グラフで s から到達できるかを頂点順に並べた列．
+      residual_graph() → vector<vector<residual_edge>>  現在の残余グラフの情報．
+
+    acl::internal::simple_queue
+      reserve(int n) → void  n 要素分の領域を確保する．
+      size() → int  要素数．
+      empty() → bool  空なら true．
+      push(const T& t) → void  t を末尾に加える．
+      front() → T&  先頭要素．
+      clear() → void  全要素を取り除く．
+      pop() → void  先頭を取り除く．
 */
 
 #include <bits/stdc++.h>

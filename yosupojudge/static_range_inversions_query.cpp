@@ -9,6 +9,16 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/range_query/static_range_inversion_number_query/static_range_inversions_query.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/static_range_inversions_query
+
+    [関数の引数と返り値]
+      main() → int  各区間の転倒数を出力する．正常終了時は 0．
+
+    suisen::StaticRangeInversionNumberQuery
+      StaticRangeInversionNumberQuery(vector<T> a)  初期列 a をブロックに分割して範囲質問用の表を作る．
+      operator()(int l, int r) → long long  半開区間 [l,r) の転倒数．
+      build_pinv(const vector<T>& a) → vector<vector<long long>>  列 a からブロック境界を使う転倒数表を作って返す．
+      cmp_pair(auto& p, auto& q)（build_pinv 内） → bool  p,q の第 1 成分を指定の比較関数で比べた結果．
+      ceil_div(int num, int den) → int  num/den の切り上げ．
 */
 
 #include <bits/stdc++.h>

@@ -9,6 +9,56 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/point_get_range_contour_add_invertible/vertex_get_range_contour_add_on_tree.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree
+
+    [関数の引数と返り値]
+      main() → int  距離範囲への加算を反映した指定頂点の値を出力する．正常終了時は 0．
+      mapping(F f, T x) → T  x に f を加えた値．
+      composition(F f, F g) → F  更新量 f,g の和．
+      id() → F  更新の単位元 0．
+      inv(F f) → F  更新 f を取り消す加算量 −f．
+
+    suisen::default_operator
+      zero() → decltype(T { 0 })  加法単位元．
+      one() → decltype(T { 1 })  乗法単位元．
+      add(const T& x, const T& y) → decltype(x + y)  x+y．
+      sub(const T& x, const T& y) → decltype(x - y)  x−y．
+      mul(const T& x, const T& y) → decltype(x* y)  xy．
+      div(const T& x, const T& y) → decltype(x / y)  x/y．
+      mod(const T& x, const T& y) → decltype(x % y)  x を y で割った余り．
+      neg(const T& x) → decltype(-x)  x の符号反転．
+      inv(const T& x) → decltype(one<T>() / x)  x の乗法逆元．
+
+    suisen::default_operator_noref
+      zero() → decltype(T { 0 })  加法単位元．
+      one() → decltype(T { 1 })  乗法単位元．
+      add(T x, T y) → decltype(x + y)  x+y．
+      sub(T x, T y) → decltype(x - y)  x−y．
+      mul(T x, T y) → decltype(x* y)  xy．
+      div(T x, T y) → decltype(x / y)  x/y．
+      mod(T x, T y) → decltype(x % y)  x を y で割った余り．
+      neg(T x) → decltype(-x)  x の符号反転．
+      inv(T x) → decltype(one<T>() / x)  x の乗法逆元．
+
+    suisen::PointGetRangeContourAddOnTree::InternalFenwickTree
+      InternalFenwickTree()  既定の初期状態を作る．
+      InternalFenwickTree(int n)  長さまたは初期列に従って区間集約用の配列を構築する．
+      get(int i) → operator_type  位置 i に作用する更新の合成．
+      apply(int l, int r, const operator_type& f) → void  指定区間または接頭辞に f を作用させる．
+      apply(int r, const operator_type& f) → void  指定区間または接頭辞に f を作用させる．
+
+    suisen::PointGetRangeContourAddOnTree
+      PointGetRangeContourAddOnTree(int n = 0)  頂点数または初期値列から木を用意する．辺の登録後に build する．
+      add_edge(int u, int v) → void  u と v の間に木の辺を加える．
+      build(const vector<value_type>& a) → void  重心分解し，各重心からの距離順にデータ構造を作る．
+      rec(auto rec, int r, int siz)（build 内） → int  根 r，頂点数 siz の成分を分割して重心を返す．
+      get_centroid(auto get_centroid, int u, int p)（build 内） → void  親 p を除き u 以下のサイズと重心を求める．
+      comp(int i, int j)（build 内） → bool  併合候補 i,j の優先順．
+      build_sequence(const int root_head, const bool child_index)（build 内） → sequence_type
+        枝ごとに距離順の対応表を作り，その順を使う区間データ構造を返す．
+      get(int u) → value_type  頂点 u の現在値．
+      add(int u, const operator_type& f) → void  頂点 u に第 2 引数の値を加える．
+      apply(int u, int dl, int dr, const operator_type& f) → void  u からの距離が [dl,dr) の全頂点に f を適用する．
+      reorder(int s, const vector<value_type>& a) → void  列を内部の距離順に並べ替える．
 */
 
 #include <bits/stdc++.h>

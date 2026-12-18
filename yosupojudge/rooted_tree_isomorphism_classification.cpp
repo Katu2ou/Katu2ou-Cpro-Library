@@ -6,6 +6,12 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification
+
+    [関数の引数と返り値]
+      main() → int  根付き部分木の種類数と頂点別の同型類番号を出力する．正常終了時は 0．
+      classify(const vector<vector<int>>& children) → pair<int, vector<int>>
+        子リスト children から求めた (部分木の種類数, 頂点別の同型類番号)．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

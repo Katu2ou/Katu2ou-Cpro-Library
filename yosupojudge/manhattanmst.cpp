@@ -11,6 +11,46 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/graph/manhattan_mst/manhattanmst.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/manhattanmst
+
+    [関数の引数と返り値]
+      main() → int  マンハッタン最小全域木の総重みと端点対を出力する．正常終了時は 0．
+
+    suisen::FenwickTreePrefix
+      FenwickTreePrefix()  既定の初期状態を作る．
+      FenwickTreePrefix(int n)  長さまたは初期列に従って区間集約用の配列を構築する．
+      FenwickTreePrefix(const vector<T>& dat)  長さまたは初期列に従って区間集約用の配列を構築する．
+      apply(int i, const T& val) → void  位置 i に val を作用させる．
+      prefix_query(int r) → T  [0,r) の集約値．
+
+    suisen::internal::kruscal::KruscalMST
+      KruscalMST()  既定の初期状態を作る．
+      KruscalMST(const int n)  指定された頂点数で辺のないグラフを作る．
+      add_edge(const int u, const int v, const cost_type& cost) → void  端点とコストを持つ無向辺を候補に加える．
+      add_edge(const edge_type& e) → void  端点とコストを持つ無向辺を候補に加える．
+      build() → bool  Kruskal 法で木を構築し全頂点が連結になったかを返す．
+      get_weight() → cost_type  選んだ辺の重みの総和．
+      get_mst() → const vector<edge_type>&  選んだ辺の列への参照．
+
+    suisen::internal::manhattan_mst
+      op(pair<T, int> x, pair<T, int> y) → pair<T, int>  2 組 x,y の辞書順で大きい方．
+      e() → pair<T, int>  最大値取得の単位元．
+
+    suisen
+      manhattan_mst(vector<pair<T, T>> points) → KruscalMinimumSpanningTree<WeightType>
+        点列 points をマンハッタン距離で結ぶ最小全域木の情報．
+      make_edges(KruscalMinimumSpanningTree<WeightType>& mst)（manhattan_mst 内） → void
+        各方向の候補辺を mst に追加する．
+      compress(const T& x)（manhattan_mst 内） → auto  座標 x の圧縮添字．
+
+    atcoder::dsu
+      dsu()  既定の初期状態を作る．
+      dsu(int n)  n 個の独立な集合を作る．
+      merge(int a, int b) → int  a,b を含む集合を併合し代表を返す．
+      same(int a, int b) → bool  a,b が同じ集合か．
+      leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
+      size(int a) → int  a が属する集合の要素数．
+      groups() → vector<vector<int>>  連結成分ごとの要素列．
+      _leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
 */
 
 #include <bits/stdc++.h>

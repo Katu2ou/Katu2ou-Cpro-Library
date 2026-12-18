@@ -9,6 +9,53 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/number/stern_brocot_tree/stern_brocot_tree.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/stern_brocot_tree
+
+    [関数の引数と返り値]
+      main() → int  Stern–Brocot 木上の各操作の結果を出力する．正常終了時は 0．
+      query_encode_path() → void  入力分数への経路を左右の移動回数に符号化して出力する．
+      query_decode_path() → void  入力された経路が指す分数を出力する．
+      query_lca() → void  入力 2 節点の最近共通祖先の分数を出力する．
+      query_ancestor() → void  指定の深さの祖先を出力する．存在しなければ −1．
+      query_range() → void  指定節点の部分木の両境界を出力する．
+
+    suisen::sbt_node
+      sbt_node()  既定の初期状態を作る．
+      sbt_node(Int a, Int b)  分数または根からの経路を指定して Stern–Brocot 木の節点を作る．
+      sbt_node(const rational& x)  分数または根からの経路を指定して Stern–Brocot 木の節点を作る．
+      sbt_node(const sbt_path& path)  分数または根からの経路を指定して Stern–Brocot 木の節点を作る．
+      get() → rational  自身の表す既約分数．
+      range() → pair<rational, rational>  部分木の左境界と右境界の分数の組．
+      path() → const sbt_path&  根からの左右の移動を圧縮した経路．
+      depth() → Int  根からの辺数．
+      lca(const sbt_node& a, const sbt_node& b) → sbt_node  2 頂点の最近共通祖先．
+      lca(const sbt_node& other) → sbt_node  2 頂点の最近共通祖先．
+      dist(const sbt_node& a, const sbt_node& b) → Int  指定した 2 節点間の距離．1 引数なら自身からの距離．
+      dist(const sbt_node& other) → Int  指定した 2 節点間の距離．1 引数なら自身からの距離．
+      is_ancestor_of(const sbt_node& a) → bool  自身が a の祖先か．
+      is_descendant_of(const sbt_node& a) → bool  自身が a の子孫か．
+      move_up(Int k) → bool  k 回親へ移動できたか．
+      move_down_left(Int k) → void  左の子へ k 回移動する．
+      move_down_right(Int k) → void  右の子へ k 回移動する．
+      move_down(sbt_arc dir, Int k) → void  方向 dir の子へ k 回移動する．
+      move_to(const sbt_node& dst, Int k) → bool  dst に向かって k 辺進めたか．
+      compare_in_order(const sbt_node& a, const sbt_node& b) → int  中間順での a,b の比較結果．
+      compare_pre_order(const sbt_node& a, const sbt_node& b) → int  行きがけ順での a,b の比較結果．
+      compare_post_order(const sbt_node& a, const sbt_node& b) → int  帰りがけ順での a,b の比較結果．
+      auxiliary_tree(vector<sbt_node> xs) → auto  xs と必要な共通祖先をまとめた補助木．
+      less(const rational& a, const rational& b) → bool  補助木の構築に用いる訪問順の比較結果．
+      operator rational() → rational  指定した型に変換した値．
+      operator== / operator!= / operator< / operator> / operator<= / operator>=(const sbt_node& a, const sbt_node& b) → bool
+        左右の値を比較した真偽値．
+
+    suisen::sbt_node::AuxiliaryTree
+      AuxiliaryTree(int root, const vector<sbt_node>& nodes, const vector<vector<int>>& g)
+        根 root，節点列 nodes と隣接列 g を保持する．
+      size() → int  要素数．
+      root() → int  補助木の根番号．
+      operator[](int i) → vector<int>&  指定節点の隣接情報．
+      operator[](int i) → const vector<int>&  指定節点の隣接情報．
+      node(int i) → const sbt_node&  i 番目の分数に対応する節点への参照．
+      nodes() → const vector<sbt_node>&  対象節点列への参照．
 */
 
 #include <bits/stdc++.h>

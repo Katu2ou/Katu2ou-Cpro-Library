@@ -7,6 +7,10 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/counting_primes
+
+    [関数の引数と返り値]
+      main() → int  N 以下の素数の個数を出力する．正常終了時は 0．
+      prime_count(ll n) → ll  n 以下の素数の個数．
 */
 
 #include <bits/stdc++.h>

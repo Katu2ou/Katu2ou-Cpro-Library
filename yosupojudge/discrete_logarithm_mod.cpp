@@ -8,6 +8,11 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/discrete_log.cpp
     https://judge.yosupo.jp/problem/discrete_logarithm_mod
+
+    [関数の引数と返り値]
+      main() → int  x^k≡y (mod m) の最小非負解を出力する．なければ −1．正常終了時は 0．
+      coprime_log(ll x, ll y, ll p) → ll  x と p が互いに素のとき x^k≡y (mod p) の非負指数．なければ −1．
+      modlog(ll x, ll y, ll m) → ll  x^k≡y (mod m) の最小非負指数．なければ −1．
 */
 
 #include <bits/stdc++.h>

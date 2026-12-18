@@ -7,6 +7,11 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  convolution/gcd-lcm.cpp
     https://judge.yosupo.jp/problem/enumerate_primes
+
+    [関数の引数と返り値]
+      main() → int  素数の総数と指定間隔で取り出した素数列を出力する．正常終了時は 0．
+      prime_enumerate(int N) → vector<int>  N 以下の素数を昇順に並べた列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

@@ -13,6 +13,31 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  geometry/geometry-integer.cpp
     https://judge.yosupo.jp/problem/convex_layers
+
+    [関数の引数と返り値]
+      main() → int  各点が属する凸包の層番号を出力する．正常終了時は 0．
+      dot(const Point& a, const Point& b) → i64  2 ベクトルの内積．
+      cross(const Point& a, const Point& b) → i64  2 ベクトルの外積の符号付き成分．
+      det(const Point& a, const Point& b, const Point& c) → i64  (b−a) と (c−a) の外積．正なら反時計回り．
+      convex_layers(const vector<Point>& p) → vector<int>  各点が外側から何層目の凸包で除かれるかを表す列．
+
+    Point
+      operator== / operator<(const Point& o) → bool  左右の値を比較した真偽値．
+
+    Line
+      Line()  既定の初期状態を作る．
+      Line(Point a, Point b)  傾きと切片から一次関数を作る．
+
+    LeftHull
+      isleaf(int w) → bool  節点 w が葉か．
+      pull(int w) → void  w の左右の凸包を結ぶ橋を更新する．
+      build(int w, int L, int R) → void  [L,R) の点を使って節点 w 以下を構築する．
+      erase(int w, const int* first, const int* last) → int  指定した点を除き凸包を更新する．再帰版は更新後の根を返す．
+      get_hull(int w, int l, int r, vector<int>& res) → void
+        現在の凸包上の点番号列．再帰版は指定範囲を res に書き足す．
+      LeftHull(const vector<Point>& ps)  点列 ps から削除可能な凸包を構築する．
+      get_hull() → vector<int>  現在の凸包上の点番号列．再帰版は指定範囲を res に書き足す．
+      erase(const vector<int>& ids) → void  指定した点を除き凸包を更新する．再帰版は更新後の根を返す．
 */
 
 // Computes convex layers by repeatedly removing convex hull

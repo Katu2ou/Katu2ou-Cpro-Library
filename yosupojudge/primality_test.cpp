@@ -7,6 +7,12 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/mirror_rebin.cpp
     https://judge.yosupo.jp/problem/primality_test
+
+    [関数の引数と返り値]
+      main() → int  各整数が素数かの判定を出力する．正常終了時は 0．
+      Modpow(__int128_t a, ll n, ll mo) → ll  a^n mod mo．
+      Multiple(__int128_t a, __int128_t b, ll mo) → ll  ab mod mo．
+      Mirror_Rebin(ll n) → bool  n が素数かを Miller–Rabin 法で判定した結果．
 */
 
 #include <bits/stdc++.h>

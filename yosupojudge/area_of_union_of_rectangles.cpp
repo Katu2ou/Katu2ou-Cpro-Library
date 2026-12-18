@@ -11,6 +11,42 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/algorithm/area_of_union_of_rectangles/area_of_union_of_rectangles.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/area_of_union_of_rectangles
+
+    [関数の引数と返り値]
+      main() → int  長方形の和集合の面積を出力する．正常終了時は 0．
+
+    lazy_segtree::lazy_segtree
+      lazy_segtree()  既定の初期状態を作る．
+      lazy_segtree(int n)  長さ n の配列を単位元で初期化する．
+      lazy_segtree(const vector<S>& v)  配列 v を初期値として木を構築する．
+      set(int p, S x) → void  位置 p の値を x に置き換える．
+      get(int p) → S  位置 p の現在値．
+      prod(int l, int r) → S  [l,r) を左から結合した値．空なら単位元．
+      all_prod() → S  配列全体の積．
+      apply(int p, F f) → void  位置 p または [l,r) の各要素に作用 f を適用する．
+      apply(int l, int r, F f) → void  位置 p または [l,r) の各要素に作用 f を適用する．
+      max_right(int l) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      max_right(int l, G g) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      min_left(int r) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      min_left(int r, G g) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      update(int k) → void  節点 k の値を左右の子から再計算する．
+      all_apply(int k, F f) → void  節点 k の区間全体に f を反映し遅延作用も合成する．
+      push(int k) → void  節点 k の遅延作用を両方の子に伝える．
+
+    suisen::internal::area_of_union_of_rectangles
+      op(S<T> x, S<T> y) → S<T>  被覆数の最小値と，その値を取る区間の全長を結合した組．
+      e() → S<T>  空区間に対する集約の単位元．
+      mapping(int f, S<T> x) → S<T>  区間情報 x の被覆数に f を足した結果．
+      composition(int f, int g) → int  被覆数の変化量 f,g の和．
+      id() → int  被覆数を変えない 0．
+
+    suisen
+      area_of_union_of_rectangles(const vector<tuple<T, T, T, T>>& rects) → T  長方形列 rects の和集合の面積．
+
+    atcoder::internal
+      bit_ceil(unsigned int n) → unsigned int  n 以上の最小の 2 べき．
+      countr_zero(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      countr_zero_constexpr(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
 */
 
 #include <bits/stdc++.h>

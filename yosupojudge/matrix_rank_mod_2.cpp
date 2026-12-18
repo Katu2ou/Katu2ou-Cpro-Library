@@ -7,6 +7,14 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  matrix/matrix-f2/f2-matrix.cpp
     https://judge.yosupo.jp/problem/matrix_rank_mod_2
+
+    [関数の引数と返り値]
+      main() → int  F₂ 上の入力行列の階数を出力する．正常終了時は 0．
+
+    PackedMatrix
+      PackedMatrix(int n, int m)  指定した行数と列数の零行列を用意する．
+      set(int i, int j) → void  i 行 j 列のビットを立てる．
+      sweep() → int  F₂ 上で行列を掃き出して得る階数．
 */
 
 #include <bits/stdc++.h>

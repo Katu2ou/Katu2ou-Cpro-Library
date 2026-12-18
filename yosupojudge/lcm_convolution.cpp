@@ -7,6 +7,44 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp (LazyMontgomeryModInt), convolution/gcd-lcm.cpp
     https://judge.yosupo.jp/problem/lcm_convolution
+
+    [関数の引数と返り値]
+      main() → int  添字の最小公倍数ごとの積和を出力する．正常終了時は 0．
+      prime_enumerate(int N) → vector<int>  N 以下の素数を昇順に並べた列．
+      gcd_convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        gcd(i,j)=k ごとに a[i]b[j] を合計した列．
+      lcm_convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        lcm(i,j)=k ごとに a[i]b[j] を合計した列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    divisor_transform
+      zeta_transform(vector<T>& a) → void  a[i] を添字 i の約数上の和に変換する．
+      mobius_transform(vector<T>& a) → void  約数方向のゼータ変換をその場で元に戻す．
+      zeta_transform(map<I, T>& a) → void  a[i] を添字 i の約数上の和に変換する．
+      mobius_transform(map<I, T>& a) → void  約数方向のゼータ変換をその場で元に戻す．
+
+    multiple_transform
+      zeta_transform(vector<T>& a) → void  a[i] を添字 i の倍数上の和に変換する．
+      mobius_transform(vector<T>& a) → void  倍数方向のゼータ変換をその場で元に戻す．
+      zeta_transform(map<I, T>& a) → void  a[i] を添字 i の倍数上の和に変換する．
+      mobius_transform(map<I, T>& a) → void  倍数方向のゼータ変換をその場で元に戻す．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

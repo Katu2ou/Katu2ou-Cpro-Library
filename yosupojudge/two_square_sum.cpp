@@ -8,6 +8,24 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/mirror_rebin.cpp, math/fast_factorization.cpp
     https://judge.yosupo.jp/problem/two_square_sum
+
+    [関数の引数と返り値]
+      main() → int  2 つの平方数の和として表す非負整数対を出力する．正常終了時は 0．
+      Modpow(__int128_t a, ll n, ll mo) → ll  a^n mod mo．
+      Multiple(__int128_t a, __int128_t b, ll mo) → ll  ab mod mo．
+      Mirror_Rebin(ll n) → bool  n が素数かを Miller–Rabin 法で判定した結果．
+      rho(ll n) → ll  n の非自明な因子を探索した結果．
+      factor_rec(ll n, vector<ll>& ans) → void  n を再帰的に分解し素因子を ans に追加する．
+      Fast_Factrization(ll n) → vector<pair<ll, ll>>  n の (素因数, 指数) の列．
+      gaussian_gcd(Gaussian a, Gaussian b) → Gaussian  ガウス整数 a,b の最大公約数の一つ．
+      two_squares(ll n) → set<pair<ll, ll>>  x²+y²=n となる非負整数の組の集合．
+      next(ll z)（rho 内） → auto  Pollard の ρ 法で z から移る次の値．
+      nearest(ll t)（gaussian_gcd 内） → auto  除算の分子 t から最寄りの整数に丸めた商．
+
+    Gaussian
+      norm() → ll  実部と虚部の二乗和．
+      conjugate() → Gaussian  虚部の符号を反転した共役元．
+      operator* / operator-(Gaussian b) → Gaussian  ガウス整数の演算結果．
 */
 
 #include <bits/stdc++.h>

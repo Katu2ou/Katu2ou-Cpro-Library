@@ -7,6 +7,31 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp (LazyMontgomeryModInt), matrix/matrix/linear_equation.cpp
     https://judge.yosupo.jp/problem/system_of_linear_equations
+
+    [関数の引数と返り値]
+      main() → int  一次方程式系の特殊解と核の基底を出力する．解なしは −1．正常終了時は 0．
+      GaussElimination(vector<vector<T>>& a, int pivot_end = -1, bool diagonalize = false) → pair<int, T>
+        a を行基本変形し (階数, 符号付きピボット積) を返す．pivot_end は対象列の終端，diagonalize で上側も消去．
+      LinearEquation(vector<vector<T>> a, vector<T> b) → vector<vector<T>>
+        ax=b の特殊解を先頭に，零空間の基底を続けた列．解なしなら空列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

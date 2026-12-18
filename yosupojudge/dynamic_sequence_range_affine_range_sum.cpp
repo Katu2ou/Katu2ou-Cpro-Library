@@ -9,6 +9,51 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/rbst.cpp, fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum
+
+    [関数の引数と返り値]
+      main() → int  列の挿入・削除・反転・一次変換を処理し，質問区間の和を出力する．正常終了時は 0．
+
+    RBST::NODE
+      NODE(VAL v, unsigned p)  初期値 v と優先度 p を持つ節点を作る．
+      apply(VAL scale, VAL shift) → void  各値を scale 倍して shift を加え，和と遅延情報を更新する．
+      reverse() → void  左右を入れ替えて反転フラグを切り替える．
+
+    RBST
+      RBST()  既定の初期状態を作る．
+      RBST(const RBST&)  この操作は禁止．
+      size(NODE* x) → int  部分木 x または列全体の要素数．
+      size() → int  部分木 x または列全体の要素数．
+      sum(NODE* x) → VAL  部分木 x または列全体の和．
+      sum() → VAL  部分木 x または列全体の和．
+      update(NODE* x) → NODE*  x のサイズと和を再計算して x を返す．
+      push(NODE* x) → void  x の反転と一次変換を子に伝える．
+      merge(NODE* left, NODE* right) → NODE*  left の後に right を連結した根．
+      split(NODE* node, int k) → pair<NODE*, NODE*>  先頭 k 要素と残りに分けた 2 根．
+      insert(int i, VAL v) → void  位置 i に v を挿入する．
+      erase(int i) → void  位置 i の要素を削除する．
+      reverse(int l, int r) → void  [l,r) の要素順を反転する．
+      apply(int l, int r, VAL a, VAL b) → void  [l,r) の値 v を av+b に変更する．
+      apply(NODE* x, int l, int r, VAL a, VAL b) → void  [l,r) の値 v を av+b に変更する．
+      prod(int l, int r) → VAL  [l,r) の総和．
+      prod(NODE* x, int l, int r) → VAL  [l,r) の総和．
+      operator=(const RBST&) → RBST&  使用不可．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

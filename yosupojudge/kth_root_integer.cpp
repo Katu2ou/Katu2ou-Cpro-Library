@@ -7,6 +7,11 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/kth-root-integral.cpp
     https://judge.yosupo.jp/problem/kth_root_integer
+
+    [関数の引数と返り値]
+      main() → int  整数の k 乗根の床を出力する．正常終了時は 0．
+      kth_root_integral(uint64_t a, uint64_t k) → uint64_t  ⌊a^(1/k)⌋．
+      check(__uint128_t n)（kth_root_integral 内） → bool  n^k≤a か．
 */
 
 #include <bits/stdc++.h>

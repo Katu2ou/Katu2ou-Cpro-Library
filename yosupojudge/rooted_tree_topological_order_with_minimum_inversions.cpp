@@ -8,6 +8,21 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/01-on-tree.cpp
     https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions
+
+    [関数の引数と返り値]
+      main() → int  最小転倒数とその頂点順を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    ZeroOneOnTree::Compare
+      operator()(const HeapNode& a, const HeapNode& b) → bool  ブロック a,b の転倒数を抑える併合優先順の比較結果．
+
+    ZeroOneOnTree
+      ZeroOneOnTree(int n, int root = 0)  n 頂点で根が root の木に対して併合用の情報を初期化する．
+      set_parent(int v, int p) → void  v の親を p に設定する．
+      set_value(int v, int x) → void  v のビットを x にする．
+      set_block(int v, ll z, ll o) → void  v に 0 が z 個，1 が o 個のブロックを設定する．
+      find(int v) → int  v が属する縮約ブロックの代表．
+      solve() → pair<ll, vector<int>>  (最小転倒数, それを実現する頂点のトポロジカル順)．
 */
 
 #include <bits/stdc++.h>

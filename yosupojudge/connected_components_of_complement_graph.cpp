@@ -6,6 +6,11 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/connected_components_of_complement_graph
+
+    [関数の引数と返り値]
+      main() → int  補グラフの連結成分ごとの頂点列を出力する．正常終了時は 0．
+      complement_components(const vector<vector<int>>& g) → vector<vector<int>>  g の補グラフの連結成分ごとの頂点列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
 */
 
 #include <bits/stdc++.h>

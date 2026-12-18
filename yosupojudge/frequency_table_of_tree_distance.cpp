@@ -10,6 +10,179 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/frequency_table_of_tree_distance/frequency_table_of_tree_distance.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/frequency_table_of_tree_distance
+
+    [関数の引数と返り値]
+      main() → int  各距離の無順序頂点対の数を出力する．正常終了時は 0．
+
+    suisen::Graph::Edge
+      operator int() → int  辺の行き先となる頂点番号．
+
+    suisen::Graph::AdjacentList
+      AdjacentList()  既定の初期状態を作る．
+      size() → int  要素数．
+      empty() → bool  空なら true．
+      capacity() → int  確保済みの容量．
+      operator[](int i) → value_type&  指定位置の要素．
+      operator[](int i) → const value_type&  指定位置の要素．
+      at(uint32_t i) → value_type&  添字 i の要素への参照．
+      at(uint32_t i) → const value_type&  添字 i の要素への参照．
+      data() → value_type*  隣接列の先頭へのポインタ．
+      begin() → iterator  先頭を指すイテレータ．
+      end() → iterator  末尾の次を指すイテレータ．
+      cbegin() → const_iterator  先頭を指すイテレータ．
+      cend() → const_iterator  末尾の次を指すイテレータ．
+      rbegin() → reverse_iterator  末尾から読み始める逆イテレータ．
+      rend() → reverse_iterator  先頭の手前を表す逆イテレータ．
+      crbegin() → const_reverse_iterator  末尾から読み始める逆イテレータ．
+      crend() → const_reverse_iterator  先頭の手前を表す逆イテレータ．
+      erase(const_iterator pos) → void  指定位置またはイテレータ範囲の辺を削除する．
+      erase(const_iterator first, const_iterator last) → void  指定位置またはイテレータ範囲の辺を削除する．
+      pop_back() → void  末尾要素を取り除く．
+      clear() → void  全要素を取り除く．
+      back() → const value_type&  末尾要素．
+      back() → value_type&  末尾要素．
+      front() → const value_type&  先頭要素．
+      front() → value_type&  先頭要素．
+      push_back(const value_type& x) → void  末尾に要素を加える．
+      emplace_back(Args &&...args) → void  引数から辺を構築して末尾に追加する．
+      insert(const_iterator pos, const value_type& x) → void  pos の前に指定の辺を挿入する．
+      insert(const_iterator pos, int num, const value_type& x) → void  pos の前に指定の辺を挿入する．
+      insert(const_iterator pos, RandomAccessIterator first, RandomAccessIterator last) → void
+        pos の前に指定の辺を挿入する．
+      insert(const_iterator pos, initializer_list<value_type> il) → void  pos の前に指定の辺を挿入する．
+      emplace(const_iterator pos, Args &&...args) → void  pos の前に指定の辺を挿入する．
+      shift_back(iterator pos, int num = 1) → iterator  pos 以降を num 個分後ろに移して空いた位置を返す．
+
+    suisen::Graph
+      Graph()  既定の初期状態を作る．
+      Graph(const int n, const vector<input_edge_type>& edges, GraphTag, vector<int> cap = {})
+        指定されたグラフまたは辺リストを隣接リストに変換する．
+      Graph(const vector<vector<edge_type>>& g)  指定されたグラフまたは辺リストを隣接リストに変換する．
+      create_directed_graph(const int n, const vector<input_edge_type>& edges, const vector<int>& cap = {}) → Graph
+        n 頂点と辺列 edges から作る有向グラフ．cap は領域の予約指定．
+      create_undirected_graph(const int n, const vector<input_edge_type>& edges, const vector<int>& cap = {}) → Graph
+        辺列を双方向に登録した n 頂点の無向グラフ．
+      operator[](int i) → adjacent_list&  指定頂点の隣接リスト．
+      operator[](int i) → const adjacent_list&  指定頂点の隣接リスト．
+      size() → int  頂点数．
+      shrink_to_fit() → void  各隣接リストの余分な領域を詰める．
+      get_weight(const edge_type& edge) → weight_type_or_1  辺の重み．重みなしなら 1．
+      reversed(const vector<int>& cap = {}) → Graph  全辺の向きを反転したグラフ．
+      dfs_tree(int start = 0) → DFSTree  start を起点とする DFS 木の情報．
+      make_edges(const vector<vector<edge_type>>& g) → vector<input_edge_type>  g から取り出した入力形式の辺列．
+      make_edge(int i, const edge_type& e) → input_edge_type  始点 i と隣接要素 e を入力形式にした辺．
+
+    suisen::GraphBuilder
+      GraphBuilder(int n = 0)  指定された頂点数で辺のないグラフを作る．
+      add_edge(const edge_type& edge) → void  辺 edge を登録する．
+      emplace_edge(Args &&...args) → void  引数から辺を構築して追加する．
+      add_edges(const EdgeContainer& edges) → void  辺列をまとめて追加する．
+      build() → Graph<weight_type>  頂点数と辺列から構築したグラフ．内部の辺列は移動される．
+      build_without_move() → Graph<weight_type>  内部の辺列を保持したまま構築したグラフ．
+      build(const int n, const vector<edge_type>& edges) → Graph<weight_type>
+        頂点数と辺列から構築したグラフ．内部の辺列は移動される．
+      check_not_moved() → void  辺列がまだ移動されていないことを確認する．
+
+    suisen::internal::CentroidDecomposition
+      CentroidDecomposition(const graph_type& g)  グラフ g から重心分解の情報を作る．
+      dct_parent(int i) → int  重心木での i の親．
+      dct_depth(int i) → int  重心木での i の深さ．
+      dct_size(int i) → int  i を重心に選んだ成分の大きさ．
+      build() → void  木を重心で再帰分割して重心木を作る．
+
+    suisen::internal::CentroidDecompositionUnweighted
+      collect(int root, int root_val = 0) → vector<vector<pair<int, int>>>
+        root から root_val を初期値としてたどった (頂点, 経路の値) を枝ごとにまとめた列．
+
+    suisen::internal::CentroidDecompositionWeighted
+      collect(int root, Op op, weight_type root_val) → vector<vector<pair<int, weight_type>>>
+        root から root_val を初期値としてたどった (頂点, 経路の値) を枝ごとにまとめた列．
+
+    suisen::Timer
+      Timer()  既定の初期状態を作る．
+      start() → void  計測の開始時刻を記録する．
+      elapsed() → double  開始からの経過時間を TimeUnit で表した値．
+      measure(Proc&& proc) → double  処理 proc を実行して測った経過時間．
+
+    suisen
+      frequency_table_of_tree_distance(const size_t n, const vector<pair<int, int>>& edges) → vector<long long>
+        距離ごとの無順序頂点対の個数を並べた列．
+      garner(mint1 x1, mint2 x2)（frequency_table_of_tree_distance 内） → long long
+        2 つの法での剰余 x1,x2 を結合した整数値．
+
+    atcoder::internal
+      bit_ceil(unsigned int n) → unsigned int  n 以上の最小の 2 べき．
+      countr_zero(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      countr_zero_constexpr(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+      butterfly(vector<mint>& a) → void  係数列をその場で数論変換する．
+      butterfly_inv(vector<mint>& a) → void  変換列をその場で逆変換する．長さによる除算は呼び出し側で行う．
+      convolution_naive(const vector<mint>& a, const vector<mint>& b) → vector<mint>  係数を直接掛けて得る畳み込み．
+      convolution_fft(vector<mint> a, vector<mint> b) → vector<mint>  高速変換による畳み込みの係数列．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::internal::fft_info
+      fft_info()  既定の初期状態を作る．
+
+    atcoder
+      convolution(vector<mint>&& a, vector<mint>&& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<mint>& a, const vector<mint>& b) → vector<mint>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution(const vector<T>& a, const vector<T>& b) → vector<T>
+        a と b の多項式積の係数列を指定した法で計算したもの．
+      convolution_ll(const vector<long long>& a, const vector<long long>& b) → vector<long long>
+        a と b の整数畳み込み．各係数は long long に収まること．
 */
 
 #include <bits/stdc++.h>

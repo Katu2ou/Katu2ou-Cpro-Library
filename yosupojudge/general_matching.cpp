@@ -6,6 +6,23 @@
     頂点は 0 始まり．各辺を 1 回ずつ入力し，末尾の main() のように呼び出す．
     使用ライブラリ  graph/general-matching.cpp
     https://judge.yosupo.jp/problem/general_matching
+
+    [関数の引数と返り値]
+      main() → int  最大マッチングの辺数と端点対を出力する．正常終了時は 0．
+      general_matching_mate(int n, const vector<pair<int, int>>& edges) → vector<int>
+        頂点ごとの最大マッチングの相手．未対応は −1．
+      general_matching_indices(int n, const vector<pair<int, int>>& edges) → vector<int>
+        n 頂点の最大マッチングに使う edges の添字列．
+      general_matching(int n, const vector<pair<int, int>>& edges) → vector<pair<int, int>>
+        最大マッチングの端点対の列．
+
+    GeneralMatchingSolver
+      GeneralMatchingSolver(int n_)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int u, int v) → void  無向辺 (u,v) を追加する．
+      lca(int a, int b) → int  交互木上で a,b の属する花の共通基点．
+      mark_path(int v, int b, int child) → void  v から基点 b までを花に含め親を付け替える．
+      find_path(int root) → int  root から増加路を探し，終点または失敗時に −1 を返す．
+      solve() → void  増加路を反転し，最大マッチングの相手を mate に保存する．
 */
 
 /*

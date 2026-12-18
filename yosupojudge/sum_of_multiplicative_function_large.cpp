@@ -14,6 +14,39 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/sum_of_multiplicative_function_large
+
+    [関数の引数と返り値]
+      main() → int  指定した乗法的関数の累積和を出力する．正常終了時は 0．
+      prime_enumerate(int N) → vector<int>  N 以下の素数を昇順に並べた列．
+      f(long long p, long long e) → mint  素数べき p^e における関数値 Ae+Bp．
+
+    mf_prefix_sum
+      mf_prefix_sum(i64 m)  上限 m の整数商ごとに素数の累積情報を格納する領域を準備する．
+      weighted_prime_table(T a, T b) → vector<T>  係数 a,b で重みを付けた素数の累積和表．
+      update(int dst, const Entry& src)（weighted_prime_table 内） → void  src の寄与を dst に反映する．
+      dfs(int i, int c, i64 prod, T cur) → void
+        素因数を順に選び，積 prod と関数値 cur から乗法的関数の寄与を計算する．
+      run(vector<T>& fprime) → T  素数上の情報 fprime を使って計算した乗法的関数の累積和．
+      md(i64 n, i64 d) → i64  n を d で割った整数商．
+      idx(i64 n) → i64  値 n を表す圧縮添字．
+      set_buf(vector<T>& _buf) → void  計算用の領域 _buf を設定する．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <cassert>

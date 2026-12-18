@@ -7,6 +7,22 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/kruskal.cpp
     https://judge.yosupo.jp/problem/minimum_spanning_tree
+
+    [関数の引数と返り値]
+      main() → int  最小全域木の総重みと辺番号列を出力する．正常終了時は 0．
+      Kruskal(int N, vector<Edge> edges) → vector<Edge>  N 頂点と辺列 edges から選んだ最小全域森の辺列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    Edge
+      operator<(const Edge& e) → bool  左右の値を比較した真偽値．
+
+    UnionFind
+      UnionFind()  既定の初期状態を作る．
+      UnionFind(size_t n)  指定した個数の要素をそれぞれ独立な集合にする．
+      find(int i) → int  指定要素が属する集合の代表．
+      merge(int a, int b) → void  2 要素の集合を併合する．
+      connected(int a, int b) → bool  2 要素が同じ集合か．
+      size(int i) → int  指定要素を含む集合の大きさ．
 */
 
 #include <bits/stdc++.h>

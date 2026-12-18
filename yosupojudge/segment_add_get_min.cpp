@@ -9,6 +9,27 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/segment_tree/li_chao_segment_tree/segment_add_get_min.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/segment_add_get_min
+
+    [関数の引数と返り値]
+      main() → int  線分追加を反映し，各 x での最小値を出力する．線分がなければ INFINITY．正常終了時は 0．
+
+    suisen::LiChaoSegmentTree::Line
+      operator()(T x) → T  直線 ax+b の x での値．
+      operator==(const Line& other) → bool  左右の値を比較した真偽値．
+      operator-() → Line  符号を反転した値．
+
+    suisen::LiChaoSegmentTree
+      LiChaoSegmentTree()  既定の初期状態を作る．
+      LiChaoSegmentTree(const vector<T>& query_coordinates)  問い合わせで使う全座標 query_coordinates を登録する．
+      add_segment(T min_x, T max_x, T a, T b) → void
+        閉区間 [min_x,max_x] に直線 ax+b を追加する．問題の [l,r) は l,r−1 を渡す．
+      add_line(T a, T b) → void  登録座標の全域に直線 ax+b を追加する．
+      operator()(T x) → optional<T>  登録座標 x における最適値（本問では最小値）．有効な線がなければ nullopt．
+      query(T x) → optional<T>  登録座標 x における最適値（本問では最小値）．有効な線がなければ nullopt．
+      ceil_pow2(int n) → int  n 以上の最小の 2 べき．
+      floor_log2(int n) → int  正整数の 2 を底とする対数の床．
+      get_index_range(int k) → pair<int, int>  節点 k が担当する添字の半開区間．
+      add_segment(int k, Line f) → void  節点 k が担当する区間だけに直線 f を挿入する．
 */
 
 #include <bits/stdc++.h>

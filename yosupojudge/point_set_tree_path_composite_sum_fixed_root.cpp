@@ -10,6 +10,94 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/data_structure/test/static_toptree.test.cpp (MIT)
     https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root
+
+    [関数の引数と返り値]
+      main() → int  更新後の固定根への経路の合成値の総和を出力する．正常終了時は 0．
+
+    static_toptree_structure
+      hld_dfs(int now, int prv) → int  親 prv を除いて now 以下の重い子を決定し部分木サイズを返す．
+      create(int k, int l, int r, NodeType t) → int  種類 t，子 l,r の節点を作り番号を返す．
+      merge(const vector<pair<int, int>>& a, NodeType t) → pair<int, int>
+        節点列 a を型 t の演算で併合した (根番号, サイズ)．
+      compress(int i) → pair<int, int>  i からの重いパスを縦に併合した (根番号, サイズ)．
+      rake(int i) → pair<int, int>  i の軽い子を横に併合した (根番号, サイズ)．
+      add_edge(int i) → pair<int, int>  枝を付ける操作の (節点番号, サイズ)．
+      add_vertex(int i) → pair<int, int>  頂点 i を付ける操作の (節点番号, サイズ)．
+      static_toptree_structure(const vector<vector<int>>& to, int root)
+        隣接リスト to と根 root から静的な木の分解を構築する．
+      size() → int  要素数．
+      dfs_postorder(Callback f) → void  子から親への順に全節点で f を呼ぶ．
+      rec(auto&& self, int now)（dfs_postorder 内） → void  now 以下を後行順に巡回する．
+      path_to_root(int v, Callback f) → void  v から根までの各節点に f を適用する．
+
+    static_toptree
+      _update(int i) → void  節点 i の種類に応じて値を再計算する．
+      static_toptree(const static_toptree_structure& stts, TreeDP& tree_dp)
+        分解構造 stts と集約演算 tree_dp から各節点の値を作る．
+      set(int i) → void  頂点 i の変更を根まで反映する．
+      all_prod() → Path  木全体の集約値．
+      get_subtree(int i) → Path  頂点 i を根とする部分木の集約値．
+
+    tree_dp
+      vertex(int i) → Path  頂点 i 単体のパス情報．
+      compress(const Path& p, const Path& c) → Path  親側 p と子側 c を縦に連結したパス情報．
+      rake(const Point& l, const Point& r) → Point  2 つの枝 l,r を横にまとめた情報．
+      add_edge(const Path& d) → Point  パス d から親へ伝える枝の情報．
+      add_vertex(const Point& d, int i) → Path  枝の集約値 d に頂点 i を加えたパス情報．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

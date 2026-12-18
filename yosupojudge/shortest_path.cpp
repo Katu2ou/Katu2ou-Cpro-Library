@@ -8,6 +8,29 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/shortest-path.cpp
     https://judge.yosupo.jp/problem/shortest_path
+
+    [関数の引数と返り値]
+      main() → int  最短距離と経路の辺列を出力する．到達不能なら −1．正常終了時は 0．
+
+    shortest_path
+      build_() → void  辺リストから隣接リストを構築する．
+      shortest_path(int V = 0)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int s, int t, T w) → void  s→t に重み w の辺を追加する．
+      add_bi_edge(int u, int v, T w) → void  u,v 間に重み w の辺を両方向に追加する．
+      dijkstra(int s, int t = INVALID) → void
+        非負辺で s からの最短距離と前駆頂点を更新する．t 指定時はそこで打ち切れる．
+      dijkstra_vquad(int s, int t = INVALID) → void
+        非負辺で s からの最短距離と前駆頂点を更新する．t 指定時はそこで打ち切れる．
+      bellman_ford(int s, int nb_loop) → bool  s から最大 nb_loop 回緩和し，更新が止まれば true．
+      spfa(int s) → void  始点 s から更新候補をキューで管理して最短距離を求める．
+      zero_one_bfs(int s, int t = INVALID) → void
+        辺の重みが 0 または一定の正値のとき両端キューで s からの距離を求める．
+      dial(int s, int t = INVALID) → void  非負整数重みの辺をバケットで処理し s からの距離を求める．
+      dag_solver(int s) → bool  s からトポロジカル順に緩和し，閉路がなければ true．
+      retrieve_path(int goal) → vector<int>  直前の始点から goal までの頂点列を前駆情報から復元したもの．
+      solve(int s, int t = INVALID) → void  重みの条件に合う方法で s からの最短距離を内部に保存する．
+      floyd_warshall() → vector<vector<T>>  全頂点対の最短距離行列．
+      to_dot(string filename = "shortest_path") → void  filename にグラフを DOT 形式で出力する．
 */
 
 #include <bits/stdc++.h>

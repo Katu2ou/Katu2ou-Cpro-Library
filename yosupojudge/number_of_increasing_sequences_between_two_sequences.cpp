@@ -9,6 +9,60 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．畳み込みの関数引数には C++17 で利用できる明示的なテンプレート引数を用いた．
     https://github.com/hitonanode/cplib-cpp/blob/30eca5de7eb8e520cd13d5d7fd23d9edaeebe60e/other_algorithms/test/north_east_lattice_paths.test.cpp (MIT)
     https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences
+
+    [関数の引数と返り値]
+      main() → int  上下限を満たす単調列の個数を出力する．正常終了時は 0．
+      NorthEastLatticePathsParallel(const vector<MODINT>& bottom, long long dx_init, long long y, int len, Convolution convolve) → vector<MODINT>
+        下辺 bottom から平行な辺の指定位置へ至る経路数 len 個．
+      NorthEastLatticePathsVertical(const vector<MODINT>& bottom, int x, int dy_init, int len, Convolution convolve) → vector<MODINT>
+        下辺 bottom から垂直な辺の指定位置へ至る経路数 len 個．
+      NorthEastLatticePathsInRectangle(const vector<MODINT>& left, const vector<MODINT>& bottom, Convolution convolve) → auto
+        左辺 left と下辺 bottom から長方形の反対側の二辺へ伝えた経路数．
+      NorthEastLatticePathsBounded(const vector<int>& ub, const vector<MODINT>& left, const vector<MODINT>& bottom, Convolution convolve) → auto
+        上限 ub の下で左辺・下辺の初期値から求めた境界の経路数．
+      NorthEastLatticePathsBothBounded(const vector<int>& lb, const vector<int>& ub, const vector<MODINT>& left, Convolution convolve) → vector<MODINT>
+        下限 lb と上限 ub の間を通る経路数の列．
+      CountBoundedMonotoneSequence(vector<int> ub, Convolution convolve) → MODINT
+        指定された境界を満たす単調列の個数．convolve は畳み込み関数．
+      CountBoundedMonotoneSequence(vector<int> lb, vector<int> ub, Convolution convolve) → MODINT
+        指定された境界を満たす単調列の個数．convolve は畳み込み関数．
+      ntt(vector<MODINT>& a, bool is_inverse = false) → void  is_inverse に応じて a を順変換または逆変換する．
+      nttconv_(const vector<int>& a, const vector<int>& b) → vector<ModInt<MOD>>  指定素数を法とした a,b の畳み込み．
+      garner_ntt_(int r0, int r1, int r2, int mod) → long long  3 個の剰余 r0,r1,r2 から復元した値の mod による剰余．
+      nttconv(vector<MODINT> a, vector<MODINT> b, bool skip_garner) → vector<MODINT>
+        a,b の畳み込み．skip_garner で係数の復元方法を選ぶ．
+      nttconv(const vector<MODINT>& a, const vector<MODINT>& b) → vector<MODINT>
+        a,b の畳み込み．skip_garner で係数の復元方法を選ぶ．
+      conv(const vector<ModInt998244353>& a, const vector<ModInt998244353>& b)（main 内） → auto  a と b の畳み込み．
+
+    ModInt
+      mod() → int  現在の法．
+      get_primitive_root() → int  法の原始根．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      ModInt()  既定の初期状態を作る．
+      _setval(lint v) → ModInt&  v を格納し自身への参照を返す．
+      ModInt(lint v)  指定した整数から剰余類を作る．
+      pow(lint n) → ModInt  自身を指定された非負整数乗にした剰余．
+      _precalculation(int N) → void  N までの階乗・逆階乗などを準備する．
+      inv() → ModInt  法と互いに素な値の乗法逆元．
+      fac(int n) → ModInt  n!．
+      facinv(int n) → ModInt  n! の逆元．
+      doublefac(int n) → ModInt  n の二重階乗．
+      nCr(int n, int r) → ModInt  二項係数 C(n,r)．
+      nPr(int n, int r) → ModInt  n 個から r 個選ぶ順列数．
+      binom(long long n, long long r) → ModInt  二項係数 C(n,r)．
+      multinomial(const Vec& ks) → ModInt  各群の大きさに対応する多項係数．
+      multinomial(Args... args) → ModInt  各群の大きさに対応する多項係数．
+      catalan(int n) → ModInt  第 n カタラン数．
+      sqrt() → ModInt  法の下での平方根の一つ．平方根がなければ 0．
+      operator bool() → bool  非零かどうか．
+      operator+ / operator- / operator* / operator/(const ModInt& x) → ModInt  法の下での演算結果．
+      operator-() → ModInt  符号を反転した値．
+      operator+= / operator-= / operator*= / operator/=(const ModInt& x) → ModInt&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(lint a, const ModInt& x) → ModInt  法の下での演算結果．
+      operator== / operator!= / operator<(const ModInt& x) → bool  左右の値を比較した真偽値．
+      operator>>(istream& is, ModInt& x) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& os, const ModInt& x) → ostream&  値を出力して出力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

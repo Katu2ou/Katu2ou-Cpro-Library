@@ -8,6 +8,22 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  math/mirror_rebin.cpp, math/fast_factorization.cpp, math/extgcd.cpp
     https://judge.yosupo.jp/problem/kth_root_mod
+
+    [関数の引数と返り値]
+      main() → int  素数法での k 乗根の一つを出力する．なければ −1．正常終了時は 0．
+      Modpow(__int128_t a, ll n, ll mo) → ll  a^n mod mo．
+      Multiple(__int128_t a, __int128_t b, ll mo) → ll  ab mod mo．
+      Mirror_Rebin(ll n) → bool  n が素数かを Miller–Rabin 法で判定した結果．
+      rho(ll n) → ll  n の非自明な因子を探索した結果．
+      factor_rec(ll n, vector<ll>& ans) → void  n を再帰的に分解し素因子を ans に追加する．
+      Fast_Factrization(ll n) → vector<pair<ll, ll>>  n の (素因数, 指数) の列．
+      Primitive_Root(ll p) → ll  素数 p を法とする原始根の一つ．
+      extgcd(T a, T b, T& x, T& y) → T  gcd(a,b) を返し，ax+by=gcd(a,b) の係数を x,y に書き込む．
+      inverse_mod(ll a, ll m) → ll  m を法とした a の逆元．
+      subgroup_log(ll base, ll target, ll order, ll p) → ll
+        位数 order の部分群で base^i≡target (mod p) となる指数．なければ −1．
+      kth_root_mod(ll k, ll y, ll p) → ll  x^k≡y (mod p) の解の一つ．なければ −1．
+      next(ll z)（rho 内） → auto  Pollard の ρ 法で z から移る次の値．
 */
 
 #include <bits/stdc++.h>

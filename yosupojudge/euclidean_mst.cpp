@@ -13,6 +13,78 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  aclibrary-algo/dsu.cpp
     https://judge.yosupo.jp/problem/euclidean_mst
+
+    [関数の引数と返り値]
+      main() → int  ユークリッド最小全域木の端点対を出力する．正常終了時は 0．
+      weight(pair<int, int> p)（main 内） → auto  端点番号の組 p が表す辺の長さの二乗．
+
+    VecI2
+      VecI2()  既定の初期状態を作る．
+      VecI2(pair<Int, Int> _p)  入力した座標から二次元ベクトルを作る．
+      VecI2(Int _x, Int _y)  入力した座標から二次元ベクトルを作る．
+      norm() → Int2  ベクトルの長さの二乗．
+      compareYX(VecI2 a, VecI2 b) → bool  y 座標，次に x 座標で a が b に先行するか．
+      compareXY(VecI2 a, VecI2 b) → bool  x 座標，次に y 座標で a が b に先行するか．
+      operator+= / operator-=(VecI2 r) → VecI2&  左辺を更新してその参照を返す．
+      operator*=(Int r) → VecI2&  左辺を更新してその参照を返す．
+      operator+ / operator-(VecI2 r) → VecI2  座標ごとに和・差を取ったベクトル．
+      operator*(Int r) → VecI2  スカラー倍または 2 ベクトルの内積．
+      operator-() → VecI2  符号を反転した値．
+      operator*(VecI2 r) → Int2  スカラー倍または 2 ベクトルの内積．
+      operator^(VecI2 r) → Int2  2 ベクトルの外積．
+      operator< / operator== / operator!=(VecI2 r) → bool  左右の値を比較した真偽値．
+
+    CsrArray::ListRange
+      begin() → iterator  先頭を指すイテレータ．
+      end() → iterator  末尾の次を指すイテレータ．
+      size() → int  要素数．
+      operator[](int i) → Elem&  指定位置の要素．
+
+    CsrArray::ConstListRange
+      begin() → iterator  先頭を指すイテレータ．
+      end() → iterator  末尾の次を指すイテレータ．
+      size() → int  要素数．
+      operator[](int i) → const Elem&  指定位置の要素．
+
+    CsrArray
+      CsrArray()  既定の初期状態を作る．
+      Construct(int n, vector<pair<int, Elem>> items) → CsrArray  行番号付き要素 items から作る n 行の圧縮配列．
+      FromRaw(vector<Elem> list, vector<int> pos) → CsrArray  連結した要素 list と行境界 pos から作る圧縮配列．
+      operator[](int u) → ListRange  指定行の要素をたどれる範囲．
+      operator[](int u) → ConstListRange  指定行の要素をたどれる範囲．
+      size() → int  行数．
+      fullSize() → int  全行の要素数の合計．
+
+    DelaunayTriangulation
+      isDinOABC(GPos2 a, GPos2 b, GPos2 c, GPos2 d) → int  向きのそろった 3 点 a,b,c の外接円の内部に d があるか．
+      getOpenAddress() → int  使用可能な半辺の番号．
+      newEdge(int u, int v) → pair<int, int>  u,v を結ぶ互いに逆向きの半辺番号の組．
+      eraseSingleEdge(int e) → void  半辺 e のみを取り除く．
+      eraseEdgeBidirectional(int e) → void  e と逆向きの半辺を取り除く．
+      insertCcwAfter(int e, int x) → void  e の反時計回りの次に x を挿入する．
+      insertCwAfter(int e, int x) → void  e の時計回りの次に x を挿入する．
+      isCcw(int a, int b, int c) → int  a,b,c の順が反時計回りか．
+      goNext(int, int ea) → pair<int, int>  半辺 ea から境界上を次または前へ移った (頂点, 半辺)．
+      goPrev(int, int ea) → pair<int, int>  半辺 ea から境界上を次または前へ移った (頂点, 半辺)．
+      goBottom(int a, int ea, int b, int eb) → tuple<int, int, int, int>
+        左右の境界をたどって見つけた下側共通接線の両端と半辺．
+      getMaximum(int a, int ea, bool toMin) → pair<int, int>  toMin に応じて探索した極端点と半辺．
+      isDinOABC(int a, int b, int c, int d) → bool  向きのそろった 3 点 a,b,c の外接円の内部に d があるか．
+      dfs(int a, int ea, int b, int eb) → pair<int, int>  左右の分割をつないで得る境界情報．
+      solveRange(int l, int r) → pair<int, int>  点の範囲 [l,r) を分割統治して得る境界情報．
+      solve() → void  点を整列し三角形分割を構築して元の頂点番号へ戻す．
+      DelaunayTriangulation()  既定の初期状態を作る．
+      DelaunayTriangulation(vector<GPos2> x_points)  入力点 x_points に対する Delaunay 三角形分割を作る．
+      getEdges() → vector<pair<int, int>>  Delaunay 三角形分割の辺を端点番号の組で並べた列．
+
+    acl::dsu
+      dsu()  既定の初期状態を作る．
+      dsu(int n)  n 個の独立な集合を作る．
+      merge(int a, int b) → int  a,b を含む集合を併合し代表を返す．
+      same(int a, int b) → bool  a,b が同じ集合か．
+      leader(int a) → int  a の属する集合の代表．探索した経路を圧縮する．
+      size(int a) → int  a が属する集合の要素数．
+      groups() → vector<vector<int>>  連結成分ごとの要素列．
 */
 
 #include <utility>

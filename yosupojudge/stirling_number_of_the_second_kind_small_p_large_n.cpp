@@ -10,6 +10,94 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/sequence/stirling_number2_small_prime_mod/stirling_number_of_the_second_kind_small_p_large_n.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_small_p_large_n
+
+    [関数の引数と返り値]
+      main() → int  各 n,k に対する第二種スターリング数の剰余を出力する．正常終了時は 0．
+
+    suisen::factorial
+      factorial()  既定の初期状態を作る．
+      factorial(int n)  上限 n までの値を前計算する．
+      ensure(const int n) → void  n までの階乗と逆階乗を準備する．
+      fac(const int i) → T  i!．
+      operator()(int i) → T  i!．
+      fac_inv(const int i) → U  i! の逆元．
+      binom(const int n, const int r) → U  二項係数 C(n,r)．
+      polynom(const int n, const Ds& ...ds) → U  総数 n と各群の大きさ ds に対応する多項係数．
+      perm(const int n, const int r) → U  n 個から r 個を順に選ぶ方法の数．
+
+    suisen::LinearSieve
+      LinearSieve(const int n)  n までの素数と最小素因子を前計算する．
+      prime_num() → int  列挙した素数の個数．
+      get_prime_list() → const vector<int>&  素数の昇順列への参照．
+      get_min_prime_factor() → const vector<int>&  各整数の最小素因子表への参照．
+      factorize(int n) → vector<pair<int, int>>  素因数と指数の組の列．
+
+    suisen
+      powers(uint32_t n, uint64_t k) → vector<mint>  指数 k のべき乗を添字順に並べた列．
+      stirling_number2(int n) → vector<typename FPSType::value_type>  n を固定した第二種スターリング数の列．
+      stirling_number2_table(int n) → vector<vector<mint>>  n までの第二種スターリング数の表．
+
+    suisen::BinomialCoefficientSmallPrimeMod
+      operator()(long long n, long long r) → mint  上段と下段を指定した二項係数を設定した法で割った余り．
+      binom(long long n, long long r) → mint  上段と下段を指定した二項係数を設定した法で割った余り．
+
+    suisen::StirlingNumber2SmallPrimeMod
+      operator()(long long n, long long k) → mint  n,k に対応する第二種スターリング数の剰余．
+      s2(long long n, long long k) → mint  n,k に対応する第二種スターリング数の剰余．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

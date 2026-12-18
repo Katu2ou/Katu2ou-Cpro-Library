@@ -8,6 +8,26 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  data-structure/convex-hull-trick.cpp
     https://judge.yosupo.jp/problem/line_add_get_min
+
+    [関数の引数と返り値]
+      main() → int  直線追加を反映し，各 x での最小値を出力する．正常終了時は 0．
+
+    convex_hull_trick::line
+      line(T a_ = 0, T b_ = 0)  傾きと切片から一次関数を作る．
+      get(T x) → T  直線 ax+b の x での値．
+
+    convex_hull_trick::node
+      node(line l_)  直線 l_ を保持する葉を作る．
+      ~node()  保持している領域を解放する．
+
+    convex_hull_trick
+      convex_hull_trick(const vector<T>& pos_)  昇順の問い合わせ座標 pos_ で初期化する．
+      ~convex_hull_trick()  保持している領域を解放する．
+      insert(T a, T b) → void  全域に直線 ax+b を追加する．
+      get(T x) → T  登録座標 x での最大値．空なら定数 id．
+      modify(node* p, int lb, int ub, line& l) → node*
+        節点 p が受け持つ閉区間 [lb,ub] に直線 l を挿入して根を返す．l は内部で交換され得る．
+      sub(node* p, int lb, int ub, int t) → T  p の閉区間 [lb,ub] 内で添字 t の座標における最大値．
 */
 
 #include <bits/stdc++.h>

@@ -11,6 +11,17 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/minimum_diameter_spanning_tree/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/minimum_diameter_spanning_tree
+
+    [関数の引数と返り値]
+      main() → signed  最小直径とそれを達成する全域木の辺番号を出力する．正常終了時は 0．
+      sssp(u32 n, u32 s, const vec<vec<edge>>& g) → vec<pair<u64, u32>>
+        頂点 s からの最短距離と復元情報を各頂点について並べた列．
+      apsp(u32 n, const vec<vec<edge>>& g) → vec<vec<u64>>  グラフ g の全頂点対の最短距離行列．
+      mdst(u32 n, vec<vec<edge>> g) → pair<u64, vec<edge>>  (最小の直径, それを達成する全域木の辺列)．
+
+    SSSPNode
+      SSSPNode(u32 _x, u32 _y, u64 _d)  最短路の候補の端点と距離を保持する．
+      operator<(const SSSPNode& t) → bool  左右の値を比較した真偽値．
 */
 
 #include <iostream>

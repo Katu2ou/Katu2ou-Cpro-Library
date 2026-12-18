@@ -6,6 +6,9 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/associative_array
+
+    [関数の引数と返り値]
+      main() → int  0 k v で値を代入し，1 k ごとにキー k の値（未登録は 0）を出力する．正常終了時は 0．
 */
 
 #include <bits/stdc++.h>

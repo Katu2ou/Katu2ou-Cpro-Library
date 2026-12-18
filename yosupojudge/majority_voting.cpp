@@ -8,6 +8,37 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/segtree.cpp, aclibrary-algo/fenwicktree.cpp
     https://judge.yosupo.jp/problem/majority_voting
+
+    [関数の引数と返り値]
+      main() → int  各区間の過半数を占める値の有無とその値を出力する．正常終了時は 0．
+      no_vote() → Vote  候補のない票数 0 の状態．
+      cancel_votes(Vote a, Vote b) → Vote  2 区間の異なる候補の票を相殺した後の (候補, 残票数)．
+      idx(int x, int i)（main 内） → auto  値と位置の組 (x,i) を挿入できる先頭の添字．
+
+    acl::segtree
+      segtree()  既定の初期状態を作る．
+      segtree(int n)  長さ n の配列を単位元で初期化する．
+      segtree(const vector<S>& v)  配列 v を初期値として木を構築する．
+      set(int p, S x) → void  位置 p の値を x に置き換える．
+      get(int p) → S  位置 p の現在値．
+      prod(int l, int r) → S  [l,r) を左から結合した値．空なら単位元．
+      all_prod() → S  配列全体の積．
+      max_right(int l) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      max_right(int l, F f) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      min_left(int r) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      min_left(int r, F f) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      update(int k) → void  節点 k の値を左右の子から再計算する．
+
+    acl::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
+
+    acl::internal
+      ceil_pow2(int n) → int  2^k≥n を満たす最小の非負整数 k．
+      bsf(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
 */
 
 #include <bits/stdc++.h>

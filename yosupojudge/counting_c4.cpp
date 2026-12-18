@@ -7,6 +7,13 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/counting_c4
+
+    [関数の引数と返り値]
+      main() → int  各辺を含む長さ 4 の単純閉路数を出力する．正常終了時は 0．
+      count_c4(int n, const vector<pair<int, int>>& edges) → vector<ll>
+        edges の各辺を含む長さ 4 の単純閉路の個数の列．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+      less_vertex(int a, int b)（count_c4 内） → bool  (次数, 頂点番号) で a が b より小さいか．
 */
 
 #include <bits/stdc++.h>

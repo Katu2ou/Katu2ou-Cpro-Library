@@ -7,6 +7,23 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/independent_set.cpp
     https://judge.yosupo.jp/problem/maximum_independent_set
+
+    [関数の引数と返り値]
+      main() → int  最大独立集合の大きさと頂点列を出力する．正常終了時は 0．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    MaximumIndependentSet
+      MaximumIndependentSet(int n_ = 0)  頂点数と指定された初期情報から探索用のグラフを準備する．
+      MaximumIndependentSet(int n_, vector<vector<int>> v_)  頂点数と指定された初期情報から探索用のグラフを準備する．
+      add_edge(int x, int y) → void  x,y を同時に選べないよう無向辺を加える．
+      dfs(int x, vector<char>& seen, vector<char>& comp, const vector<char>& can) → void
+        候補 can の中で x から到達した成分を comp に集める．
+      solve_path(const vector<int>& order, int l, int r) → vector<int>  パスの指定区間から選ぶ独立な頂点の列．
+      DegreeLeqTwoCase(const vector<char>& can) → vector<int>  最大次数 2 以下の候補 can での最大独立集合．
+      ConnectedCase(const vector<char>& can) → vector<int>  連結な候補 can から分枝して選んだ最大独立集合．
+      GeneralCase(const vector<char>& can) → vector<int>  候補 can を成分に分解して求めた最大独立集合．
+      StableSetVertices() → vector<int>  最大独立集合の頂点列．
+      StableSet() → int  最大独立集合の大きさ．
 */
 
 #include <bits/stdc++.h>

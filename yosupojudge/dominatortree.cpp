@@ -11,6 +11,17 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/graph/dominatortree/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/dominatortree
+
+    [関数の引数と返り値]
+      main() → int  各頂点の直接支配点を出力する．正常終了時は 0．
+      TEN(int n) → ll  10 の n 乗．
+      get_dominator(const VV<E>& _g, const VV<E>& _rg, int s) → Dominator
+        順・逆の隣接リストと始点 s から構築した支配木の情報．
+
+    DominatorExec
+      dfs(int p) → void  p から深さ優先順と親を記録する．
+      compress(int a) → int  a からの経路を圧縮し半支配点の比較に使う代表を求める．
+      DominatorExec(const VV<E>& _g, const VV<E>& rg, int s)  正逆の隣接リストと始点 s から支配関係を計算する．
 */
 
 #include <cassert>

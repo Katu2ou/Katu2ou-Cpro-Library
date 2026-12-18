@@ -8,6 +8,21 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/dijkstra-new.cpp
     https://judge.yosupo.jp/problem/k_shortest_walk
+
+    [関数の引数と返り値]
+      main() → int  短い方から K 個の歩道長を出力する．不足分は −1．正常終了時は 0．
+      dijkstra(vector<vector<Edge<T>>>& g, int start = 0) → vector<T>
+        g の start からの最短距離の列．到達不能な頂点は −1．
+      dijkstra_restore(vector<vector<Edge<T>>>& g, int start = 0) → vector<pair<T, int>>
+        各頂点への (最短距離, 直前の頂点) の列．到達不能なら (−1,−1)．
+      k_shortest_walk(const vector<vector<Edge<ll>>>& g, int s, int t, int k) → vector<ll>
+        g の s から t への歩道長の小さい順 k 個．不足分は −1．
+      add(ll base, int i)（k_shortest_walk 内） → void
+        ヒープ節点 i があれば基準長 base に追加費用を足して候補に入れる．
+
+    SideHeap
+      merge(int a, int b) → int  2 個のヒープ a,b を併合した根の番号．
+      insert(int h, ll cost, int to) → int  追加費用 cost，遷移先 to の候補を h に挿入した新しい根番号．
 */
 
 #include <bits/stdc++.h>

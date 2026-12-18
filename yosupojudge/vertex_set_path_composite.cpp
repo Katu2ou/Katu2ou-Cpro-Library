@@ -10,6 +10,120 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/heavy_light_decomposition/vertex_add_path_composite.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/vertex_set_path_composite
+
+    [関数の引数と返り値]
+      main() → int  頂点の写像を更新し，指定経路の順に合成した値を出力する．正常終了時は 0．
+      op(F f, F g) → F  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      op_rev(F f, F g) → F  g を先に f を後に適用する合成写像．
+      e() → F  恒等写像 x↦x．
+
+    segtree::segtree
+      segtree()  既定の初期状態を作る．
+      segtree(int n)  長さ n の配列を単位元で初期化する．
+      segtree(const vector<S>& v)  配列 v を初期値として木を構築する．
+      set(int p, S x) → void  位置 p の値を x に置き換える．
+      get(int p) → S  位置 p の現在値．
+      prod(int l, int r) → S  [l,r) を左から結合した値．空なら単位元．
+      all_prod() → S  配列全体の積．
+      max_right(int l) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      max_right(int l, F f) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      min_left(int r) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      min_left(int r, F f) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      update(int k) → void  節点 k の値を左右の子から再計算する．
+
+    suisen::HeavyLightDecomposition
+      HeavyLightDecomposition()  既定の初期状態を作る．
+      HeavyLightDecomposition(Graph& g)  入力の木または森 g を重軽分解する．
+      HeavyLightDecomposition(Graph& g, const vector<int>& roots)  入力の木または森 g を重軽分解する．
+      size() → int  頂点数．
+      lca(int u, int v) → int  2 頂点の最近共通祖先．
+      la(int u, int k, int default_value = -1) → int  u の k 個上の祖先．範囲外は default_value．
+      jump(int u, int v, int d, int default_value = -1) → int  u→v を d 辺進んだ頂点．範囲外は default_value．
+      dist(int u, int v) → int  u,v 間の辺数．
+      fold_path(int u, int v, T identity, F bin_op, Q fold_query, bool is_edge_query = false) → T
+        各区間の fold_query を identity と bin_op で結合した経路積．is_edge_query で辺を対象にする．
+      fold_path_noncommutative(int u, int v, T identity, F bin_op, Q1 fold_query, Q2 fold_query_rev, bool is_edge_query = false) → T
+        順逆の区間取得を使い u→v の順を保って結合した経路積．
+      update_path(int u, int v, Q update_query, bool is_edge_query = false) → void
+        u→v の各区間に update_query を実行する．
+      fold_subtree(int u, Q fold_query, bool is_edge_query = false) → T  u 以下の区間に fold_query を適用した結果．
+      update_subtree(int u, Q update_query, bool is_edge_query = false) → void
+        u 以下の区間に update_query を実行する．
+      get_point(int u, Q get_query) → T  u に対応する位置に get_query を適用した値．
+      update_point(int u, Q update_query) → void  u の位置で update_query を実行する．
+      inv_ids() → vector<int>  訪問番号から頂点番号へ戻す配列．
+      get_visit_time(int u) → int  u の部分木区間の左端．
+      get_leave_time(int u) → int  u の部分木区間の右端（含まない）．
+      get_head(int u) → int  u の属する重いパスの先頭．
+      get_kth_visited(int k) → int  k 番目に訪れた頂点．
+      get_subtree_size(int u) → int  u 以下の頂点数．
+      get_parent(int u) → int  u の親．
+      get_depth(int u) → int  u の深さ．
+      get_roots() → vector<int>  各木の根の列．
+      dfs(Graph& g, int u, int p) → int  親 p を除いて u 以下を調べ，重い子を決めて部分木サイズを返す．
+      hld(Graph& g, int u, int p, int& time) → void  重い子を優先して u 以下に訪問時刻を付ける．
+
+    F
+      F(mint a, mint b)  傾きと切片から一次関数を作る．
+      F()  既定の初期状態を作る．
+      apply(mint x) → mint  一次関数を x に適用した値．
+
+    atcoder::internal
+      bit_ceil(unsigned int n) → unsigned int  n 以上の最小の 2 べき．
+      countr_zero(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      countr_zero_constexpr(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

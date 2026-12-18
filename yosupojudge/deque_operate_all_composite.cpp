@@ -6,6 +6,20 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/deque_operate_all_composite
+
+    [関数の引数と返り値]
+      main() → int  両端の写像の追加・削除を処理し，質問ごとに全写像の合成値を出力する．正常終了時は 0．
+      op(Affine f, Affine g) → Affine  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      identity() → Affine  恒等写像 x↦x．
+
+    Affine
+      operator()(ll x) → ll  一次関数 ax+b の値．
+
+    AffineDeque
+      agg(int d) → Affine  側 d（0 は先頭，1 は末尾） のスタック内の合成写像．
+      push(int d, Affine f) → void  側 d（0 は先頭，1 は末尾） に写像 f を加える．
+      pop(int d) → void  側 d（0 は先頭，1 は末尾） の端の写像を取り除く．
+      query() → Affine  先頭から順に適用した全体の合成写像．
 */
 
 #include <bits/stdc++.h>

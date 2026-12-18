@@ -7,6 +7,10 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/chromaticnumber.cpp
     https://judge.yosupo.jp/problem/chromatic_number
+
+    [関数の引数と返り値]
+      main() → int  グラフの彩色数を出力する．正常終了時は 0．
+      ChromaticNumber(const vector<int>& g, int modulo) → int  グラフ g の彩色数．計数に法 modulo を使う．
 */
 
 #include <bits/stdc++.h>

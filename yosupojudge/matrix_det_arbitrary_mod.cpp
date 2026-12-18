@@ -6,6 +6,10 @@
     [利用方法]
     末尾の main() に入出力と呼び出し方を示す．
     https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod
+
+    [関数の引数と返り値]
+      main() → int  指定した法での行列式を出力する．正常終了時は 0．
+      det_mod(vector<vector<ll>> a, ll mod) → ll  行列 a の行列式を mod で割った余り．
 */
 
 #include <bits/stdc++.h>

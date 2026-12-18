@@ -8,6 +8,17 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/fenwicktree.cpp
     https://judge.yosupo.jp/problem/point_set_range_frequency
+
+    [関数の引数と返り値]
+      main() → int  一点更新を反映し，[l,r) で指定値が現れる回数を出力する．正常終了時は 0．
+      idx(int x, int i)（main 内） → auto  値と位置の組 (x,i) を挿入できる先頭の添字．
+
+    acl::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
 */
 
 #include <bits/stdc++.h>

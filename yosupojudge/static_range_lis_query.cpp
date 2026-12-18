@@ -11,6 +11,49 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/data_structure/static_range_lis_query/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/static_range_lis_query
+
+    [関数の引数と返り値]
+      main() → int  各区間の最長増加部分列の長さを出力する．正常終了時は 0．
+
+    noshi91::range_lis_query_impl::wavelet_matrix_impl
+      popcount(uint x) → int  x の 1 ビットの個数．
+
+    noshi91::range_lis_query_impl::wavelet_matrix_impl::bit_vector::node_type
+      node_type()  既定の初期状態を作る．
+
+    noshi91::range_lis_query_impl::wavelet_matrix_impl::bit_vector
+      bit_vector(const uint n)  指定したビット数の零列を作る．
+      set(const uint i) → void  i 番目を 1 にする．
+      build() → void  各ワードの累積個数を作る．
+      rank(const uint i) → int  [0,i) の 1 の個数．
+      one() → int  1 の総数．
+
+    noshi91::range_lis_query_impl::wavelet_matrix_impl::wavelet_matrix
+      test(const I x, const int k) → bool  x の第 k ビットが 1 か．
+      wavelet_matrix(const int bit_length, vector<I> a)  列 a を bit_length ビットで表して値域ごとの検索表を作る．
+      count_less_than(int l, int r, const ll key) → int  区間 [l,r) で key 未満の個数．
+
+    noshi91::range_lis_query_impl
+      inverse(const vi& p) → vi  順列 p の逆順列．
+      unit_monge_dmul(const int n, iter stack, const iter a, const iter b) → void
+        順列 a,b で表した単位 Monge 行列の積を作業領域 stack で求める．
+      map(const int len, const auto f, const auto g)（unit_monge_dmul 内） → void
+        対応表 f,g に沿って長さ len の添字を写す．
+      split(const iter v, iter v_h, iter v_m)（unit_monge_dmul 内） → void  順列を部分問題の範囲へ分割する．
+      right(d_itr& it)（unit_monge_dmul 内） → void  走査位置 it を指定方向に進める．
+      up(d_itr& it)（unit_monge_dmul 内） → void  走査位置 it を指定方向に進める．
+      subunit_monge_dmul(vi a, vi b) → vi  部分順列 a,b の表す行列積の部分順列．
+      seaweed_doubling(const vi& p) → vi  順列 p の区間 LIS 長を数えるための対応列．
+      is_permutation(const vi& p) → bool  p が順列か．
+      convert(const vi& p) → wavelet_matrix  重複を考慮して列を順列へ変換したもの．
+
+    noshi91::range_lis_query_impl::d_itr
+      d_itr()  既定の初期状態を作る．
+
+    noshi91::range_lis_query_impl::range_lis_query
+      range_lis_query()  既定の初期状態を作る．
+      range_lis_query(const vector<int>& p)  列 p の各区間の LIS 長を求めるための表を構築する．
+      query(const int left, const int right) → int  [left,right) の最長増加部分列の長さ．
 */
 
 /*

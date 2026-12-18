@@ -7,6 +7,36 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/lazysegtree.cpp
     https://judge.yosupo.jp/problem/range_add_range_min
+
+    [関数の引数と返り値]
+      main() → int  区間加算を反映した区間最小値を出力する．正常終了時は 0．
+      min_op(ll a, ll b) → ll  a,b の小さい方．
+      zero_node() → ll  最小値演算の単位元．
+      map_add(ll f, ll a) → ll  加算量 f を反映した最小値．
+      compose(ll a, ll b) → ll  加算量 a,b の合計．
+      id() → ll  加算しないことを表す 0．
+
+    acl::lazy_segtree
+      lazy_segtree()  既定の初期状態を作る．
+      lazy_segtree(int n)  長さ n の配列を単位元で初期化する．
+      lazy_segtree(const vector<S>& v)  配列 v を初期値として木を構築する．
+      set(int p, S x) → void  位置 p の値を x に置き換える．
+      get(int p) → S  位置 p の現在値．
+      prod(int l, int r) → S  [l,r) を左から結合した値．空なら単位元．
+      all_prod() → S  配列全体の積．
+      apply(int p, F f) → void  位置 p または [l,r) の各要素に作用 f を適用する．
+      apply(int l, int r, F f) → void  位置 p または [l,r) の各要素に作用 f を適用する．
+      max_right(int l) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      max_right(int l, G g) → int  l を固定し，区間積が単調な判定関数を満たす最大の右端 r．
+      min_left(int r) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      min_left(int r, G g) → int  r を固定し，区間積が単調な判定関数を満たす最小の左端 l．
+      update(int k) → void  節点 k の値を左右の子から再計算する．
+      all_apply(int k, F f) → void  節点 k の区間全体に f を反映し遅延作用も合成する．
+      push(int k) → void  節点 k の遅延作用を両方の子に伝える．
+
+    acl::internal
+      ceil_pow2(int n) → int  2^k≥n を満たす最小の非負整数 k．
+      bsf(unsigned int n) → int  非零整数の下位から連続する 0 の個数．
 */
 
 #include <bits/stdc++.h>

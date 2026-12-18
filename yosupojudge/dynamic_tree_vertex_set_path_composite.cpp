@@ -11,6 +11,130 @@
     https://github.com/atcoder/ac-library/tree/864245a00b00dd008d1abfdc239618fdb7d139da (CC0-1.0)
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/tree/link_cut_tree_path_foldable/dynamic_tree_vertex_set_path_composite.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite
+
+    [関数の引数と返り値]
+      main() → int  木の辺や頂点の写像を更新し，指定経路の合成値を出力する．正常終了時は 0．
+      op(S x, S y) → S  第 1 引数を先に，第 2 引数を後に適用する合成写像．
+      e() → S  恒等写像 x↦x．
+      toggle(S x) → S  順方向と逆方向の合成を交換した状態．
+      operator>>(istream& in, mint& a) → istream&  値を読み込んで入力ストリームを返す．
+      operator<<(ostream& out, const mint& a) → ostream&  値を出力して出力ストリームを返す．
+
+    suisen::ObjectPool
+      ObjectPool()  既定の初期状態を作る．
+      ObjectPool(int siz)  siz 個の要素を管理する領域を確保する．
+      capacity() → int  確保済みの容量．
+      size() → int  要素数．
+      alloc() → value_pointer_type  未使用領域を 1 個割り当て，そのポインタを返す．
+      free(value_pointer_type t) → void  t をプールに返す．
+      clear() → void  全要素を取り除く．
+      ensure() → void  次の割り当てに必要な領域を確保する．
+
+    suisen::internal::link_cut_tree::SplayTreeNodeBase
+      SplayTreeNodeBase(const value_type& val = value_type{})  引数を節点の初期データにし，子のない状態から始める．
+      is_root(node_pointer_type node) → bool  節点が補助木の根か．
+      parent(node_pointer_type node) → node_pointer_type&  親を指すポインタへの参照．
+      child(node_pointer_type node, int ch_idx) → node_pointer_type&  ch_idx 側の子への参照．
+      size(node_pointer_type node) → int  指定節点以下の節点数．
+      value(node_pointer_type node) → const value_type&  節点値への参照．
+      set_value(node_pointer_type node, const value_type& new_val) → void  値を new_val に変更する．
+      update(node_pointer_type node) → void  左右の子と節点値から集約情報を更新する．
+      reverse_all(node_pointer_type node) → void  部分木の反転と順逆の集約値交換を行う．
+      push(node_pointer_type node) → void  反転を子に伝える．
+      rot(node_pointer_type node, int ch_idx) → void  ch_idx に応じて節点を回転する．
+      splay(node_pointer_type node) → void  指定節点を補助木の根へ移動する．
+
+    suisen::internal::link_cut_tree::LinkCutTreeBase
+      LinkCutTreeBase()  この操作は禁止．
+      init_pool(int capacity) → void  capacity 個分の節点領域を用意する．
+      make_node(Args&&...args) → node_pointer_type  引数で初期化した新しい節点．
+      make_nodes(const vector<value_type>& vals) → vector<node_pointer_type>  初期値列 vals から作った節点の列．
+      expose(node_pointer_type node) → node_pointer_type  根から指定節点までを優先パスにし，最後に処理した節点を返す．
+      link(node_pointer_type ch, node_pointer_type par) → void  第 1 引数の木を第 2 引数の節点の下につなぐ．
+      cut(node_pointer_type ch) → void  指定した辺を切る．1 引数ならその節点と親を切り離す．
+      cut(node_pointer_type u, node_pointer_type v) → void  指定した辺を切る．1 引数ならその節点と親を切り離す．
+      evert(node_pointer_type u) → void  指定節点を木の根にする．
+      is_connected(node_pointer_type u, node_pointer_type v) → bool  2 頂点が同じ木に属するか．
+      lca(node_pointer_type u, node_pointer_type v) → node_pointer_type  2 頂点の最近共通祖先．
+      get(node_pointer_type u) → value_type  頂点 u が持つ値．
+      set(node_pointer_type u, const value_type& val) → void  頂点 u の値を val に変更する．
+      update_value(node_pointer_type u, Fun&& f) → void  u の値を関数 f で更新する．
+      path_from_root(node_pointer_type u) → vector<node_pointer_type>  根から u の経路の節点列．
+      dfs(auto dfs, node_pointer_type cur)（path_from_root 内） → void  cur 以下を中間順でたどりパスを記録する．
+      path(node_pointer_type u, node_pointer_type v) → optional<vector<node_pointer_type>>
+        u から v の経路の節点列．非連結なら nullopt．
+
+    suisen::internal::link_cut_tree::PathFoldableSplayTreeNode
+      PathFoldableSplayTreeNode(const value_type& val = e())  引数を節点の初期データにし，子のない状態から始める．
+      sum(node_pointer_type node) → value_type  節点以下の列全体の積．
+      update(node_pointer_type node) → void  左右の子と節点値から集約情報を更新する．
+      reverse_all(node_pointer_type node) → void  部分木の反転と順逆の集約値交換を行う．
+
+    suisen::internal::link_cut_tree::LinkCutTreePathFoldable
+      prod_from_root(node_pointer_type u) → value_type  根から u への経路積．
+      prod(node_pointer_type u, node_pointer_type v) → value_type  u から v へ進む順で求めた経路積．
+
+    S
+      S()  既定の初期状態を作る．
+      S(mint a, mint b)  順方向と逆方向の一次関数を保持する．
+      S(mint a, mint b, mint ra, mint rb)  順方向と逆方向の一次関数を保持する．
+      compose(const S& g) → S  g の後に自身を適用した順逆両方向の合成情報．
+      toggle() → S  順方向と逆方向の合成を入れ替えた状態．
+      eval(mint x) → mint  順方向の一次関数を x に適用した値．
+
+    atcoder::internal
+      safe_mod(long long x, long long m) → long long  x mod m を [0,m) に正規化した値．
+      pow_mod_constexpr(long long x, long long n, int m) → long long  x^n mod m．
+      is_prime_constexpr(int n) → bool  n が素数か．
+      inv_gcd(long long a, long long b) → pair<long long, long long>
+        g=gcd(a,b) と ax≡g (mod b) を満たす 0≤x<b/g の組 (g,x)．
+      primitive_root_constexpr(int m) → int  素数 m を法とする原始根．
+      floor_sum_unsigned(unsigned long long n, unsigned long long m, unsigned long long a, unsigned long long b) → unsigned long long
+        0≤i<n について ⌊(ai+b)/m⌋ を符号なしで合計した値．
+
+    atcoder::internal::barrett
+      barrett(unsigned int m)  法 m と高速除算の補助定数を保存する．
+      umod() → unsigned int  現在の法．
+      mul(unsigned int a, unsigned int b) → unsigned int  ab を法で割った余り．
+
+    atcoder::static_modint
+      mod() → int  現在の法．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      static_modint()  既定の初期状態を作る．
+      static_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
+
+    atcoder::dynamic_modint
+      mod() → int  現在の法．
+      set_mod(int m) → void  法を設定する．変更前の値は再利用しない．
+      raw(int v) → mint  既に [0,法) にある v から剰余を取らずに作る値．
+      dynamic_modint()  既定の初期状態を作る．
+      dynamic_modint(T v)  指定した整数から剰余類を作る．
+      val() → int  通常の整数表示に戻した非負の剰余．
+      pow(long long n) → mint  自身を指定された非負整数乗にした剰余．
+      inv() → mint  法と互いに素な値の乗法逆元．
+      umod() → unsigned int  現在の法．
+      operator++() → mint&  1 つ進める．前置なので更新後を返す．
+      operator--() → mint&  1 つ戻す．前置なので更新後を返す．
+      operator++(int) → mint  1 つ進める．後置なので更新前を返す．
+      operator--(int) → mint  1 つ戻す．後置なので更新前を返す．
+      operator+= / operator-= / operator*= / operator/=(const mint& rhs) → mint&  左辺を更新してその参照を返す．
+      operator+() → mint  自身と同じ値．
+      operator-() → mint  符号を反転した値．
+      operator+ / operator- / operator* / operator/(const mint& lhs, const mint& rhs) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& lhs, const mint& rhs) → bool  左右の値を比較した真偽値．
 */
 
 #include <bits/stdc++.h>

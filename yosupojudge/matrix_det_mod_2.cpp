@@ -7,6 +7,21 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  matrix/matrix-f2/f2-matrix.cpp
     https://judge.yosupo.jp/problem/matrix_det_mod_2
+
+    [関数の引数と返り値]
+      main() → int  F₂ 上の行列式を出力する．正常終了時は 0．
+      read_matrix(int n, int m) → Binary<W>  標準入力から読み込んだ n 行 m 列の行列．
+      print_bits(const bitset<W>& x, int n) → void  ビット列 x の先頭 n 成分を順に出力する．
+
+    F2_Matrix
+      F2_Matrix(int h = H_MAX, int w = W_MAX)  指定した行数と列数の零行列を用意する．
+      operator[](int i) → bitset<W_MAX>&  指定行のビット列への参照．
+      operator[](int i) → const bitset<W_MAX>&  指定行のビット列への参照．
+      I(int n) → Mat  n 次単位行列．
+      and_or_product(const Mat& A, const Mat& B) → Mat  積に AND，和に OR を使った A と B のブール行列積．
+      sweep(int wr = -1) → int  先頭 wr 列をピボット候補として行列を掃き出した階数．
+      operator*=(const Mat& B) → Mat&  左辺を更新してその参照を返す．
+      operator*(const Mat& B) → Mat  右から引数の行列を掛けた行列積．
 */
 
 #include <bits/stdc++.h>

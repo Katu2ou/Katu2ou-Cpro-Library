@@ -6,6 +6,31 @@
     頂点は 0 始まり．各辺を 1 回ずつ入力し，末尾の main() のように呼び出す．
     使用ライブラリ  graph/weighted-general-matching.cpp
     https://judge.yosupo.jp/problem/general_weighted_matching
+
+    [関数の引数と返り値]
+      main() → int  最大重みマッチングの辺数・重みと端点対を出力する．正常終了時は 0．
+      weighted_general_matching_indices(int n, const vector<tuple<int, int, T>>& edges, bool max_cardinality = false) → vector<int>
+        最大重みマッチングの辺番号列．max_cardinality が真なら辺数を最優先．
+      weighted_general_matching(int n, const vector<tuple<int, int, T>>& edges, bool max_cardinality = false) → pair<T, vector<tuple<int, int, T>>>
+        (重みの総和, 採用辺の列)．max_cardinality が真なら辺数を最優先．
+
+    WeightedGeneralMatchingSolver
+      WeightedGeneralMatchingSolver(int n_)  指定された頂点数で辺のないグラフを作る．
+      set_weight(int u, int v, long long w) → void  辺 (u,v) の候補重み w を登録する．
+      dist(const Edge& e) → long long  辺 e の双対制約の余裕．
+      update_slack(int u, int x) → void  頂点 u から x へ張る辺で最小の余裕を更新する．
+      set_slack(int x) → void  x に対する最小の余裕を与える頂点を探す．
+      q_push(int x) → void  x に含まれる元の頂点を探索キューに積む．
+      set_st(int x, int b) → void  x とその内側の所属先を b にする．
+      get_pr(int b, int xr) → int  花 b で xr に到達する偶数長側の位置．必要なら順を反転する．
+      set_match(int u, int v) → void  花の内部も展開して u の相手を v 側に設定する．
+      augment(int u, int v) → void  u,v を結ぶ増加路上のマッチングを反転する．
+      get_lca(int u, int v) → int  交互木上の u,v の共通祖先．別の木なら 0．
+      add_blossom(int u, int lca, int v) → void  奇閉路を縮約して花を作る．
+      expand_blossom(int b) → void  花を展開して探索状態を復元する．
+      on_found_edge(const Edge& e) → bool  余裕 0 の辺を処理し，増加路が見つかったかを返す．
+      matching() → bool  交互木を伸ばし双対変数を更新してマッチングを増やせたか．
+      solve() → vector<int>  最適マッチングの相手を頂点順に並べた列．未対応は −1．
 */
 
 /*

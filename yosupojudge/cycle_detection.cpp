@@ -7,6 +7,11 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  graph/cycle-detection.cpp
     https://judge.yosupo.jp/problem/cycle_detection
+
+    [関数の引数と返り値]
+      main() → int  有向閉路の辺番号列を出力する．存在しなければ −1．正常終了時は 0．
+      find_cycle(int n, const vector<pair<int, int>>& edges, bool directed) → pair<vector<int>, vector<int>>
+        directed で有向・無向を指定し (閉路の頂点列, 辺番号列) を返す．なければ空の組．
 */
 
 #include <bits/stdc++.h>

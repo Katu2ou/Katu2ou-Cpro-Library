@@ -9,6 +9,39 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp (LazyMontgomeryModInt), tree/rerooting.cpp
     https://judge.yosupo.jp/problem/tree_path_composite_sum
+
+    [関数の引数と返り値]
+      main() → int  各頂点を根にしたときの経路の合成結果の総和を出力する．正常終了時は 0．
+      combine(State x, State y) → State  部分木の状態 x,y をまとめた状態．
+      empty_state() → State  子がないときの集約の単位元．
+      edge_map(State v, int i) → State  辺を介して親側へ伝える状態．
+      vertex_map(State x, int v) → State  集約結果 x に頂点 v 自身の寄与を加えた状態．
+      print_vec(const vector<T>& a) → void  列の要素を空白区切りで出力する．
+
+    RerootingDP
+      RerootingDP(int n_ = 0)  指定された頂点数で辺のないグラフを作る．
+      add_edge(int u, int v, int idx, int xdi) → void  u,v 間の辺に両方向の番号 idx,xdi を登録する．
+      build(int root_ = 0) → vector<V>  root_ を根とした部分木 DP の各頂点の値．
+      reroot() → vector<V>  全頂点をそれぞれ根にしたときの DP 値の列．
+      outs_start(int v) → int  頂点 v の隣接辺の開始位置．
+      es_build() → void  登録した辺から隣接配列を構築する．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 #include <bits/stdc++.h>

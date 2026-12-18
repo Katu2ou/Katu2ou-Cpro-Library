@@ -8,6 +8,18 @@
     末尾の main() に入出力と呼び出し方を示す．
     使用ライブラリ  aclibrary-algo/fenwicktree.cpp
     https://judge.yosupo.jp/problem/prefix_substring_lcs
+
+    [関数の引数と返り値]
+      main() → int  各接頭辞と指定部分文字列の LCS 長を出力する．正常終了時は 0．
+      prefix_substring_lcs(const string& s, const string& t, const vector<array<int, 3>>& queries) → vector<int>
+        各質問 (a,b,c) に対する s[0,a) と t[b,c) の LCS 長の列．
+
+    acl::fenwick_tree
+      fenwick_tree()  既定の初期状態を作る．
+      fenwick_tree(int n)  長さ n の配列を全て 0 で初期化する．
+      add(int p, T x) → void  添字 p の値に x を加える．
+      sum(int l, int r) → T  半開区間 [l,r) の総和．
+      sum(int r) → U  [0,r) の和．
 */
 
 #include <bits/stdc++.h>

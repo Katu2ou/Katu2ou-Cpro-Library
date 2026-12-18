@@ -9,6 +9,64 @@
     依存ヘッダを展開し，単一ファイルで使えるように構成した．
     https://github.com/suisen-cp/cp-library-cpp/blob/c49e847ae29ed11510ad9cd7713f5ec77ddf20b1/test/src/datastructure/union_find/persistent_union_find/persistent_unionfind.test.cpp (CC0-1.0)
     https://judge.yosupo.jp/problem/persistent_unionfind
+
+    [関数の引数と返り値]
+      main() → int  指定した版で 2 要素が同じ集合かの判定を出力する．正常終了時は 0．
+
+    suisen::ObjectPool
+      ObjectPool()  既定の初期状態を作る．
+      ObjectPool(int siz)  siz 個の要素を管理する領域を確保する．
+      capacity() → int  確保済みの容量．
+      size() → int  要素数．
+      alloc() → value_pointer_type  未使用領域を 1 個割り当て，そのポインタを返す．
+      free(value_pointer_type t) → void  t をプールに返す．
+      clear() → void  全要素を取り除く．
+      ensure() → void  次の割り当てに必要な領域を確保する．
+
+    suisen::PersistentArray::Node
+      Node(const value_type& val = value_type{})  引数を節点の初期データにし，子のない状態から始める．
+      clone(node_pointer_type node) → node_pointer_type  根を複製し子を共有する新しい版．
+      new_node(const value_type& val) → node_pointer_type  初期値 val の新しい節点．
+      get(node_pointer_type node, int id) → value_type&  添字 id の値への参照．
+      set(node_pointer_type node, int id, const value_type& val) → node_pointer_type
+        id の値だけを変更した新しい版．元の版は保持する．
+      mut_set(node_pointer_type node, int id, const value_type& val) → value_type
+        添字 id を直接上書きして変更前の値を返す．共有先にも影響する．
+      build(const vector<value_type>& init) → node_pointer_type  初期列 init から構築した根．
+      dfs(auto dfs, node_pointer_type cur, int id, int p)（build 内） → void
+        節点 cur から配列の添字に対応させて値を書き出す．
+      dump(node_pointer_type node) → vector<value_type>  現在の版を添字順に展開した配列．
+      dfs(auto dfs, node_pointer_type cur, int id, int p)（dump 内） → void
+        節点 cur から配列の添字に対応させて値を書き出す．
+
+    suisen::PersistentArray
+      init_pool(int capacity) → void  capacity 個分の節点領域を用意する．
+      PersistentArray()  既定の初期状態を作る．
+      PersistentArray(int n, const value_type& val = value_type{})
+        初期値列または指定した長さと値・根から配列の版を作る．
+      PersistentArray(const vector<value_type>& init)  初期値列または指定した長さと値・根から配列の版を作る．
+      size() → int  要素数．
+      get(int id) → const value_type&  添字 id の値への参照．
+      set(int id, const value_type& new_val) → PersistentArray  id の値だけを変更した新しい版．元の版は保持する．
+      mut_set(int id, const value_type& new_val) → value_type
+        添字 id を直接上書きして変更前の値を返す．共有先にも影響する．
+      clone() → PersistentArray  根を複製し子を共有する新しい版．
+      dump() → vector<value_type>  現在の版を添字順に展開した配列．
+      PersistentArray(int n, node_pointer_type root)  初期値列または指定した長さと値・根から配列の版を作る．
+
+    suisen::PersistentUnionFind
+      PersistentUnionFind()  既定の初期状態を作る．
+      PersistentUnionFind(int n)  要素数または既存の永続配列から版を作る．
+      init_pool(int capacity) → void  capacity 個分の節点領域を用意する．
+      root(int x) → int  指定要素が属する集合の代表．
+      operator[](int x) → int  x の属する集合の代表．
+      merge(int x, int y) → pair<PersistentUnionFind, bool>
+        元の版を保持したまま得られる (併合後の版, 新たに結合したか)．
+      same(int x, int y) → bool  2 要素が同じ集合か．
+      size(int x) → int  指定要素を含む集合の大きさ．
+      groups() → vector<vector<int>>  集合ごとにまとめた要素列．
+      dump() → vector<int>  親と根のサイズを記録した内部配列．
+      PersistentUnionFind(array_type dat)  要素数または既存の永続配列から版を作る．
 */
 
 #include <bits/stdc++.h>

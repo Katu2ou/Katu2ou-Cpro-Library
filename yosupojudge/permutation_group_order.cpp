@@ -11,6 +11,15 @@
     https://github.com/yosupo06/library-checker-problems/blob/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3/other/permutation_group_order/sol/correct.cpp
     Apache License 2.0 の全文を末尾に収録．
     https://judge.yosupo.jp/problem/permutation_group_order
+
+    [関数の引数と返り値]
+      main() → int  与えた置換が生成する群の位数を出力する．正常終了時は 0．
+      compose(const Permutation& a, const Permutation& b) → Permutation  i を a[b[i]] に写す合成置換．
+      inverse(const Permutation& p) → Permutation  p の逆置換．
+
+    Filter
+      Filter(int degree)  degree 点の置換を簡約するための表を用意する．
+      insert(Permutation p, int first) → void  置換 p を位置 first から簡約し，新しい生成元が必要なら登録する．
 */
 
 #include <cstdio>

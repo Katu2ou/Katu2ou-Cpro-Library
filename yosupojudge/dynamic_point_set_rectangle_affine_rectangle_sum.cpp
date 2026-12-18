@@ -13,6 +13,70 @@
     Apache License 2.0 の全文を末尾に収録．
     使用ライブラリ  fps-polynomial/formal-power-series.cpp
     https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum
+
+    [関数の引数と返り値]
+      main() → signed  点の追加・変更と長方形への一次変換を処理し，質問領域の和を出力する．正常終了時は 0．
+      X(u32 x)（main 内） → u32  対応する軸で指定値以下の登録座標の個数．
+      Y(u32 y)（main 内） → u32  対応する軸で指定値以下の登録座標の個数．
+
+    LazyKDTree
+      領域の両端を含むため，main では半開区間の上端から 1 を引く．
+      min_pt(const PT& a, const PT& b, index_sequence<Is...>) → PT  a,b の各座標の小さい方を取った点．
+      max_pt(const PT& a, const PT& b, index_sequence<Is...>) → PT  a,b の各座標の大きい方を取った点．
+      cle_pt_impl(const PT& a, const PT& b, index_sequence<Is...>) → bool  各座標で第 1 点が第 2 点以下か．
+      cle_pt(const PT& a, const PT& b) → bool  各座標で第 1 点が第 2 点以下か．
+      LazyKDTree()  既定の初期状態を作る．
+      LazyKDTree(u32 _n, const vec<PT>& p, const vec<S>& s)  _n 個の点 p と初期値 s を登録し木を作る．
+      apply_at(u32 x, const A& a, u32 len) → void  節点 x の長さ len の集約値に作用 a を反映する．
+      push_down(u32 x, u32 l, u32 r) → void  節点 x の作用を，点数が l 個と r 個の左右の子に伝える．
+      prod(const PT& st, const PT& ed) → S  各座標が st 以上 ed 以下の閉領域にある点の集約値．
+      get(u32 x) → S  内部の配列で位置 x にある値．
+      set(u32 x, const S& v) → void  入力順で x 番目の点の値を v にする．
+      apply(const PT& st, const PT& ed, const A& a) → void  各座標が st 以上 ed 以下の閉領域の全点に a を作用させる．
+      print_val(RIt o) → void  各点の値を o に出力する．
+      build_rec(const vec<PT>& p, const vec<S>& s, vec<u32>& idx, u32 l, u32 r, u32 x) → void
+        点列 p と値 s の添字列 idx を分割して [l,r) の節点 x を構築する．
+      cmp(u32 a, u32 b)（build_rec 内） → bool  分割軸で a が b に先行するか．
+      same(u32 a)（build_rec 内） → bool  指定軸の座標の一致判定．
+      prod_rec(const PT& st, const PT& ed, u32 l, u32 r, u32 x) → S  各座標が st 以上 ed 以下の閉領域にある点の集約値．
+      apply_rec(const PT& st, const PT& ed, const A& a, u32 l, u32 r, u32 x) → void
+        各座標が st 以上 ed 以下の閉領域の全点に a を作用させる．
+      set_rec(u32 p, const S& v, u32 l, u32 r, u32 x) → void  指定した点の値を v にする．
+      get_rec(u32 p, u32 l, u32 r, u32 x) → S  指定した点での現在値．
+      print_rec(const vec<u32>& idx, u32 l, u32 r, u32 x, RIt o) → void  各点の値を o に出力する．
+
+    LazyKDTree::Node
+      Node(const PT& _sp, const PT& _tp, const S& s = M::un())  引数を節点の初期データにし，子のない状態から始める．
+      Node()  既定の初期状態を作る．
+
+    MonoidSum
+      op(S a, S b) → S  和と個数を成分ごとに足した組．
+      un() → S  和も個数も 0 の組．
+
+    MonoidAffine
+      op(const S& a, const S& b) → S  a の後に b を適用する合成写像．
+      un() → S  恒等写像．
+
+    ActedMonoid
+      act(const pair<mint, u32> v, const pair<mint, mint>& a, u32) → pair<mint, u32>
+        集約値 v にアフィン写像 a を適用した (和, 個数)．
+
+    LazyMontgomeryModInt
+      get_r() → u32  Montgomery 還元用の法の逆元．
+      LazyMontgomeryModInt()  既定の初期状態を作る．
+      LazyMontgomeryModInt(const int64_t& b)  整数 b を現在の法で Montgomery 表現に直す．
+      reduce(const u64& b) → u32  積 b を Montgomery 還元した値．
+      pow(u64 n) → mint  自身を指定された非負整数乗にした剰余．
+      inverse() → mint  法と互いに素な値の乗法逆元．
+      get() → u32  通常の整数表示に戻した非負の剰余．
+      get_mod() → u32  現在の法．
+      operator+= / operator-= / operator*= / operator/=(const mint& b) → mint&  左辺を更新してその参照を返す．
+      operator+ / operator- / operator* / operator/(const mint& b) → mint  法の下での演算結果．
+      operator== / operator!=(const mint& b) → bool  左右の値を比較した真偽値．
+      operator-() → mint  符号を反転した値．
+      operator+() → mint  自身と同じ値．
+      operator<<(ostream& os, const mint& b) → ostream&  値を出力して出力ストリームを返す．
+      operator>>(istream& is, mint& b) → istream&  値を読み込んで入力ストリームを返す．
 */
 
 // Offline solution
