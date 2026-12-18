@@ -1,4 +1,4 @@
-convex のローカル検証（2026-12-17）
+convex のローカル検証（2026-12-17，Monge の d 辺最短路は 2026-12-18 に追加）
 
 任意列どうしの min-plus convolution
   tests/convex-test.cpp で出力添字 k ごとに i+j=k の全候補を 128 bit で調べて比較した．
@@ -14,6 +14,20 @@ LARSCH
   ・1,000,000 状態で費用 (i-j)^2 の DP 値と遷移元を全件確認した．
   ・tests/dp-z.cpp で AtCoder DP Z - Frog 3 のサンプル 3/3 件が一致した．
     https://atcoder.jp/contests/dp/tasks/dp_z
+
+Monge グラフの d 辺最短路
+  tests/monge-d-edge-test.cpp で全ての有効な d について辺数別の愚直 DP と比較した．
+  ・5 頂点以下の重み {-1,0,1} と 6 頂点の重み {-1,1} を全列挙し，
+    Monge 性を満たす 11,536 行列の 47,116 件を検証した．
+  ・ランダムな Monge 行列 5,000 個で 57,779 件．同率最適・負辺・64 bit の上下限など 132 件．
+    計 105,027 件で，距離のみの関数と復元付きの関数の両方を検証した．
+    復元経路は始点・終点，狭義単調増加，ちょうど d 辺であること，元の重みの総和を確認した．
+  ・200,001 頂点で重み (j-i)^2 の 731 辺最短路と，重み 0 の 100,000 辺最短路を確認した．
+  ・tests/abc355-g.cpp で ABC355 G - Baseball の公式サンプル 4/4 件と，
+    小規模な選択位置の全探索との比較 200 件に合格した．復元した位置からも目的値を再計算した．
+    https://atcoder.jp/contests/abc355/tasks/abc355_g
+  ・verify.py では辺数別 DP との比較，大規模 2 件，ABC355 G のサンプル 3 件と独自 3 件を再実行する．
+    いずれもローカルで実行し，オンライン提出は行っていない．
 
 Slope Trick
   tests/slope-trick-test.cpp で次の検証を行った．

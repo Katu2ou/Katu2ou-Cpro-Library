@@ -76,6 +76,7 @@ if __name__ == "__main__":
             library_checker(work, Path(sys.argv[1]).resolve(), cht_only=True)
             sys.exit(0)
         subprocess.run([build(work, "convex-test")], check=True)
+        subprocess.run([build(work, "monge-d-edge-test")], check=True)
         subprocess.run([build(work, "slope-trick-test")], check=True)
         subprocess.run([build(work, "monotone-cht-test")], check=True)
         subprocess.run([build(work, "cht-test")], check=True)
@@ -86,6 +87,15 @@ if __name__ == "__main__":
         ]
         atcoder(work, "dp-z", frog_samples)
         atcoder(work, "dp-z-cht", frog_samples)
+        # 区間の端にしか重みがない場合も含め，出力前に選択位置を検証する．
+        atcoder(work, "abc355-g", [
+            ("5 2\n1 1 1 1 1\n", "3"),
+            ("5 1\n0 0 1 0 0\n", "0"),
+            ("1 1\n100\n", "0"),
+            ("8 4\n5 0 0 0 0 0 0 6\n", "0"),
+            ("6 3\n1 9 2 8 4 7\n", "7"),
+            ("50000 1\n" + "2 " * 49999 + "2\n", "1250000000"),
+        ])
         atcoder(work, "abc289-g", [
             ("5 4\n100 200 300 400 500\n120 370 470 80\n", "1280 2350 2850 1140"),
             ("4 4\n0 2 10 2\n13 13 0 4\n", "52 52 10 18"),
