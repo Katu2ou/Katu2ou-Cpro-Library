@@ -1,434 +1,65 @@
 /*
   <グラフマトロイド>
-
-    [実装/関数]
-        - GraphMatroid(int V, vector<pair<int,int>> edges) : 
-            グラフの頂点数と辺集合を与えて初期化
-        - int size() : 
-        - void set(vector<bool>) : 
-        - vector<int> circuit(int e) : 
-    
-    [計算時間]
-        - 
-    
-    [備考]
-        
-    
-    [depends on]
-        - shortest-path
-
-    [参照]
-        - chatgpt
-
-    [verified at]
-        - 
-        
+    GraphMatroid m(V,edges); 無向グラフの頂点数と 0 始まりの端点対を渡す．
+    要素は辺番号．size() は辺数 n．自己ループと多重辺も可．
+    set(I) は選択辺が作る森林を根付き木にする．O(V+n) 時間・空間．
+    circuit(e) は未採用の辺を追加しても森林なら空，閉路ができれば
+    その辺番号を e も含めて返す．自己ループなら {e}．時間 O(1+|閉路|)．
+    例  GraphMatroid m(3,{{0,1},{1,2},{2,0}}); m.set({true,true,false});
+        m.circuit(2) は 3 本の辺を返す．
 */
-
-
-template <typename T, T INFV = std::numeric_limits<T>::max() / 2, int INVALID = -1>
-struct shortest_path {
-    int V, E;
-    bool single_positive_weight;
-    T wmin, wmax;
-
-    std::vector<std::pair<int, T>> tos;
-    std::vector<int> head;
-    std::vector<std::tuple<int, int, T>> edges;
-
-    void build_() {
-        if (int(tos.size()) == E and int(head.size()) == V + 1) return;
-        tos.resize(E);
-        head.assign(V + 1, 0);
-        for (const auto &e : edges) ++head[std::get<0>(e) + 1];
-        for (int i = 0; i < V; ++i) head[i + 1] += head[i];
-        auto cur = head;
-        for (const auto &e : edges) {
-            tos[cur[std::get<0>(e)]++] = std::make_pair(std::get<1>(e), std::get<2>(e));
-        }
-    }
-
-    shortest_path(int V = 0) : V(V), E(0), single_positive_weight(true), wmin(0), wmax(0) {}
-    void add_edge(int s, int t, T w) {
-        assert(0 <= s and s < V);
-        assert(0 <= t and t < V);
-        edges.emplace_back(s, t, w);
-        ++E;
-        if (w > 0 and wmax > 0 and wmax != w) single_positive_weight = false;
-        wmin = std::min(wmin, w);
-        wmax = std::max(wmax, w);
-    }
-
-    void add_bi_edge(int u, int v, T w) {
-        add_edge(u, v, w);
-        add_edge(v, u, w);
-    }
-
-    std::vector<T> dist;
-    std::vector<int> prev;
-
-    // Dijkstra algorithm
-    // - Requirement: wmin >= 0
-    // - Complexity: O(E log E)
-    using Pque = std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>,
-                                     std::greater<std::pair<T, int>>>;
-    template <class Heap = Pque> void dijkstra(int s, int t = INVALID) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV);
-        prev.assign(V, INVALID);
-        dist[s] = 0;
-        Heap pq;
-        pq.emplace(0, s);
-        while (!pq.empty()) {
-            T d;
-            int v;
-            std::tie(d, v) = pq.top();
-            pq.pop();
-            if (t == v) return;
-            if (dist[v] < d) continue;
-            for (int e = head[v]; e < head[v + 1]; ++e) {
-                const auto &nx = tos[e];
-                T dnx = d + nx.second;
-                if (dist[nx.first] > dnx) {
-                    dist[nx.first] = dnx, prev[nx.first] = v;
-                    pq.emplace(dnx, nx.first);
-                }
-            }
-        }
-    }
-
-    // Dijkstra algorithm
-    // - Requirement: wmin >= 0
-    // - Complexity: O(V^2 + E)
-    void dijkstra_vquad(int s, int t = INVALID) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV);
-        prev.assign(V, INVALID);
-        dist[s] = 0;
-        std::vector<char> fixed(V, false);
-        while (true) {
-            int r = INVALID;
-            T dr = INFV;
-            for (int i = 0; i < V; i++) {
-                if (!fixed[i] and dist[i] < dr) r = i, dr = dist[i];
-            }
-            if (r == INVALID or r == t) break;
-            fixed[r] = true;
-            int nxt;
-            T dx;
-            for (int e = head[r]; e < head[r + 1]; ++e) {
-                std::tie(nxt, dx) = tos[e];
-                if (dist[nxt] > dist[r] + dx) dist[nxt] = dist[r] + dx, prev[nxt] = r;
-            }
-        }
-    }
-
-    // Bellman-Ford algorithm
-    // - Requirement: no negative loop
-    // - Complexity: O(VE)
-    bool bellman_ford(int s, int nb_loop) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV), prev.assign(V, INVALID);
-        dist[s] = 0;
-        for (int l = 0; l < nb_loop; l++) {
-            bool upd = false;
-            for (int v = 0; v < V; v++) {
-                if (dist[v] == INFV) continue;
-                for (int e = head[v]; e < head[v + 1]; ++e) {
-                    const auto &nx = tos[e];
-                    T dnx = dist[v] + nx.second;
-                    if (dist[nx.first] > dnx) dist[nx.first] = dnx, prev[nx.first] = v, upd = true;
-                }
-            }
-            if (!upd) return true;
-        }
-        return false;
-    }
-
-    // Bellman-ford algorithm using deque
-    // - Requirement: no negative loop
-    // - Complexity: O(VE)
-    void spfa(int s) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV);
-        prev.assign(V, INVALID);
-        dist[s] = 0;
-        std::deque<int> q;
-        std::vector<char> in_queue(V);
-        q.push_back(s), in_queue[s] = 1;
-        while (!q.empty()) {
-            int now = q.front();
-            q.pop_front(), in_queue[now] = 0;
-            for (int e = head[now]; e < head[now + 1]; ++e) {
-                const auto &nx = tos[e];
-                T dnx = dist[now] + nx.second;
-                int nxt = nx.first;
-                if (dist[nxt] > dnx) {
-                    dist[nxt] = dnx;
-                    if (!in_queue[nxt]) {
-                        if (q.size() and dnx < dist[q.front()]) { // Small label first optimization
-                            q.push_front(nxt);
-                        } else {
-                            q.push_back(nxt);
-                        }
-                        prev[nxt] = now, in_queue[nxt] = 1;
-                    }
-                }
-            }
-        }
-    }
-
-    // 01-BFS
-    // - Requirement: all weights must be 0 or w (positive constant).
-    // - Complexity: O(V + E)
-    void zero_one_bfs(int s, int t = INVALID) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV), prev.assign(V, INVALID);
-        dist[s] = 0;
-        std::vector<int> q(V * 4);
-        int ql = V * 2, qr = V * 2;
-        q[qr++] = s;
-        while (ql < qr) {
-            int v = q[ql++];
-            if (v == t) return;
-            for (int e = head[v]; e < head[v + 1]; ++e) {
-                const auto &nx = tos[e];
-                T dnx = dist[v] + nx.second;
-                if (dist[nx.first] > dnx) {
-                    dist[nx.first] = dnx, prev[nx.first] = v;
-                    if (nx.second) {
-                        q[qr++] = nx.first;
-                    } else {
-                        q[--ql] = nx.first;
-                    }
-                }
-            }
-        }
-    }
-
-    // Dial's algorithm
-    // - Requirement: wmin >= 0
-    // - Complexity: O(wmax * V + E)
-    void dial(int s, int t = INVALID) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV), prev.assign(V, INVALID);
-        dist[s] = 0;
-        std::vector<std::vector<std::pair<int, T>>> q(wmax + 1);
-        q[0].emplace_back(s, dist[s]);
-        int ninq = 1;
-
-        int cur = 0;
-        T dcur = 0;
-        for (; ninq; ++cur, ++dcur) {
-            if (cur == wmax + 1) cur = 0;
-            while (!q[cur].empty()) {
-                int v = q[cur].back().first;
-                T dnow = q[cur].back().second;
-                q[cur].pop_back(), --ninq;
-                if (v == t) return;
-                if (dist[v] < dnow) continue;
-
-                for (int e = head[v]; e < head[v + 1]; ++e) {
-                    const auto &nx = tos[e];
-                    T dnx = dist[v] + nx.second;
-                    if (dist[nx.first] > dnx) {
-                        dist[nx.first] = dnx, prev[nx.first] = v;
-                        int nxtcur = cur + int(nx.second);
-                        if (nxtcur >= int(q.size())) nxtcur -= q.size();
-                        q[nxtcur].emplace_back(nx.first, dnx), ++ninq;
-                    }
-                }
-            }
-        }
-    }
-
-    // Solver for DAG
-    // - Requirement: graph is DAG
-    // - Complexity: O(V + E)
-    bool dag_solver(int s) {
-        assert(0 <= s and s < V);
-        build_();
-        dist.assign(V, INFV), prev.assign(V, INVALID);
-        dist[s] = 0;
-        std::vector<int> indeg(V, 0);
-        std::vector<int> q(V * 2);
-        int ql = 0, qr = 0;
-        q[qr++] = s;
-        while (ql < qr) {
-            int now = q[ql++];
-            for (int e = head[now]; e < head[now + 1]; ++e) {
-                const auto &nx = tos[e];
-                ++indeg[nx.first];
-                if (indeg[nx.first] == 1) q[qr++] = nx.first;
-            }
-        }
-        ql = qr = 0;
-        q[qr++] = s;
-        while (ql < qr) {
-            int now = q[ql++];
-            for (int e = head[now]; e < head[now + 1]; ++e) {
-                const auto &nx = tos[e];
-                --indeg[nx.first];
-                if (dist[nx.first] > dist[now] + nx.second)
-                    dist[nx.first] = dist[now] + nx.second, prev[nx.first] = now;
-                if (indeg[nx.first] == 0) q[qr++] = nx.first;
-            }
-        }
-        return *max_element(indeg.begin(), indeg.end()) == 0;
-    }
-
-    // Retrieve a sequence of vertex ids that represents shortest path [s, ..., goal]
-    // If not reachable to goal, return {}
-    std::vector<int> retrieve_path(int goal) const {
-        assert(int(prev.size()) == V);
-        assert(0 <= goal and goal < V);
-        if (dist[goal] == INFV) return {};
-        std::vector<int> ret{goal};
-        while (prev[goal] != INVALID) {
-            goal = prev[goal];
-            ret.push_back(goal);
-        }
-        std::reverse(ret.begin(), ret.end());
-        return ret;
-    }
-
-    void solve(int s, int t = INVALID) {
-        if (wmin >= 0) {
-            if (single_positive_weight) {
-                zero_one_bfs(s, t);
-            } else if (wmax <= 10) {
-                dial(s, t);
-            } else {
-                if ((long long)V * V < (E << 4)) {
-                    dijkstra_vquad(s, t);
-                } else {
-                    dijkstra(s, t);
-                }
-            }
-        } else {
-            bellman_ford(s, V);
-        }
-    }
-
-    // Warshall-Floyd algorithm
-    // - Requirement: no negative loop
-    // - Complexity: O(E + V^3)
-    std::vector<std::vector<T>> floyd_warshall() {
-        build_();
-        std::vector<std::vector<T>> dist2d(V, std::vector<T>(V, INFV));
-        for (int i = 0; i < V; i++) {
-            dist2d[i][i] = 0;
-            for (const auto &e : edges) {
-                int s = std::get<0>(e), t = std::get<1>(e);
-                dist2d[s][t] = std::min(dist2d[s][t], std::get<2>(e));
-            }
-        }
-        for (int k = 0; k < V; k++) {
-            for (int i = 0; i < V; i++) {
-                if (dist2d[i][k] == INFV) continue;
-                for (int j = 0; j < V; j++) {
-                    if (dist2d[k][j] == INFV) continue;
-                    dist2d[i][j] = std::min(dist2d[i][j], dist2d[i][k] + dist2d[k][j]);
-                }
-            }
-        }
-        return dist2d;
-    }
-
-    void to_dot(std::string filename = "shortest_path") const {
-        std::ofstream ss(filename + ".DOT");
-        ss << "digraph{\n";
-        build_();
-        for (int i = 0; i < V; i++) {
-            for (int e = head[i]; e < head[i + 1]; ++e) {
-                ss << i << "->" << tos[e].first << "[label=" << tos[e].second << "];\n";
-            }
-        }
-        ss << "}\n";
-        ss.close();
-        return;
-    }
-};
+#ifndef KATU2OU_GRAPH_MATROID
+#define KATU2OU_GRAPH_MATROID
+#include "matroid-common.cpp"
 
 class GraphMatroid {
-    public:
-        int V;                              // グラフの頂点数
-        vector<pair<int,int>> edges;        // 地集合：各辺を (u, v) として保持
-        // 現在の独立集合 I に含まれる辺だけで構成する森林の隣接リスト
-        // 各頂点に対して、{隣接頂点, その辺のインデックス} を保持する
-        vector<vector<pair<int,int>>> g;
-    
-        // コンストラクタ：頂点数と辺のリストを渡す
-        GraphMatroid(int V, const vector<pair<int,int>>& edges)
-            : V(V), edges(edges) {}
-    
-        // 地集合のサイズ（辺の数）を返す
-        int size() const {
-            return edges.size();
+    std::vector<int> root, depth, parent, up;
+public:
+    int V;
+    std::vector<std::pair<int,int>> edges;
+    std::vector<std::vector<std::pair<int,int>>> g;
+    GraphMatroid(int vertices, std::vector<std::pair<int,int>> es)
+        : V(vertices), edges(std::move(es)), g(V) {}
+    int size() const { return int(edges.size()); }
+    void set(const std::vector<bool>& I) {
+        assert(int(I.size())==size());
+        for (auto& adj : g) adj.clear();
+        for (int e=0;e<size();++e) if (I[e]) {
+            auto [u,v]=edges[e];
+            g[u].emplace_back(v,e);
+            g[v].emplace_back(u,e);
         }
-    
-        // 現在の独立集合 I に基づいて内部状態（森林）を構築する
-        // I[i] == true ならば、edges[i] が独立集合に含まれているとする
-        void set(const vector<bool>& I) {
-            g.assign(V, vector<pair<int,int>>());
-            for (int i = 0; i < (int)I.size(); i++) {
-                if (I[i]) {
-                    int u = edges[i].first, v = edges[i].second;
-                    g[u].push_back({v, i});
-                    g[v].push_back({u, i});
+        root.assign(V,-1);
+        depth.assign(V,0);
+        parent.resize(V);
+        up.assign(V,-1);
+        std::vector<int> q;
+        for (int s=0;s<V;++s) if (root[s]<0) {
+            root[s]=s;
+            q.push_back(s);
+            while (!q.empty()) {
+                int u=q.back(); q.pop_back();
+                for (auto [v,e] : g[u]) if (e!=up[u]) {
+                    assert(root[v]<0);
+                    root[v]=s;
+                    up[v]=e;
+                    parent[v]=u;
+                    depth[v]=depth[u]+1;
+                    q.push_back(v);
                 }
             }
         }
-    
-        // 辺 e を現在の独立集合 I に加えた場合にできるサイクル（循環）を求める
-        // サイクルがなければ空のベクトルを返す
-        vector<int> circuit(int e) {
-            int u = edges[e].first, v = edges[e].second;
-            // 辺 e の両端が既に連結していなければサイクルは発生しない
-            vector<bool> visited(V, false);
-            vector<int> parent(V, -1);     // 各頂点の親
-            vector<int> parentEdge(V, -1);   // 親との間に使われた辺のインデックス
-            queue<int> que;
-            visited[u] = true;
-            que.push(u);
-            bool found = false;
-            while (!que.empty() && !found) {
-                int cur = que.front();
-                que.pop();
-                for (auto &p : g[cur]) {
-                    int nxt = p.first, edgeIndex = p.second;
-                    if (!visited[nxt]) {
-                        visited[nxt] = true;
-                        parent[nxt] = cur;
-                        parentEdge[nxt] = edgeIndex;
-                        if (nxt == v) { // v に到達したら終了
-                            found = true;
-                            break;
-                        }
-                        que.push(nxt);
-                    }
-                }
-            }
-            if (!found) {
-                // u と v が連結していなければ、e を加えてもサイクルはできない
-                return vector<int>();
-            }
-            // u から v への一意な経路を復元する
-            vector<int> cycle;
-            int cur = v;
-            while (cur != u) {
-                int ed = parentEdge[cur];
-                cycle.push_back(ed);
-                cur = parent[cur];
-            }
-            // 経路に e を加えるとサイクルになる
-            cycle.push_back(e);
-            return cycle;
+    }
+    std::vector<int> circuit(int e) const {
+        auto [u,v]=edges[e];
+        if (root[u]!=root[v]) return {};
+        std::vector<int> c{e};
+        while (u!=v) {
+            if (depth[u]<depth[v]) std::swap(u,v);
+            c.push_back(up[u]);
+            u=parent[u];
         }
+        return c;
+    }
 };
+#endif

@@ -1,0 +1,65 @@
+マトロイドのローカル検証（2026-12-18）
+作業ディレクトリは katu2ou/matroid/．オンライン提出は行っていない．
+
+1. 全探索と回帰テスト
+  python3 tests/verify.py
+  Python 3，GCC 14.2.0，C++17，-O2 -Wall -Wextra -Wshadow
+
+  regression.cpp
+    1 頂点の自己ループが回路 {0} を返し，交差で選ばれないことを確認した．
+    要素 1 個，重み 600000000 の場合に int と long long の両方で正しい要素を選んだ．
+    乱数の種 240617，0～10 要素，2,000 組．独立集合を列挙して，
+    各未採用要素の回路を「どの要素を外すと独立に戻るか」で判定した．
+    分割 396,254 件，グラフ 467,837 件，横断 313,747 件が一致した．
+    3 種類の同種・異種 6 組で最大個数とその中の最小重みを全探索と比較．
+    重みなし 12,000 件，負の重みを含む重み付き 12,000 件が一致した．
+
+  matroid-test.cpp
+    乱数の種 20261218，0～8 要素，360 組．GCC での集計を記載する．
+    グラフ（自己ループ・多重辺を含む），余グラフ，Bicircular，分割，Laminar，
+    横断，GF(2)，GF(3)，Gammoid，双対，切り詰め，縮約，和を対象とした．
+    GF(3) の線形結合や Gammoid の単純路を直接列挙し，各部分集合の独立性を求めた．
+    105,695 個の独立集合に対し 418,091 件の回路が一致した．
+    交差 14,040 件で全個数の最適値と解の有無が一致し，28,905 個の復元解を検査した．
+    最小化・最大化，必須・禁止，固定個数，個数自由，個数上限，最大性の証明，
+    交換グラフの全辺，単発増大，単一マトロイドの貪欲法，独立集合への分割も検査した．
+    分割同士を圧縮した版と AnyMatroid を介した汎用版を別途 3,000 件照合した．
+    LLONG_MIN / LLONG_MAX と 128 bit の合計，131 bit の基底，空集合，容量 0，
+    10 万頂点のグラフ・深さ 10 万の包含木でも確認した．
+
+  各ライブラリ 18 ファイルを個別にコンパイルし，matroid-all.cpp の二重 include も確認．
+  既存の template/template.cpp と併用したコンパイル，README の使用例，
+  fps-polynomial/formal-power-series.cpp の mint を使う線形マトロイドも確認した．
+
+2. サニタイザ
+  python3 tests/verify.py --sanitize
+  Apple Clang 17，-fsanitize=address,undefined -fno-sanitize-recover=all
+  2 本のテストを実行し，いずれも異常なし．標準ライブラリによるシャッフル順などの
+  違いにより GCC とランダムテストの内訳は異なる．
+
+3. Library Checker の公式入力・公式判定器
+  python3.12 tests/library-checker.py /path/to/library-checker-problems
+  使用したリビジョン 6a94d97d96c5857de0c4b2a96ff85b49062ce9d3
+  入力と公式解答の SHA-256 を hash.json と照合し，出力を checker.cpp で判定した．
+  ・Assignment Problem 14/14 件正答．分割同士の重み付き交差で割当を復元．
+    https://judge.yosupo.jp/problem/assignment
+  ・Matching on Bipartite Graph 44/44 件正答．TransversalMatroid の最大マッチングを使用．
+    https://judge.yosupo.jp/problem/bipartitematching
+  上記の件数はローカルでの正答数．オンラインの制限時間やメモリの判定は含まない．
+
+4. 分割マトロイドの交差の計測
+  python3 tests/verify.py --bench
+  benchmark.cpp で両側 n/4 グループ，各容量 1，要素数 n，乱数の種 321．
+  同じ入力につき 5 回の中央値（ミリ秒）．GCC 14.2.0，C++17，-O2．
+  旧版は更新前の partition-matroid.cpp と matroid-intersection.cpp を使用した．
+
+  要素数    条件       旧版        新版     最大個数     最適重み
+     400    重みなし      8.239     0.110        97            0
+     400    重みあり     26.301     0.538        97    -26437093
+     800    重みなし     45.017     0.289       198            0
+     800    重みあり    171.307     2.033       198    -45951299
+    1600    重みなし    398.420     0.746       392            0
+    1600    重みあり   1196.950     7.051       392   -110507125
+
+  旧版と新版で最大個数・最適重みが一致した．時間は入力・マシン負荷・コンパイラで変わる．
+  分割同士は圧縮処理が入るため，他の種類の交差で同じ高速化率となる保証はない．

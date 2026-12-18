@@ -1,87 +1,48 @@
 /*
   <分割マトロイド>
-    - Eを互いに素な部分集合E_1,...,E_kに分割し，非負整数r_1,...,r_kを定める．
-        各成分iに対して|I\cap E_i|<=r_iを満たすI全体の集合を独立集合族とする．
-        (ex) グラフGの独立集合Sをとる．Sの各点に対して，その点から出る辺数が高々r_iである
-        ような辺の選び方はマトロイドをなす
-
-    [実装/関数]
-        - PartitionMatroid(int n, int k, vector<int> r, vector<int> part) :
-            n : 台集合のサイズ  k : 分割の個数
-            r : 各分割に対するr_i  part : 各i(1<=i<=n)がどの分割に属するか
-        - Matroid : struct(class)として実装する．以下のような要素が必要
-            - int size() : 全体の要素数を返す
-            - void set(vector<bool> I) : 現在の独立集合I(vector<bool>で与えられる)に対して内部状態を構築
-            - vector<int> circuit(int e) : Iに要素eを加えた集合に含まれるサーキットの点集合をvector<int>で得る
-    
-    [計算時間]
-        - 重みなし : O(nr(n+c)) (rはランクのmax, cはサーキットクエリにかかる時間)
-        - 重みあり : O(nr(n^2+c)) (O(nr(r+c+logn))に改善可能)
-    
-    [備考]
-        - 
-    
-    [depends on]
-        - shortest-path(このコードに記載)
-
-    [参照]
-        - https://hitonanode.github.io/cplib-cpp/combinatorial_opt/matroid_intersection.hpp.html
-
-    [verified at]
-        - 
-        
+    PartitionMatroid m(n,k,r,part); 要素 i はグループ part[i]（0～k-1）に属する．
+    r[p] はグループ p の採用上限．0 も可．size() は n を返す．
+    set(I) は独立集合 I の採用要素をグループ別に並べる．O(n+k)．
+    circuit(e) は追加可能なら空，満杯なら同じグループの採用要素と e を返す．
+    e は未採用とする．返す集合を C として O(1+|C|)．空間 O(n+k)．
+    例  PartitionMatroid m(3,2,{1,1},{0,0,1}); m.set({true,false,false});
+        m.circuit(1) は {0,1}，m.circuit(2) は空．
 */
+#ifndef KATU2OU_PARTITION_MATROID
+#define KATU2OU_PARTITION_MATROID
+#include "matroid-common.cpp"
 
 class PartitionMatroid {
-    public:
-        int n;                     // 地集合のサイズ（全要素数）
-        int k;                     // 分割数（部分の個数）
-        vector<int> r;           // 各部分の容量（非負整数 r_i, size = k）
-        vector<int> part;        // 各要素が属する部分の番号 (0-indexed, size = n)
-        
-        // 内部状態：set() 呼び出し時に現在の独立集合から計算する
-        vector<int> cnt;         // 各部分ごとに現在選ばれている要素数（size = k）
-        vector<bool> currentI;   // 現在の独立集合 I (size = n)
-    
-        // コンストラクタ: 地集合のサイズ n，部分数 k，各部分の容量 r，および
-        // 各要素の属する部分を表す part を与える．
-        PartitionMatroid(int n, int k, const vector<int>& r, const vector<int>& part)
-            : n(n), k(k), r(r), part(part) {}
-    
-        // 地集合のサイズを返す
-        int size() const {
-            return n;
+    std::vector<std::vector<int>> chosen;
+public:
+    int n, k;
+    std::vector<int> r, part, cnt;
+    std::vector<bool> currentI;
+    PartitionMatroid(int size_, int groups, std::vector<int> capacity, std::vector<int> group)
+        : chosen(groups), n(size_), k(groups), r(std::move(capacity)), part(std::move(group)), cnt(k) {
+        assert(int(r.size())==k && int(part.size())==n);
+        assert(std::all_of(r.begin(),r.end(),[](int x){ return x>=0; }));
+        assert(std::all_of(part.begin(),part.end(),[&](int x){ return 0<=x && x<k; }));
+    }
+    int size() const { return n; }
+    void set(const std::vector<bool>& I) {
+        assert(int(I.size())==n);
+        currentI=I;
+        for (auto& b : chosen) b.clear();
+        for (int e=0;e<n;++e) if (I[e]) chosen[part[e]].push_back(e);
+        for (int i=0;i<k;++i) {
+            cnt[i]=int(chosen[i].size());
+            assert(cnt[i]<=r[i]);
         }
-    
-        // 現在の独立集合 I に基づいて内部状態を更新する
-        // I[i] == true ならば、要素 i が選ばれているものとする
-        void set(const vector<bool>& I) {
-            cnt.assign(k, 0);
-            currentI = I;
-            for (int i = 0; i < n; i++) {
-                if (I[i])
-                    cnt[ part[i] ]++;
-            }
-        }
-    
-        // 要素 e を現在の独立集合 I に追加した場合の回路（circuit）を求める
-        // 分割マトロイドでは、もし e が属する部分 p で cnt[p] < r[p] ならば
-        // e を追加しても独立性が保たれるので空のベクトルを返す。
-        // 逆に、cnt[p] == r[p] ならば、回路は I∩E_p と e の全体となる。
-        std::vector<int> circuit(int e) {
-            int p = part[e];
-            if (cnt[p] < r[p]) {
-                // 追加しても容量制限を超えないので、依存は起きず回路は存在しない
-                return std::vector<int>();
-            }
-            // 部分 p は既に満杯なので、I におけるその部分の要素全体と e の和が回路となる
-            std::vector<int> cyc;
-            for (int i = 0; i < n; i++) {
-                if (currentI[i] && part[i] == p) {
-                    cyc.push_back(i);
-                }
-            }
-            cyc.push_back(e);
-            return cyc;
-        }
+    }
+    std::vector<int> circuit(int e) const {
+        int p=part[e];
+        if (cnt[p]<r[p]) return {};
+        std::vector<int> result;
+        result.reserve(cnt[p]+1);
+        result.insert(result.end(),chosen[p].begin(),chosen[p].end());
+        result.push_back(e);
+        return result;
+    }
 };
+#endif
