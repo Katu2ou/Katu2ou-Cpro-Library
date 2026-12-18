@@ -1,0 +1,91 @@
+convex のローカル検証（2026-12-17）
+
+任意列どうしの min-plus convolution
+  tests/convex-test.cpp で出力添字 k ごとに i+j=k の全候補を 128 bit で調べて比較した．
+  ・長さ 0～5，値が -1, 0, 1 の全配列の全順序対 132,496 件．
+  ・長さ 0～160 の任意列，凸列，区分的に凸な列の組み合わせ 5,000 件．
+  ・int / long long の和の型拡張，符号なし整数，128 bit 整数の上限と下限．
+
+LARSCH
+  ・大きさ 0～5 の二値下三角行列を全列挙し，最左列優先で totally monotone な
+    5,843 件の各行の最小位置を全探索と比較した．
+  ・ランダムな Monge 行列 10,000 件の最小位置と，それを遷移費用としたときの DP 値，
+    遷移元を全探索と比較した．未確定の列にアクセスしないことも確認した．
+  ・1,000,000 状態で費用 (i-j)^2 の DP 値と遷移元を全件確認した．
+  ・tests/dp-z.cpp で AtCoder DP Z - Frog 3 のサンプル 3/3 件が一致した．
+    https://atcoder.jp/contests/dp/tasks/dp_z
+
+Slope Trick
+  tests/slope-trick-test.cpp で次の検証を行った．
+  ・左右の重みが 0～2，折れ点の座標が -2～2 の関数の順序対を全列挙した 2,025 組で，
+    関数の加算と min-plus convolution を数式から求めた結果と照合した．
+  ・重み付き加算，平行移動，スライド最小値，左右累積最小値を含むランダムな DP 3,000 組．
+    各段の関数値，最小値，最小区間を座標ごとの全探索と比較した．
+    終点を自由に選ぶ場合と固定する場合の両方で，復元した経路の遷移条件と費用を検査した．
+    さらに 2 関数の和と畳み込みを計算し，合計 255,000 点で分割の和と最適費用を確認した．
+  ・重み 10^18，64 bit の両端の座標，128 bit の費用，片側や両側が無限の最小区間，
+    重複点，コピー，自己加算，配列用 min_plus_convolution との併用を確認した．
+  ・20 万点をランダムな順で追加し（各重み 10^9），全点で絶対値和の閉じた式と比較した．
+  ・tests/abc127-f.cpp で AtCoder ABC127 F - Absolute Minima のサンプル 2/2 件が一致した．
+    https://atcoder.jp/contests/abc127/tasks/abc127_f
+  ・tests/abc217-h.cpp で AtCoder ABC217 H - Snuketoon のサンプル 3/3 件が一致した．
+    https://atcoder.jp/contests/abc217/tasks/abc217_h
+  いずれもローカルで検証した．オンライン提出は行っていない．
+
+Monotone CHT
+  tests/monotone-cht-test.cpp で各候補を直接評価する愚直解と最適値・直線 ID を照合した．
+  ・傾きと切片が -2～2 の 3 直線について，傾きの昇順・降順，ID の全順列，最小・最大の
+    105,000 件を全列挙した．追加の途中でも整数 x = -6～6 の答えを検査した．
+  ・最小・最大，傾きの向き，問い合わせの向きの 8 通りで，各 1,500 件（計 12,000 件）の
+    ランダムな操作列を検証した．単調問い合わせと任意順の二分探索を混在させた．
+  ・同一直線，交点 1 点でのみ優先される ID，初期化，64 bit 整数の上下限，128 bit の
+    返り値を検証した．さらに 50 万本を追加しながら昇順で問い合わせ，降順でも再走査した．
+  ・tests/dp-z-cht.cpp は最小値・傾き降順・問い合わせ昇順で DP Z のサンプル 3/3 件に合格．
+    https://atcoder.jp/contests/dp/tasks/dp_z
+  ・tests/abc289-g.cpp は最大値・傾き昇順・問い合わせ任意順で ABC289 G のサンプル 4/4 件に合格．
+    https://atcoder.jp/contests/abc289/tasks/abc289_g
+  いずれもローカルで検証した．オンライン提出は行っていない．
+
+CHT / OfflineCHT（直線・線分追加，ID 取得，削除）
+  tests/cht-test.cpp で有効な直線と線分を全走査する愚直解と比較した．
+  ・傾き・切片が -1～1，全域または 2 種類の半開区間から 3 本を選ぶ全順序列について，
+    最小・最大の計 39,366 件で，追加後，中央の ID の削除後，undo 後の値と ID を検査した．
+  ・最小・最大の合計 3,000 列（各 100 操作）で，追加，任意 ID の削除，二重削除，
+    undo，rollback とオフラインの一括処理を検査した．
+  ・候補がない点，削除で最適に戻る直線，端点，空区間，座標や ID の重複，
+    64 bit の上限・下限，128 bit の最適値も確認した．
+  ・直線 10 万本の追加・問い合わせ・巻き戻しと，線分 10 万本の任意削除を含む
+    20 万回のオフライン問い合わせを検査した．
+
+以上を GCC 14.2（C++17，GNU C++20）と Apple Clang 17（C++17，ASan + UBSan）で実行し，
+全件に合格した．
+
+通常の CHT の実測（GCC 14.2，GNU C++20，-O2 -DNDEBUG，arm64）
+  tests/cht-benchmark.cpp で旧版 data-structure/convex-hull-trick.cpp と新版 cht.cpp を比較した．
+  i = 0,...,199999 の直線 y = 2ix - i^2 をランダムな順に追加し，同じ範囲の整数 x を
+  ランダムな順で 20 万回問い合わせた．両方で最大値が x^2 となることを全点で確認した．
+  構築・破棄・答えの確認は計測外．旧版と新版の実行順を交互に入れ替えた．
+  初回を除く 9 回の合計処理時間の中央値は旧版 80.8 ms，新版 100.7 ms．
+  この入力と環境での参考値であり，線分追加・削除の実行時間は含まない．
+  g++ -std=gnu++20 -O2 -DNDEBUG tests/cht-benchmark.cpp -o /tmp/cht-benchmark && /tmp/cht-benchmark
+
+Library Checker の公式テスト（GCC 14.2，C++17）
+  tests/line_add_get_min.cpp と tests/segment_add_get_min.cpp で CHT の追加と最小値を検証した．
+  ・15/15 件  https://judge.yosupo.jp/problem/line_add_get_min
+  ・13/13 件  https://judge.yosupo.jp/problem/segment_add_get_min
+  tests/min-plus.cpp で凸な入力を含む場合の処理を検証した．
+  ・41/41 件  https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary
+  ・34/34 件  https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex
+  生成した入出力を hash.json と照合し，公式チェッカーで判定した．オンライン提出は行っていない．
+  https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3
+
+再実行方法（convex ディレクトリから実行）
+  python3 tests/verify.py
+  CXXFLAGS="-std=gnu++20 -O2 -Wall -Wextra -Wshadow" python3 tests/verify.py
+  CXX=clang++ CXXFLAGS="-std=c++17 -O1 -g -Wall -Wextra -Wshadow -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer" python3 tests/verify.py
+
+Library Checker も含める場合（LC は library-checker-problems のローカルパス）
+  CXX=g++ CXXFLAGS="-std=gnu++20 -O2" python3 "$LC/generate.py" -p min_plus_convolution_convex_arbitrary min_plus_convolution_convex_convex
+  python3 tests/verify.py "$LC"
+  CXX=g++ CXXFLAGS="-std=gnu++20 -O2" python3 "$LC/generate.py" -p line_add_get_min segment_add_get_min
+  python3 tests/verify.py "$LC" --cht
