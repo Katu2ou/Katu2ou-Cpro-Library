@@ -29,3 +29,19 @@ Library Checker 公式データの追加検証（GCC 14.2.0）
   range_chmin_chmax_add_range_sum の全 33 件（サンプルを含む）で入力・出力の
   SHA-256 が公式 hash.json と一致した．この問題は chmin・chmax・加算・和を検査する．
   二乗和と区間代入は上記の愚直解等で検査した．オンライン提出は行っていない．
+
+Rectangle Sum 2 種類のローカル検証（2026-12-21）
+
+・tests/rectangle-sum-test.cpp で，静的版を点列の走査，更新版を map の走査と比較した．
+  乱数の種は 20261221．200 組 × 500 回の矩形和・一点取得・累積和を照合し，
+  静的版では矩形内の点数と全順位の y 座標，更新版では加算・代入と成否も照合した．
+  重複座標，負の重み，空集合，空の矩形，範囲外の順位，未登録の座標の組，
+  LLONG_MIN・LLONG_MAX の座標，__int128 の和も確認した．
+・GCC 14.2.0 と Apple Clang 17（上記の AddressSanitizer・UndefinedBehaviorSanitizer）
+  で愚直解との比較およびサンプルを通過した．GCC では template/template.cpp と
+  2 ファイルの二重 include，atcoder::modint998244353 での動作も確認した．
+・上記と同じリビジョンの Library Checker 公式データをローカルで検証した．
+  入力と出力の SHA-256 は全件で公式 hash.json と一致した．オンライン提出は行っていない．
+  rectangle_sum            14/14  https://judge.yosupo.jp/problem/rectangle_sum
+  point_add_rectangle_sum  18/18  https://judge.yosupo.jp/problem/point_add_rectangle_sum
+  既存の range_chmin_chmax_add_range_sum も 33/33 件一致した．
