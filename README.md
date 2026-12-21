@@ -5,6 +5,7 @@
 - このリポジトリ: https://github.com/Katu2ou/Katu2ou-Cpro-Library
 - ICPC Regional 用ライブラリ: https://github.com/Katu2ou/katu2ou-icpc-regional
 - テンプレート: [template/template.cpp](template/template.cpp)、[template/template-fps.cpp](template/template-fps.cpp)
+- [ABC の過去問向けライブラリ 28 種の一覧・使い方・検証結果](tests/abc-library/README.md)
 
 ライブラリは `data-structure/`、`graph/`、`tree/`、`math/`、`string/`、
 `convolution/`、`fps-polynomial/` など、分野ごとのディレクトリにあります。
